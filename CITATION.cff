@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this repository and the associated manuscript when using this work. Please also cite TS-SatFire when using the dataset."
+type: software
+title: "UniFIRE-Graph: From active fire to burned area to spread: Unified wildfire mapping with graph-based spatial reasoning on satellite image time series"
+license: CC-BY-4.0
+repository-code: "https://github.com/scdmlab/UniFIRE-Graph"
+url: "https://github.com/scdmlab/UniFIRE-Graph"
+authors:
+  - family-names: Sui
+    given-names: Tang
+    affiliation: "Department of Geography, University of Wisconsin-Madison"

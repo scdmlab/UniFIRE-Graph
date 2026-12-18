@@ -1,0 +1,7 @@
+{
+  "source": "asymmetric_v3.py",
+  "models": ["asym_self", "asym_time", "asym_full"],
+  "base": "bce_dice",
+  "physics": "arrival",
+  "aug": "d4"
+}

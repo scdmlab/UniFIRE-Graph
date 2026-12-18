@@ -1,0 +1,12 @@
+{
+  "id": "ec2304c0205b83c5",
+  "utc": "2026-12-15T13:22:15.249427+00:00",
+  "jobs": [
+    "tang-wfv30-ec2304c020-val-0",
+    "tang-wfv30-ec2304c020-val-1",
+    "tang-wfv30-ec2304c020-val-2",
+    "tang-wfv30-ec2304c020-val-3",
+    "tang-wfv30-ec2304c020-val-4"
+  ],
+  "deadline": 2700
+}

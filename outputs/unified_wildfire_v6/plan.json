@@ -1,0 +1,169 @@
+{
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "epochs": 40,
+  "validate_every": 2,
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "target": "One graph beats Plain and matched self at 10 days, and at >=4/6 input lengths. Also report historical best per length separately. No test-based selection.",
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "joint",
+      "run_id": "42_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "self",
+      "run_id": "42_self",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "plain",
+      "run_id": "42_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "time",
+      "run_id": "42_time",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "space",
+      "run_id": "42_space",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "joint",
+      "run_id": "43_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "self",
+      "run_id": "43_self",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "plain",
+      "run_id": "43_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "time",
+      "run_id": "43_time",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "space",
+      "run_id": "43_space",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "joint",
+      "run_id": "45_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "self",
+      "run_id": "45_self",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "plain",
+      "run_id": "45_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "time",
+      "run_id": "45_time",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "space",
+      "run_id": "45_space",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    }
+  ],
+  "reference": "473ff467b7464308",
+  "lr": 0.0006,
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "worker_v6.py": "6fc2aab8f49972187074d0133b1ee034c046035a2f216f44ca7479cfe7fee44a"
+  },
+  "train": "From scratch, all parameters trainable. Same D4 transformations across observations, static rasters and targets. Use only observed suffixes, no weather. Same seed, date order, length schedule, loss and validation metric as V5.",
+  "controls": "V2 Plain trained jointly on six durations with D4; self = matched local readouts without extra cross-node edges. At one day time becomes local, joint retains space.",
+  "selection": "Select one checkpoint per seed by weighted validation, 75% mean + 25% at 10 days. Across V5 (detail,flow,relay) and V6 (time,space,joint) rank only by validation. First prefer jointly beating old Plain, own universal Plain and own self at ten days, then count of such lengths, then weighted score. All six lengths use one winner. Keep every test result, no per-length selection.",
+  "id": "e808e98cf344cbd2",
+  "plan_id": "e808e98cf344cbd2"
+}

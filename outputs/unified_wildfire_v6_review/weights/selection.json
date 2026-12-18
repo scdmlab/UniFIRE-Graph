@@ -1,0 +1,107 @@
+{
+  "42_plain.pt": {
+    "path": "/workspace/study-v6/e808e98cf344cbd2/runs/42_plain/best.pt",
+    "run_id": "42_plain",
+    "id": "e808e98cf344cbd2",
+    "sha256": "8880a5126918155305d4721264224be17a89c779910b36f5e4786d222cc19ba1",
+    "epoch": 36
+  },
+  "43_plain.pt": {
+    "path": "/workspace/study-v6/e808e98cf344cbd2/runs/43_plain/best.pt",
+    "run_id": "43_plain",
+    "id": "e808e98cf344cbd2",
+    "sha256": "659d072b9d28a4b65d0b608b259c4f43d5a797094da1956082a6f9ad63e79d6c",
+    "epoch": 36
+  },
+  "45_plain.pt": {
+    "path": "/workspace/study-v6/e808e98cf344cbd2/runs/45_plain/best.pt",
+    "run_id": "45_plain",
+    "id": "e808e98cf344cbd2",
+    "sha256": "bf59032b1328e20a23179d6fd1f7ffffd985b8f2a5105352ca921a4e51f589ec",
+    "epoch": 36
+  },
+  "42_self.pt": {
+    "path": "/workspace/study-v6/e808e98cf344cbd2/runs/42_self/best.pt",
+    "run_id": "42_self",
+    "id": "e808e98cf344cbd2",
+    "sha256": "f32b8dd06948ee9066ebeb8044051381c3ac405d164003af7985890fe44b153e",
+    "epoch": 38
+  },
+  "43_self.pt": {
+    "path": "/workspace/study-v6/e808e98cf344cbd2/runs/43_self/best.pt",
+    "run_id": "43_self",
+    "id": "e808e98cf344cbd2",
+    "sha256": "f0983627ccfd4a12458ce40e0d359a36e6beb43169ba9e63268033f438739219",
+    "epoch": 36
+  },
+  "45_self.pt": {
+    "path": "/workspace/study-v6/e808e98cf344cbd2/runs/45_self/best.pt",
+    "run_id": "45_self",
+    "id": "e808e98cf344cbd2",
+    "sha256": "3a732d8974d8033e814e7c0ab2e83cb8201c837f9393665297e58021169971b6",
+    "epoch": 40
+  },
+  "42_space.pt": {
+    "path": "/workspace/study-v6/e808e98cf344cbd2/runs/42_space/best.pt",
+    "run_id": "42_space",
+    "id": "e808e98cf344cbd2",
+    "sha256": "dd0b9020838d4cf7f795dd4b1d4bdedadf44cdc1902f4665429776dd6f033187",
+    "epoch": 40
+  },
+  "43_space.pt": {
+    "path": "/workspace/study-v6/e808e98cf344cbd2/runs/43_space/best.pt",
+    "run_id": "43_space",
+    "id": "e808e98cf344cbd2",
+    "sha256": "401020c82da9f4061930cdc24f880509b8e5960e799591bd061d3ef00873c595",
+    "epoch": 36
+  },
+  "45_space.pt": {
+    "path": "/workspace/study-v6/e808e98cf344cbd2/runs/45_space/best.pt",
+    "run_id": "45_space",
+    "id": "e808e98cf344cbd2",
+    "sha256": "5a4d49fb139a23c0289a4707be6bbe91668dfa687a1b0598a0db88c6fc0f4f23",
+    "epoch": 34
+  },
+  "42_message.pt": {
+    "path": "/workspace/study-v8/364a5abc868afca6/runs/42_message/best.pt",
+    "run_id": "42_message",
+    "id": "364a5abc868afca6",
+    "sha256": "63a6a215005bf13c31ce9a337966f417c0e33064b8031e9c7f51bb6aa26b3707",
+    "epoch": 38
+  },
+  "43_message.pt": {
+    "path": "/workspace/study-v8/364a5abc868afca6/runs/43_message/best.pt",
+    "run_id": "43_message",
+    "id": "364a5abc868afca6",
+    "sha256": "204ce606535feb7713292a68a3aafc926624e4e3ed3d9edc39c0012e5cfd9b60",
+    "epoch": 30
+  },
+  "45_message.pt": {
+    "path": "/workspace/study-v8/364a5abc868afca6/runs/45_message/best.pt",
+    "run_id": "45_message",
+    "id": "364a5abc868afca6",
+    "sha256": "56b53f238816e0f57c1f4c1030a0b5c6c308570fd38407c5a4093c7b16347e59",
+    "epoch": 38
+  },
+  "42_focus.pt": {
+    "path": "/workspace/study-v9/6dcc8fc803f87543/runs/42_focus/best.pt",
+    "run_id": "42_focus",
+    "id": "6dcc8fc803f87543",
+    "sha256": "844e44f7eba701eefc9a4141da180b4d077785ff1d4edb6e3ce2c9c7c5a6b3bb",
+    "epoch": 1
+  },
+  "43_focus.pt": {
+    "path": "/workspace/study-v9/6dcc8fc803f87543/runs/43_focus/best.pt",
+    "run_id": "43_focus",
+    "id": "6dcc8fc803f87543",
+    "sha256": "63b0c4df13c948e3e8dc4a6b2311160a2edda309aea689fc1ea1710756b59991",
+    "epoch": 1
+  },
+  "45_focus.pt": {
+    "path": "/workspace/study-v9/6dcc8fc803f87543/runs/45_focus/best.pt",
+    "run_id": "45_focus",
+    "id": "6dcc8fc803f87543",
+    "sha256": "5cb8cf851733d3b565e7d7bcda6ccaae9598300d93129ad49156fcb2be2d85c9",
+    "epoch": 1
+  }
+}

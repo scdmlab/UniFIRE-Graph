@@ -1,0 +1,9 @@
+{
+  "arms": ["node", "uniform", "motion"],
+  "frozen_channels": [0,1],
+  "epochs": 12,
+  "lr": 0.0015,
+  "train": "Freeze V8 Message and retain AF and BA. Learn a shared readout of five logit corrections from the seven V8 predictions, observed features and five propagation maps. Compare local information, uniform means, and directed transport with recent thermal displacement, terrain and predicted BA. T=1 disables temporal displacement.",
+  "hypothesis": "V12 helped long-history BA but did not improve five-day growth consistently. V13 altered too many outputs, and V14 only refined BA. Test whether recent observed motion can improve D1 and nonempty FFPM without changing the two present-day maps.",
+  "target": "Check six-length composite, ten-day composite, AF, BA, D1 to D5 and nonempty FFPM. Compare to V8 Message, V11 Local and both matched controls, stratified by seed and fire. Check false positives on fires without growth. Validation only."
+}

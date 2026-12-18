@@ -1,0 +1,628 @@
+{
+  "protocol": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "version": 2,
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "validation_count": 360,
+  "selection_rule": "Post hoc sensitivity analysis after observing degenerate predictions from separate progression models. Keep the original validation-selected recipes fixed and recompute all reported scores over the retained runs. Subset validation ranks can differ.",
+  "common_recipe": {
+    "loss": "bce_dice",
+    "physics": "both",
+    "model_count": 5,
+    "seed_count": 3,
+    "mean_validation_score": 0.4362770886663275
+  },
+  "selected_by_model": {
+    "graph": {
+      "model": "graph",
+      "loss": "bce_dice",
+      "physics": "none",
+      "seed_count": 3,
+      "mean_validation_score": 0.46236681873919233
+    },
+    "no_graph": {
+      "model": "no_graph",
+      "loss": "dice",
+      "physics": "none",
+      "seed_count": 3,
+      "mean_validation_score": 0.4661969764837148
+    },
+    "unet": {
+      "model": "unet",
+      "loss": "bce_dice",
+      "physics": "both",
+      "seed_count": 3,
+      "mean_validation_score": 0.4446788661516825
+    },
+    "convlstm": {
+      "model": "convlstm",
+      "loss": "bce_dice",
+      "physics": "local",
+      "seed_count": 3,
+      "mean_validation_score": 0.3963098725517929
+    },
+    "swinunetr": {
+      "model": "swinunetr",
+      "loss": "bce_dice",
+      "physics": "both",
+      "seed_count": 3,
+      "mean_validation_score": 0.42629555932748636
+    }
+  },
+  "runs": [
+    {
+      "run_id": "42_graph_bce_dice_both",
+      "seed": 42,
+      "model": "graph",
+      "loss": "bce_dice",
+      "physics": "both",
+      "source": "colab",
+      "validation_score": 0.46401231420134237
+    },
+    {
+      "run_id": "42_graph_bce_dice_none",
+      "seed": 42,
+      "model": "graph",
+      "loss": "bce_dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.45791145813402734
+    },
+    {
+      "run_id": "42_graph_bce_dice_state",
+      "seed": 42,
+      "model": "graph",
+      "loss": "bce_dice",
+      "physics": "state",
+      "source": "colab",
+      "validation_score": 0.4572692738299387
+    },
+    {
+      "run_id": "42_graph_bce_dice_local",
+      "seed": 42,
+      "model": "graph",
+      "loss": "bce_dice",
+      "physics": "local",
+      "source": "colab",
+      "validation_score": 0.459561869502971
+    },
+    {
+      "run_id": "42_no_graph_dice_none",
+      "seed": 42,
+      "model": "no_graph",
+      "loss": "dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.4570277159288727
+    },
+    {
+      "run_id": "42_no_graph_bce_dice_both",
+      "seed": 42,
+      "model": "no_graph",
+      "loss": "bce_dice",
+      "physics": "both",
+      "source": "colab",
+      "validation_score": 0.4453921440791677
+    },
+    {
+      "run_id": "42_no_graph_bce_dice_none",
+      "seed": 42,
+      "model": "no_graph",
+      "loss": "bce_dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.45654730008410543
+    },
+    {
+      "run_id": "42_no_graph_bce_dice_state",
+      "seed": 42,
+      "model": "no_graph",
+      "loss": "bce_dice",
+      "physics": "state",
+      "source": "colab",
+      "validation_score": 0.436566652431487
+    },
+    {
+      "run_id": "42_no_graph_bce_dice_local",
+      "seed": 42,
+      "model": "no_graph",
+      "loss": "bce_dice",
+      "physics": "local",
+      "source": "colab",
+      "validation_score": 0.4385497271165865
+    },
+    {
+      "run_id": "42_unet_bce_dice_both",
+      "seed": 42,
+      "model": "unet",
+      "loss": "bce_dice",
+      "physics": "both",
+      "source": "colab",
+      "validation_score": 0.44713630014241496
+    },
+    {
+      "run_id": "42_unet_bce_dice_none",
+      "seed": 42,
+      "model": "unet",
+      "loss": "bce_dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.4479196729696649
+    },
+    {
+      "run_id": "42_unet_bce_dice_state",
+      "seed": 42,
+      "model": "unet",
+      "loss": "bce_dice",
+      "physics": "state",
+      "source": "colab",
+      "validation_score": 0.4189307946967647
+    },
+    {
+      "run_id": "42_unet_bce_dice_local",
+      "seed": 42,
+      "model": "unet",
+      "loss": "bce_dice",
+      "physics": "local",
+      "source": "colab",
+      "validation_score": 0.442521313078401
+    },
+    {
+      "run_id": "42_convlstm_bce_dice_both",
+      "seed": 42,
+      "model": "convlstm",
+      "loss": "bce_dice",
+      "physics": "both",
+      "source": "colab",
+      "validation_score": 0.38878744081473343
+    },
+    {
+      "run_id": "42_convlstm_bce_dice_none",
+      "seed": 42,
+      "model": "convlstm",
+      "loss": "bce_dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.3823768993033982
+    },
+    {
+      "run_id": "42_convlstm_bce_dice_state",
+      "seed": 42,
+      "model": "convlstm",
+      "loss": "bce_dice",
+      "physics": "state",
+      "source": "colab",
+      "validation_score": 0.3782156357085351
+    },
+    {
+      "run_id": "42_convlstm_bce_dice_local",
+      "seed": 42,
+      "model": "convlstm",
+      "loss": "bce_dice",
+      "physics": "local",
+      "source": "colab",
+      "validation_score": 0.3848166957176098
+    },
+    {
+      "run_id": "42_swinunetr_bce_dice_both",
+      "seed": 42,
+      "model": "swinunetr",
+      "loss": "bce_dice",
+      "physics": "both",
+      "source": "colab",
+      "validation_score": 0.43104934714316956
+    },
+    {
+      "run_id": "42_swinunetr_bce_dice_none",
+      "seed": 42,
+      "model": "swinunetr",
+      "loss": "bce_dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.4273882480897529
+    },
+    {
+      "run_id": "42_swinunetr_bce_dice_state",
+      "seed": 42,
+      "model": "swinunetr",
+      "loss": "bce_dice",
+      "physics": "state",
+      "source": "colab",
+      "validation_score": 0.43466905123831445
+    },
+    {
+      "run_id": "42_swinunetr_bce_dice_local",
+      "seed": 42,
+      "model": "swinunetr",
+      "loss": "bce_dice",
+      "physics": "local",
+      "source": "colab",
+      "validation_score": 0.42924207879459925
+    },
+    {
+      "run_id": "43_graph_bce_dice_both",
+      "seed": 43,
+      "model": "graph",
+      "loss": "bce_dice",
+      "physics": "both",
+      "source": "colab",
+      "validation_score": 0.4695778432392215
+    },
+    {
+      "run_id": "43_graph_bce_dice_none",
+      "seed": 43,
+      "model": "graph",
+      "loss": "bce_dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.4678919858898962
+    },
+    {
+      "run_id": "43_graph_bce_dice_state",
+      "seed": 43,
+      "model": "graph",
+      "loss": "bce_dice",
+      "physics": "state",
+      "source": "colab",
+      "validation_score": 0.4700235025667184
+    },
+    {
+      "run_id": "43_graph_bce_dice_local",
+      "seed": 43,
+      "model": "graph",
+      "loss": "bce_dice",
+      "physics": "local",
+      "source": "colab",
+      "validation_score": 0.4640815292583635
+    },
+    {
+      "run_id": "43_no_graph_dice_none",
+      "seed": 43,
+      "model": "no_graph",
+      "loss": "dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.4710487541879877
+    },
+    {
+      "run_id": "43_no_graph_bce_dice_both",
+      "seed": 43,
+      "model": "no_graph",
+      "loss": "bce_dice",
+      "physics": "both",
+      "source": "colab",
+      "validation_score": 0.4553203388344505
+    },
+    {
+      "run_id": "43_no_graph_bce_dice_none",
+      "seed": 43,
+      "model": "no_graph",
+      "loss": "bce_dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.4422048587925825
+    },
+    {
+      "run_id": "43_no_graph_bce_dice_state",
+      "seed": 43,
+      "model": "no_graph",
+      "loss": "bce_dice",
+      "physics": "state",
+      "source": "colab",
+      "validation_score": 0.4581807448067405
+    },
+    {
+      "run_id": "43_no_graph_bce_dice_local",
+      "seed": 43,
+      "model": "no_graph",
+      "loss": "bce_dice",
+      "physics": "local",
+      "source": "colab",
+      "validation_score": 0.4612132991309071
+    },
+    {
+      "run_id": "43_unet_bce_dice_both",
+      "seed": 43,
+      "model": "unet",
+      "loss": "bce_dice",
+      "physics": "both",
+      "source": "colab",
+      "validation_score": 0.4373074590977411
+    },
+    {
+      "run_id": "43_unet_bce_dice_none",
+      "seed": 43,
+      "model": "unet",
+      "loss": "bce_dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.42513352613188177
+    },
+    {
+      "run_id": "43_unet_bce_dice_state",
+      "seed": 43,
+      "model": "unet",
+      "loss": "bce_dice",
+      "physics": "state",
+      "source": "colab",
+      "validation_score": 0.42938191007132326
+    },
+    {
+      "run_id": "43_unet_bce_dice_local",
+      "seed": 43,
+      "model": "unet",
+      "loss": "bce_dice",
+      "physics": "local",
+      "source": "colab",
+      "validation_score": 0.43164737644062207
+    },
+    {
+      "run_id": "43_convlstm_bce_dice_both",
+      "seed": 43,
+      "model": "convlstm",
+      "loss": "bce_dice",
+      "physics": "both",
+      "source": "colab",
+      "validation_score": 0.387866741506717
+    },
+    {
+      "run_id": "43_convlstm_bce_dice_none",
+      "seed": 43,
+      "model": "convlstm",
+      "loss": "bce_dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.38144739028746133
+    },
+    {
+      "run_id": "43_convlstm_bce_dice_state",
+      "seed": 43,
+      "model": "convlstm",
+      "loss": "bce_dice",
+      "physics": "state",
+      "source": "colab",
+      "validation_score": 0.40843117021108677
+    },
+    {
+      "run_id": "43_convlstm_bce_dice_local",
+      "seed": 43,
+      "model": "convlstm",
+      "loss": "bce_dice",
+      "physics": "local",
+      "source": "colab",
+      "validation_score": 0.4146210649647673
+    },
+    {
+      "run_id": "43_swinunetr_bce_dice_both",
+      "seed": 43,
+      "model": "swinunetr",
+      "loss": "bce_dice",
+      "physics": "both",
+      "source": "colab",
+      "validation_score": 0.4175474854384824
+    },
+    {
+      "run_id": "43_swinunetr_bce_dice_none",
+      "seed": 43,
+      "model": "swinunetr",
+      "loss": "bce_dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.4175831794571066
+    },
+    {
+      "run_id": "43_swinunetr_bce_dice_state",
+      "seed": 43,
+      "model": "swinunetr",
+      "loss": "bce_dice",
+      "physics": "state",
+      "source": "colab",
+      "validation_score": 0.4186022892154056
+    },
+    {
+      "run_id": "43_swinunetr_bce_dice_local",
+      "seed": 43,
+      "model": "swinunetr",
+      "loss": "bce_dice",
+      "physics": "local",
+      "source": "colab",
+      "validation_score": 0.4125864557992404
+    },
+    {
+      "run_id": "45_graph_bce_dice_both",
+      "seed": 45,
+      "model": "graph",
+      "loss": "bce_dice",
+      "physics": "both",
+      "source": "colab",
+      "validation_score": 0.46338894455478735
+    },
+    {
+      "run_id": "45_graph_bce_dice_none",
+      "seed": 45,
+      "model": "graph",
+      "loss": "bce_dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.4612970121936535
+    },
+    {
+      "run_id": "45_graph_bce_dice_state",
+      "seed": 45,
+      "model": "graph",
+      "loss": "bce_dice",
+      "physics": "state",
+      "source": "colab",
+      "validation_score": 0.4720343856320628
+    },
+    {
+      "run_id": "45_graph_bce_dice_local",
+      "seed": 45,
+      "model": "graph",
+      "loss": "bce_dice",
+      "physics": "local",
+      "source": "colab",
+      "validation_score": 0.44382061442972226
+    },
+    {
+      "run_id": "45_no_graph_dice_none",
+      "seed": 45,
+      "model": "no_graph",
+      "loss": "dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.4705144593342839
+    },
+    {
+      "run_id": "45_no_graph_bce_dice_both",
+      "seed": 45,
+      "model": "no_graph",
+      "loss": "bce_dice",
+      "physics": "both",
+      "source": "colab",
+      "validation_score": 0.4659143167754551
+    },
+    {
+      "run_id": "45_no_graph_bce_dice_none",
+      "seed": 45,
+      "model": "no_graph",
+      "loss": "bce_dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.4691470635473564
+    },
+    {
+      "run_id": "45_no_graph_bce_dice_state",
+      "seed": 45,
+      "model": "no_graph",
+      "loss": "bce_dice",
+      "physics": "state",
+      "source": "colab",
+      "validation_score": 0.46405927340459985
+    },
+    {
+      "run_id": "45_no_graph_bce_dice_local",
+      "seed": 45,
+      "model": "no_graph",
+      "loss": "bce_dice",
+      "physics": "local",
+      "source": "colab",
+      "validation_score": 0.45439978328737357
+    },
+    {
+      "run_id": "45_unet_bce_dice_both",
+      "seed": 45,
+      "model": "unet",
+      "loss": "bce_dice",
+      "physics": "both",
+      "source": "colab",
+      "validation_score": 0.44959283921489157
+    },
+    {
+      "run_id": "45_unet_bce_dice_none",
+      "seed": 45,
+      "model": "unet",
+      "loss": "bce_dice",
+      "physics": "none",
+      "source": "colab",
+      "validation_score": 0.4525471944853528
+    },
+    {
+      "run_id": "45_unet_bce_dice_state",
+      "seed": 45,
+      "model": "unet",
+      "loss": "bce_dice",
+      "physics": "state",
+      "source": "colab",
+      "validation_score": 0.4474908237777763
+    },
+    {
+      "run_id": "45_unet_bce_dice_local",
+      "seed": 45,
+      "model": "unet",
+      "loss": "bce_dice",
+      "physics": "local",
+      "source": "colab",
+      "validation_score": 0.42751195127749236
+    },
+    {
+      "run_id": "45_convlstm_bce_dice_both",
+      "seed": 45,
+      "model": "convlstm",
+      "loss": "bce_dice",
+      "physics": "both",
+      "source": "nrp",
+      "validation_score": 0.3909729695515299
+    },
+    {
+      "run_id": "45_convlstm_bce_dice_none",
+      "seed": 45,
+      "model": "convlstm",
+      "loss": "bce_dice",
+      "physics": "none",
+      "source": "nrp",
+      "validation_score": 0.41245864545396477
+    },
+    {
+      "run_id": "45_convlstm_bce_dice_state",
+      "seed": 45,
+      "model": "convlstm",
+      "loss": "bce_dice",
+      "physics": "state",
+      "source": "nrp",
+      "validation_score": 0.3927569996285893
+    },
+    {
+      "run_id": "45_convlstm_bce_dice_local",
+      "seed": 45,
+      "model": "convlstm",
+      "loss": "bce_dice",
+      "physics": "local",
+      "source": "nrp",
+      "validation_score": 0.38949185697300165
+    },
+    {
+      "run_id": "45_swinunetr_bce_dice_both",
+      "seed": 45,
+      "model": "swinunetr",
+      "loss": "bce_dice",
+      "physics": "both",
+      "source": "nrp",
+      "validation_score": 0.43028984540080706
+    },
+    {
+      "run_id": "45_swinunetr_bce_dice_none",
+      "seed": 45,
+      "model": "swinunetr",
+      "loss": "bce_dice",
+      "physics": "none",
+      "source": "nrp",
+      "validation_score": 0.4264066590805267
+    },
+    {
+      "run_id": "45_swinunetr_bce_dice_state",
+      "seed": 45,
+      "model": "swinunetr",
+      "loss": "bce_dice",
+      "physics": "state",
+      "source": "nrp",
+      "validation_score": 0.42557214581076613
+    },
+    {
+      "run_id": "45_swinunetr_bce_dice_local",
+      "seed": 45,
+      "model": "swinunetr",
+      "loss": "bce_dice",
+      "physics": "local",
+      "source": "nrp",
+      "validation_score": 0.4268472773032655
+    }
+  ],
+  "common_factorial_count": 60,
+  "per_architecture_selected_count": 15,
+  "source_plan_id": "116e14b210b9daed5324a4a10fdd0aef91e22ca05243fadc9946ee169e76162c",
+  "plan_id": "40be377b50ac47e16430ab1a26648994e74eaba2b4f7f3e7a0b11da7bc5721dc"
+}

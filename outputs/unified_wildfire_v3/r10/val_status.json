@@ -1,0 +1,52 @@
+[
+  {
+    "name": "tang-wfv3-97f429cb1d-val-a100-0-hlx6x",
+    "phase": "Succeeded",
+    "node": "node-2-3.sdsc.optiputer.net",
+    "util": "89, 3803",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED val 5",
+    "seconds_per_epoch": 3.23,
+    "finished": 5
+  },
+  {
+    "name": "tang-wfv3-97f429cb1d-val-a100-1-j6xlf",
+    "phase": "Succeeded",
+    "node": "node-1-1.sdsc.optiputer.net",
+    "util": "90, 3799",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED val 4",
+    "seconds_per_epoch": 3.18,
+    "finished": 4
+  },
+  {
+    "name": "tang-wfv3-97f429cb1d-val-a100-2-dkm9h",
+    "phase": "Succeeded",
+    "node": "node-1-1.sdsc.optiputer.net",
+    "util": "0, 4",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED val 0",
+    "finished": 0
+  },
+  {
+    "name": "tang-wfv3-97f429cb1d-val-a100-3-2wd4d",
+    "phase": "Succeeded",
+    "node": "node-1-1.sdsc.optiputer.net",
+    "util": "0, 4",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED val 0",
+    "finished": 0
+  },
+  {
+    "name": "tang-wfv3-97f429cb1d-val-general-3-7cbgl",
+    "phase": "Pending",
+    "node": null,
+    "reason": "queued"
+  },
+  {
+    "name": "tang-wfv3-97f429cb1d-val-kata-2-mf9vc",
+    "phase": "Pending",
+    "node": "bak-hpc1.csub.edu",
+    "reason": "ContainerCreating"
+  }
+]

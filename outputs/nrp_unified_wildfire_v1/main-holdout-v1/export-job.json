@@ -1,0 +1,85 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "tang-wf-holdout-results-v1",
+    "namespace": "scdmlab",
+    "labels": {
+      "app.kubernetes.io/part-of": "tang-wf-main-holdout",
+      "scdmlab/member": "tang"
+    }
+  },
+  "spec": {
+    "backoffLimit": 2,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app.kubernetes.io/part-of": "tang-wf-main-holdout",
+          "scdmlab/member": "tang"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "export",
+            "image": "python:3.11-slim",
+            "command": [
+              "python",
+              "-u",
+              "-c",
+              "import base64,hashlib,json,zlib\nfrom pathlib import Path\nd=Path('/workspace/main-holdout-v1')\nplan=json.loads((d/'plan.json').read_text())\nids=[r['run_id'] for r in plan['runs']]\nrecords=[json.loads((d/'results'/(i+'.json')).read_text()) for i in ids]\nassert all(r['run_id']==i and r['plan_id']==plan['plan_id'] for i,r in zip(ids,records))\nblob=json.dumps(records,separators=(',',':')).encode()\nencoded=base64.b64encode(zlib.compress(blob,9)).decode()\nprint('SHA256 '+hashlib.sha256(blob).hexdigest())\nfor n in range(0,len(encoded),8000): print('DATA '+encoded[n:n+8000])\nprint('COMPLETE '+str(len(records)))"
+            ],
+            "env": [
+              {
+                "name": "WILDFIRE_SLOT",
+                "value": "0"
+              },
+              {
+                "name": "NODE_NAME",
+                "valueFrom": {
+                  "fieldRef": {
+                    "fieldPath": "spec.nodeName"
+                  }
+                }
+              },
+              {
+                "name": "OMP_NUM_THREADS",
+                "value": "2"
+              },
+              {
+                "name": "WILDFIRE_SLOTS",
+                "value": "1"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "1",
+                "memory": "512Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "project",
+                "mountPath": "/workspace"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "project",
+            "persistentVolumeClaim": {
+              "claimName": "tang-unified-wildfire-v1"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

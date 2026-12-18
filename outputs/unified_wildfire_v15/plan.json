@@ -1,0 +1,155 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "reference": "364a5abc868afca6",
+  "initial": {
+    "42": {
+      "path": "/workspace/study-v8/364a5abc868afca6/runs/42_message/best.pt",
+      "run_id": "42_message",
+      "sha256": "63a6a215005bf13c31ce9a337966f417c0e33064b8031e9c7f51bb6aa26b3707",
+      "epoch": 38
+    },
+    "43": {
+      "path": "/workspace/study-v8/364a5abc868afca6/runs/43_message/best.pt",
+      "run_id": "43_message",
+      "sha256": "204ce606535feb7713292a68a3aafc926624e4e3ed3d9edc39c0012e5cfd9b60",
+      "epoch": 30
+    },
+    "45": {
+      "path": "/workspace/study-v8/364a5abc868afca6/runs/45_message/best.pt",
+      "run_id": "45_message",
+      "sha256": "56b53f238816e0f57c1f4c1030a0b5c6c308570fd38407c5a4093c7b16347e59",
+      "epoch": 38
+    }
+  },
+  "validate_every": 2,
+  "arms": [
+    "node",
+    "uniform",
+    "motion"
+  ],
+  "frozen_channels": [
+    0,
+    1
+  ],
+  "epochs": 12,
+  "lr": 0.0015,
+  "train": "Freeze V8 Message and retain AF and BA. Learn a shared readout of five logit corrections from the seven V8 predictions, observed features and five propagation maps. Compare local information, uniform means, and directed transport with recent thermal displacement, terrain and predicted BA. T=1 disables temporal displacement.",
+  "hypothesis": "V12 helped long-history BA but did not improve five-day growth consistently. V13 altered too many outputs, and V14 only refined BA. Test whether recent observed motion can improve D1 and nonempty FFPM without changing the two present-day maps.",
+  "target": "Check six-length composite, ten-day composite, AF, BA, D1 to D5 and nonempty FFPM. Compare to V8 Message, V11 Local and both matched controls, stratified by seed and fire. Check false positives on fires without growth. Validation only.",
+  "version": 15,
+  "params": 328792,
+  "trainable": 821,
+  "lanes": 3,
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "node",
+      "run_id": "42_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "uniform",
+      "run_id": "42_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "motion",
+      "run_id": "42_motion",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "node",
+      "run_id": "43_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "uniform",
+      "run_id": "43_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "motion",
+      "run_id": "43_motion",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "node",
+      "run_id": "45_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "uniform",
+      "run_id": "45_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "motion",
+      "run_id": "45_motion",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    }
+  ],
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "universal_v8.py": "1b7b07df755378ef3933ee63989438d357692a42e6cb88d6b339feb1151defad",
+    "worker_v15.py": "03f967352775bcc129e21a4be454b6f4a9dfeb2c3af66e04c0ce09a66ea5c78c",
+    "universal_v15.py": "1aec7d99cdd55898f13c7c33c049555bd431d2003e26ada3f7437475aab3ceb3"
+  },
+  "id": "db30257fe7a29353",
+  "plan_id": "db30257fe7a29353"
+}

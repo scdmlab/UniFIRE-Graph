@@ -1,0 +1,542 @@
+[
+  {
+    "events": [
+      "20777134",
+      "20899673"
+    ],
+    "offset": [
+      -152,
+      -129
+    ],
+    "votes": 336,
+    "static_pixels": 13208,
+    "input_days": 11,
+    "same_day_pixels": 145288,
+    "same_cutoffs": 2,
+    "full_history_pixels": 26416,
+    "active_both": 92,
+    "burn_both": 13,
+    "front_both": 88,
+    "active_either": 92,
+    "burn_either": 13,
+    "front_either": 88,
+    "group": "训练与选模",
+    "folds": [
+      1,
+      -1
+    ]
+  },
+  {
+    "events": [
+      "21889779",
+      "21997828"
+    ],
+    "offset": [
+      222,
+      6
+    ],
+    "votes": 180,
+    "static_pixels": 8500,
+    "input_days": 9,
+    "same_day_pixels": 76500,
+    "same_cutoffs": 0,
+    "full_history_pixels": 0,
+    "active_both": 0,
+    "burn_both": 0,
+    "front_both": 0,
+    "active_either": 0,
+    "burn_either": 0,
+    "front_either": 0,
+    "group": "训练池同折",
+    "folds": [
+      3,
+      3
+    ]
+  },
+  {
+    "events": [
+      "21889943",
+      "21890524"
+    ],
+    "offset": [
+      164,
+      -7
+    ],
+    "votes": 600,
+    "static_pixels": 22908,
+    "input_days": 22,
+    "same_day_pixels": 503956,
+    "same_cutoffs": 4,
+    "full_history_pixels": 91612,
+    "active_both": 0,
+    "burn_both": 45,
+    "front_both": 15,
+    "active_either": 0,
+    "burn_either": 57,
+    "front_either": 15,
+    "group": "训练池跨折",
+    "folds": [
+      4,
+      3
+    ]
+  },
+  {
+    "events": [
+      "21890502",
+      "21890524"
+    ],
+    "offset": [
+      -218,
+      193
+    ],
+    "votes": 36,
+    "static_pixels": 2394,
+    "input_days": 10,
+    "same_day_pixels": 23940,
+    "same_cutoffs": 1,
+    "full_history_pixels": 2394,
+    "active_both": 0,
+    "burn_both": 8,
+    "front_both": 0,
+    "active_either": 0,
+    "burn_either": 8,
+    "front_either": 0,
+    "group": "训练与选模",
+    "folds": [
+      -1,
+      3
+    ]
+  },
+  {
+    "events": [
+      "21997828",
+      "24332704"
+    ],
+    "offset": [
+      43,
+      -77
+    ],
+    "votes": 32,
+    "static_pixels": 34731,
+    "input_days": 0,
+    "same_day_pixels": 0,
+    "same_cutoffs": 0,
+    "full_history_pixels": 0,
+    "active_both": 0,
+    "burn_both": 0,
+    "front_both": 0,
+    "active_either": 0,
+    "burn_either": 0,
+    "front_either": 0,
+    "group": "训练与选模",
+    "folds": [
+      3,
+      -1
+    ]
+  },
+  {
+    "events": [
+      "21998313",
+      "22141596"
+    ],
+    "offset": [
+      9,
+      72
+    ],
+    "votes": 1267,
+    "static_pixels": 45448,
+    "input_days": 0,
+    "same_day_pixels": 0,
+    "same_cutoffs": 0,
+    "full_history_pixels": 0,
+    "active_both": 0,
+    "burn_both": 0,
+    "front_both": 0,
+    "active_either": 0,
+    "burn_either": 0,
+    "front_either": 0,
+    "group": "训练与选模",
+    "folds": [
+      2,
+      -1
+    ]
+  },
+  {
+    "events": [
+      "21998313",
+      "24333000"
+    ],
+    "offset": [
+      199,
+      -215
+    ],
+    "votes": 13,
+    "static_pixels": 2262,
+    "input_days": 0,
+    "same_day_pixels": 0,
+    "same_cutoffs": 0,
+    "full_history_pixels": 0,
+    "active_both": 0,
+    "burn_both": 0,
+    "front_both": 0,
+    "active_either": 0,
+    "burn_either": 0,
+    "front_either": 0,
+    "group": "训练池跨折",
+    "folds": [
+      2,
+      0
+    ]
+  },
+  {
+    "events": [
+      "22938749",
+      "24103571"
+    ],
+    "offset": [
+      78,
+      53
+    ],
+    "votes": 19,
+    "static_pixels": 30364,
+    "input_days": 0,
+    "same_day_pixels": 0,
+    "same_cutoffs": 0,
+    "full_history_pixels": 0,
+    "active_both": 0,
+    "burn_both": 0,
+    "front_both": 0,
+    "active_either": 0,
+    "burn_either": 0,
+    "front_either": 0,
+    "group": "训练池跨折",
+    "folds": [
+      2,
+      3
+    ]
+  },
+  {
+    "events": [
+      "23300669",
+      "24332622"
+    ],
+    "offset": [
+      70,
+      38
+    ],
+    "votes": 66,
+    "static_pixels": 36764,
+    "input_days": 0,
+    "same_day_pixels": 0,
+    "same_cutoffs": 0,
+    "full_history_pixels": 0,
+    "active_both": 0,
+    "burn_both": 0,
+    "front_both": 0,
+    "active_either": 0,
+    "burn_either": 0,
+    "front_either": 0,
+    "group": "训练池跨折",
+    "folds": [
+      2,
+      0
+    ]
+  },
+  {
+    "events": [
+      "23300669",
+      "24332647"
+    ],
+    "offset": [
+      -108,
+      179
+    ],
+    "votes": 3,
+    "static_pixels": 10839,
+    "input_days": 0,
+    "same_day_pixels": 0,
+    "same_cutoffs": 0,
+    "full_history_pixels": 0,
+    "active_both": 0,
+    "burn_both": 0,
+    "front_both": 0,
+    "active_either": 0,
+    "burn_either": 0,
+    "front_either": 0,
+    "group": "训练池同折",
+    "folds": [
+      2,
+      2
+    ]
+  },
+  {
+    "events": [
+      "24332592",
+      "24332622"
+    ],
+    "offset": [
+      -229,
+      191
+    ],
+    "votes": 28,
+    "static_pixels": 1755,
+    "input_days": 15,
+    "same_day_pixels": 26325,
+    "same_cutoffs": 6,
+    "full_history_pixels": 10530,
+    "active_both": 0,
+    "burn_both": 6,
+    "front_both": 0,
+    "active_either": 0,
+    "burn_either": 6,
+    "front_either": 0,
+    "group": "训练池跨折",
+    "folds": [
+      1,
+      0
+    ]
+  },
+  {
+    "events": [
+      "24332622",
+      "24332647"
+    ],
+    "offset": [
+      -178,
+      141
+    ],
+    "votes": 208,
+    "static_pixels": 8970,
+    "input_days": 15,
+    "same_day_pixels": 134550,
+    "same_cutoffs": 6,
+    "full_history_pixels": 53820,
+    "active_both": 70,
+    "burn_both": 2133,
+    "front_both": 57,
+    "active_either": 70,
+    "burn_either": 2133,
+    "front_either": 57,
+    "group": "训练池跨折",
+    "folds": [
+      0,
+      2
+    ]
+  },
+  {
+    "events": [
+      "24332732",
+      "24332746"
+    ],
+    "offset": [
+      -58,
+      236
+    ],
+    "votes": 46,
+    "static_pixels": 3960,
+    "input_days": 11,
+    "same_day_pixels": 43560,
+    "same_cutoffs": 2,
+    "full_history_pixels": 7920,
+    "active_both": 0,
+    "burn_both": 358,
+    "front_both": 0,
+    "active_either": 0,
+    "burn_either": 358,
+    "front_either": 0,
+    "group": "训练池跨折",
+    "folds": [
+      0,
+      3
+    ]
+  },
+  {
+    "events": [
+      "24332939",
+      "24462263"
+    ],
+    "offset": [
+      91,
+      25
+    ],
+    "votes": 1026,
+    "static_pixels": 38115,
+    "input_days": 21,
+    "same_day_pixels": 800415,
+    "same_cutoffs": 12,
+    "full_history_pixels": 457380,
+    "active_both": 3443,
+    "burn_both": 219310,
+    "front_both": 2535,
+    "active_either": 3449,
+    "burn_either": 219325,
+    "front_either": 2538,
+    "group": "训练与选模",
+    "folds": [
+      -1,
+      4
+    ]
+  },
+  {
+    "events": [
+      "24332939",
+      "24462488"
+    ],
+    "offset": [
+      -194,
+      99
+    ],
+    "votes": 216,
+    "static_pixels": 9734,
+    "input_days": 21,
+    "same_day_pixels": 204414,
+    "same_cutoffs": 12,
+    "full_history_pixels": 116808,
+    "active_both": 0,
+    "burn_both": 0,
+    "front_both": 0,
+    "active_either": 0,
+    "burn_either": 72,
+    "front_either": 0,
+    "group": "训练与选模",
+    "folds": [
+      -1,
+      3
+    ]
+  },
+  {
+    "events": [
+      "24333012",
+      "24462819"
+    ],
+    "offset": [
+      137,
+      192
+    ],
+    "votes": 182,
+    "static_pixels": 7616,
+    "input_days": 0,
+    "same_day_pixels": 0,
+    "same_cutoffs": 0,
+    "full_history_pixels": 0,
+    "active_both": 0,
+    "burn_both": 0,
+    "front_both": 0,
+    "active_either": 0,
+    "burn_either": 0,
+    "front_either": 0,
+    "group": "训练池跨折",
+    "folds": [
+      2,
+      4
+    ]
+  },
+  {
+    "events": [
+      "24333012",
+      "24462847"
+    ],
+    "offset": [
+      25,
+      11
+    ],
+    "votes": 1566,
+    "static_pixels": 56595,
+    "input_days": 10,
+    "same_day_pixels": 565950,
+    "same_cutoffs": 1,
+    "full_history_pixels": 56595,
+    "active_both": 0,
+    "burn_both": 4495,
+    "front_both": 8,
+    "active_either": 0,
+    "burn_either": 4495,
+    "front_either": 8,
+    "group": "训练池跨折",
+    "folds": [
+      2,
+      4
+    ]
+  },
+  {
+    "events": [
+      "24461320",
+      "24461328"
+    ],
+    "offset": [
+      -175,
+      238
+    ],
+    "votes": 18,
+    "static_pixels": 1458,
+    "input_days": 11,
+    "same_day_pixels": 16038,
+    "same_cutoffs": 2,
+    "full_history_pixels": 2916,
+    "active_both": 0,
+    "burn_both": 0,
+    "front_both": 0,
+    "active_either": 0,
+    "burn_either": 0,
+    "front_either": 0,
+    "group": "训练与选模",
+    "folds": [
+      4,
+      -1
+    ]
+  },
+  {
+    "events": [
+      "24462488",
+      "24462610"
+    ],
+    "offset": [
+      -233,
+      136
+    ],
+    "votes": 28,
+    "static_pixels": 2760,
+    "input_days": 21,
+    "same_day_pixels": 57960,
+    "same_cutoffs": 10,
+    "full_history_pixels": 27600,
+    "active_both": 0,
+    "burn_both": 0,
+    "front_both": 0,
+    "active_either": 0,
+    "burn_either": 0,
+    "front_either": 0,
+    "group": "训练池跨折",
+    "folds": [
+      3,
+      0
+    ]
+  },
+  {
+    "events": [
+      "24462819",
+      "24462847"
+    ],
+    "offset": [
+      -112,
+      -181
+    ],
+    "votes": 272,
+    "static_pixels": 10800,
+    "input_days": 16,
+    "same_day_pixels": 172800,
+    "same_cutoffs": 7,
+    "full_history_pixels": 75600,
+    "active_both": 524,
+    "burn_both": 2032,
+    "front_both": 260,
+    "active_either": 525,
+    "burn_either": 2039,
+    "front_either": 260,
+    "group": "训练池同折",
+    "folds": [
+      4,
+      4
+    ]
+  }
+]

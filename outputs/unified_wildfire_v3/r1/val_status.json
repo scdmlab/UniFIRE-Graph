@@ -1,0 +1,28 @@
+[
+  {
+    "name": "tang-wfv3-35479bd2ed-val-a100-0-pgjw4",
+    "phase": "Pending",
+    "node": "gp-engine.hpc.okstate.edu",
+    "reason": "ContainerCreating"
+  },
+  {
+    "name": "tang-wfv3-35479bd2ed-val-a100-1-8kmzt",
+    "phase": "Running",
+    "node": "node-1-1.sdsc.optiputer.net",
+    "util": "89, 3783",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED val 5",
+    "seconds_per_epoch": 3.11,
+    "finished": 5
+  },
+  {
+    "name": "tang-wfv3-35479bd2ed-val-a100-2-mv6kb",
+    "phase": "Succeeded",
+    "node": "node-2-3.sdsc.optiputer.net",
+    "util": "86, 3803",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED val 4",
+    "seconds_per_epoch": 3.08,
+    "finished": 4
+  }
+]

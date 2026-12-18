@@ -1,0 +1,7 @@
+{
+  "source": "lag_v3.py",
+  "models": ["lag_self", "lag_one", "lag_three"],
+  "base": "bce_dice",
+  "physics": "arrival",
+  "aug": "d4"
+}

@@ -1,0 +1,404 @@
+{
+  "study": "Experiment 1 secondary control using four Graph checkpoints per seed",
+  "status": "Exploratory. The routing rule was proposed after viewing the test horizons.",
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "source": "Paired Graph BCE + Dice without physics. Post hoc 42/43/45 sensitivity subset.",
+  "protocol": "9445bd6405201338979a543cb5709222afd0198ada1c96b4d6b9f5fdc56968a7",
+  "event_counts_sha256": "0dba9b27ab926746906e94529ee2d9861f5bd3715843436bc09fad823ccaa50a",
+  "routing": "Separate AF, BA, D2\u2013D5. Unified D1. No recursive input.",
+  "metric": "Macro IoU by event, then seeds. Empty union gives 1. Equal task weighting.",
+  "intervals": "Paired bootstrap over fires only. Descriptive for a post hoc rule.",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 731
+  },
+  "auxiliary": "Cumulative BA is unavailable from channel counts alone.",
+  "val": {
+    "n_events": 7,
+    "af": {
+      "front_only": 0.664904125890293,
+      "separate": 0.664904125890293,
+      "front_only_by_seed": [
+        0.660827498106358,
+        0.660289393759769,
+        0.6735954858047524
+      ],
+      "front_only_minus_separate": {
+        "delta": 0.0,
+        "by_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "ba": {
+      "front_only": 0.6164995092911885,
+      "separate": 0.6164995092911885,
+      "front_only_by_seed": [
+        0.6184418137209368,
+        0.618050657761229,
+        0.6130060563913994
+      ],
+      "front_only_minus_separate": {
+        "delta": 0.0,
+        "by_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "front_day_1": {
+      "front_only": 0.10069930530147501,
+      "separate": 0.10608910177322492,
+      "front_only_by_seed": [
+        0.09598572782754666,
+        0.10808666676211372,
+        0.09802552131476464
+      ],
+      "front_only_minus_separate": {
+        "delta": -0.005389796471749927,
+        "by_seed": [
+          -0.005231652644824427,
+          0.00488101234666144,
+          -0.015818749117086795
+        ],
+        "event_ci95": [
+          -0.0180607519121047,
+          0.00561321146725195
+        ]
+      }
+    },
+    "front_day_2": {
+      "front_only": 0.17703232492386844,
+      "separate": 0.17703232492386844,
+      "front_only_by_seed": [
+        0.17145240092472797,
+        0.17338465429148334,
+        0.18625991955539403
+      ],
+      "front_only_minus_separate": {
+        "delta": 0.0,
+        "by_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "front_day_3": {
+      "front_only": 0.16330726436914858,
+      "separate": 0.16330726436914858,
+      "front_only_by_seed": [
+        0.1668884419476258,
+        0.15862580268447127,
+        0.1644075484753487
+      ],
+      "front_only_minus_separate": {
+        "delta": 0.0,
+        "by_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "front_day_4": {
+      "front_only": 0.16605451789573386,
+      "separate": 0.16605451789573386,
+      "front_only_by_seed": [
+        0.1792139309721243,
+        0.15554969103537358,
+        0.16339993167970382
+      ],
+      "front_only_minus_separate": {
+        "delta": 0.0,
+        "by_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "front_day_5": {
+      "front_only": 0.16438775619410922,
+      "separate": 0.16438775619410922,
+      "front_only_by_seed": [
+        0.17615206517913723,
+        0.15449893799099274,
+        0.1625122654121977
+      ],
+      "front_only_minus_separate": {
+        "delta": 0.0,
+        "by_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "front_mean": {
+      "front_only": 0.15429623373686704,
+      "separate": 0.15537419303121702,
+      "front_only_by_seed": [
+        0.1579385133702324,
+        0.15002915055288693,
+        0.15492103728748177
+      ],
+      "front_only_minus_separate": {
+        "delta": -0.0010779592943499835,
+        "by_seed": [
+          -0.0010463305289648843,
+          0.00097620246933229,
+          -0.003163749823417356
+        ],
+        "event_ci95": [
+          -0.0036121503824209336,
+          0.001122642293450386
+        ]
+      }
+    },
+    "three_task_mean": {
+      "front_only": 0.4785666229727828,
+      "separate": 0.47892594273756617,
+      "front_only_by_seed": [
+        0.4790692750658424,
+        0.4761230673579617,
+        0.48050752649454453
+      ],
+      "front_only_minus_separate": {
+        "delta": -0.00035931976478332476,
+        "by_seed": [
+          -0.0003487768429882933,
+          0.00032540082311075365,
+          -0.0010545832744724346
+        ],
+        "event_ci95": [
+          -0.001204050127473639,
+          0.0003742140978167993
+        ]
+      }
+    }
+  },
+  "test": {
+    "n_events": 12,
+    "af": {
+      "front_only": 0.5348383594643625,
+      "separate": 0.5348383594643625,
+      "front_only_by_seed": [
+        0.5894710159047265,
+        0.5121546625785293,
+        0.5028893999098323
+      ],
+      "front_only_minus_separate": {
+        "delta": 0.0,
+        "by_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "ba": {
+      "front_only": 0.5869894554937951,
+      "separate": 0.5869894554937951,
+      "front_only_by_seed": [
+        0.5710443981146032,
+        0.558847710249756,
+        0.6310762581170258
+      ],
+      "front_only_minus_separate": {
+        "delta": 0.0,
+        "by_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "front_day_1": {
+      "front_only": 0.16693252381567725,
+      "separate": 0.13127404554065294,
+      "front_only_by_seed": [
+        0.10677547213882045,
+        0.19873971978095487,
+        0.19528237952725636
+      ],
+      "front_only_minus_separate": {
+        "delta": 0.03565847827502431,
+        "by_seed": [
+          -0.0940870377827932,
+          0.09517855986188573,
+          0.1058839127459804
+        ],
+        "event_ci95": [
+          0.0005465592461994393,
+          0.09328203405448768
+        ]
+      }
+    },
+    "front_day_2": {
+      "front_only": 0.09101408438862223,
+      "separate": 0.09101408438862223,
+      "front_only_by_seed": [
+        0.11715414576222626,
+        0.03302079666738022,
+        0.12286731073626021
+      ],
+      "front_only_minus_separate": {
+        "delta": 0.0,
+        "by_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "front_day_3": {
+      "front_only": 0.11501795554661395,
+      "separate": 0.11501795554661395,
+      "front_only_by_seed": [
+        0.11916291693369609,
+        0.10637296400994291,
+        0.11951798569620281
+      ],
+      "front_only_minus_separate": {
+        "delta": 0.0,
+        "by_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "front_day_4": {
+      "front_only": 0.10824675167172537,
+      "separate": 0.10824675167172537,
+      "front_only_by_seed": [
+        0.12169633423103486,
+        0.09791333572341172,
+        0.10513058506072957
+      ],
+      "front_only_minus_separate": {
+        "delta": 0.0,
+        "by_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "front_day_5": {
+      "front_only": 0.10303771116819666,
+      "separate": 0.10303771116819666,
+      "front_only_by_seed": [
+        0.11168818259642439,
+        0.09290995939402402,
+        0.10451499151414152
+      ],
+      "front_only_minus_separate": {
+        "delta": 0.0,
+        "by_seed": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "event_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "front_mean": {
+      "front_only": 0.11684980531816709,
+      "separate": 0.10971810966316223,
+      "front_only_by_seed": [
+        0.11529541033244041,
+        0.10579135511514276,
+        0.12946265050691808
+      ],
+      "front_only_minus_separate": {
+        "delta": 0.0071316956550048615,
+        "by_seed": [
+          -0.01881740755655864,
+          0.019035711972377144,
+          0.02117678254919608
+        ],
+        "event_ci95": [
+          0.00010931184923988733,
+          0.018656406810897537
+        ]
+      }
+    },
+    "three_task_mean": {
+      "front_only": 0.41289254009210824,
+      "separate": 0.41051530820710663,
+      "front_only_by_seed": [
+        0.42527027478392326,
+        0.39226457598114267,
+        0.4211427695112588
+      ],
+      "front_only_minus_separate": {
+        "delta": 0.0023772318850016263,
+        "by_seed": [
+          -0.006272469185519537,
+          0.006345237324125716,
+          0.007058927516398701
+        ],
+        "event_ci95": [
+          3.6437283079968405e-05,
+          0.006218802270299189
+        ]
+      }
+    }
+  }
+}

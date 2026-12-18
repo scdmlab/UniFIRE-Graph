@@ -1,0 +1,10 @@
+{
+  "arms": ["node", "uniform", "static", "reverse", "motion"],
+  "frozen_channels": [0,1],
+  "epochs": 12,
+  "lr": 0.0015,
+  "extra_files": ["universal_v15.py"],
+  "train": "Freeze V8. Insert the same 24-channel graph residual immediately before the original frozen front classifier. Keep the original two current-day predictions. Compare node, uniform, stationary terrain transport, counterfactual reverse displacement and observed displacement. For the last three only the heading prior changes.",
+  "hypothesis": "V15 changed scores little and did not beat uniform. Earlier mixing could let the forecast classifier exploit spatial direction. Compare actual and reversed headings under identical priors, magnitude and data. T=1 must have identical stationary, reversed and observed inputs.",
+  "target": "Primary diagnostic: positive FFPM and D1-D3 versus static and reverse, with zero-growth false positives. Check the V8 75/25 checkpoint rule, overall vs V8/V11 and both matched controls. Only infer directional benefits with agreement across seeds and fires, never by test selection."
+}

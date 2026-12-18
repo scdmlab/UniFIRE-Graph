@@ -1,0 +1,15 @@
+{
+  "torch": "2.9.0+cu128",
+  "cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "monai": "1.5.2",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "seed": 42,
+  "batch": 1,
+  "precision": "BF16 autocast",
+  "warmup": 10,
+  "rounds": 8,
+  "repeats": 6,
+  "input": "synthetic",
+  "trained": false
+}

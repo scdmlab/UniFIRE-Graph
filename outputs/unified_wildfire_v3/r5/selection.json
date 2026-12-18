@@ -1,0 +1,13 @@
+{
+  "id": "5a9db3d3802019b7",
+  "ids": [
+    "42_refine_near_bce_dice_arrival_d4",
+    "42_refine_self_bce_dice_arrival_d4",
+    "43_refine_near_bce_dice_arrival_d4",
+    "43_refine_self_bce_dice_arrival_d4",
+    "45_refine_near_bce_dice_arrival_d4",
+    "45_refine_self_bce_dice_arrival_d4"
+  ],
+  "model": "refine_near",
+  "met": false
+}

@@ -1,0 +1,71 @@
+{
+  "as_of_utc": "2026-12-12T20:51:21.557738+00:00",
+  "planned": 720,
+  "colab_complete": 508,
+  "nrp_assigned": 212,
+  "duplicate_assignments": 0,
+  "missing_assignments": 0,
+  "finished_at_NRP_snapshot": 7,
+  "resumed": [
+    "45_convlstm_weighted_bce_both",
+    21,
+    40,
+    true
+  ],
+  "splits": {
+    "test": {
+      "events": 12,
+      "windows": 121
+    },
+    "train": {
+      "events": 40,
+      "windows": 419
+    },
+    "val": {
+      "events": 7,
+      "windows": 73
+    }
+  },
+  "unused_Drive_caches_with_zero_windows": 33,
+  "verified_array_files": 295,
+  "arrays_sha256": "5a82f9b8593eefaeb460b2b8123221fd0a51b27b730e8cbe8f273fb3a0bad6f2",
+  "batch_order_sha256": "940eb6c2748c37e6b23dc27f38ff616edb05131e19e1a6bc7fc50706a2b5897d",
+  "colab_source_reference_torch": "2.9.0+cu128",
+  "nrp_torch": "2.6.0+cu124",
+  "historical_median_seconds_per_run": {
+    "graph": 149.0,
+    "no_graph": 140.7,
+    "unet": 56.2,
+    "convlstm": 136.9,
+    "unet_lstm": 121.3,
+    "swinunetr": 334.4
+  },
+  "shards": {
+    "0": {
+      "runs": 53,
+      "NRP_to_Colab_ratio": 1.128,
+      "hours_remaining": 2.72
+    },
+    "1": {
+      "runs": 53,
+      "NRP_to_Colab_ratio": 0.966,
+      "hours_remaining": 2.33
+    },
+    "2": {
+      "runs": 53,
+      "NRP_to_Colab_ratio": 1.133,
+      "hours_remaining": 2.78
+    },
+    "3": {
+      "runs": 53,
+      "NRP_to_Colab_ratio": 0.937,
+      "hours_remaining": 2.27
+    }
+  },
+  "number_of_epochs_used_for_NRP_speed": {
+    "2": 65,
+    "3": 94,
+    "0": 84,
+    "1": 106
+  }
+}

@@ -1,0 +1,3267 @@
+{
+  "version": "fixed-five-1",
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005
+  ],
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "blocks": [
+    {
+      "models": [
+        "v6.space",
+        "v6.self",
+        "v6.plain",
+        "v8.message",
+        "v8.point"
+      ],
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "models": [
+        "v6.space",
+        "v6.self",
+        "v6.plain",
+        "v8.message",
+        "v8.point"
+      ],
+      "folds": [
+        -1
+      ]
+    },
+    {
+      "models": [
+        "v6_review.noarrival",
+        "v6_review.af",
+        "v6_review.ba",
+        "v6_review.front",
+        "v9.focus",
+        "v23.fire",
+        "v23.node",
+        "v33.uniform",
+        "v30.source",
+        "v30.uniform"
+      ],
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "models": [
+        "v6_review.noarrival",
+        "v6_review.af",
+        "v6_review.ba",
+        "v6_review.front",
+        "v9.focus",
+        "v23.fire",
+        "v23.node",
+        "v33.uniform",
+        "v30.source",
+        "v30.uniform"
+      ],
+      "folds": [
+        -1
+      ]
+    },
+    {
+      "models": [
+        "v6_review.unet",
+        "v6_review.convlstm",
+        "v6_review.pool",
+        "v6_review.conv",
+        "v6_review.swinunetr"
+      ],
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "models": [
+        "v6_review.unet",
+        "v6_review.convlstm",
+        "v6_review.pool",
+        "v6_review.conv",
+        "v6_review.swinunetr"
+      ],
+      "folds": [
+        -1
+      ]
+    },
+    {
+      "models": [
+        "v2.v2_plain",
+        "v6.time",
+        "v6.joint",
+        "v9.tune",
+        "v9.detail",
+        "v9.reach",
+        "v9.both",
+        "v23.uniform",
+        "v23.joint",
+        "v33.thermal",
+        "v33.terrain",
+        "v30.node",
+        "v30.content",
+        "v30.coupled",
+        "v24.self",
+        "v24.point",
+        "v24.message",
+        "v27.center",
+        "v27.active",
+        "v27.burned",
+        "v32.stop_af",
+        "v32.stop_ba",
+        "v32.stop_both",
+        "v20.node",
+        "v20.uniform",
+        "v20.scar",
+        "v20.fire",
+        "v20.joint",
+        "v20.detach",
+        "v20.fixed",
+        "v12.node",
+        "v12.uniform",
+        "v12.affinity",
+        "v12.transport",
+        "v12.dual",
+        "v13.node",
+        "v13.uniform",
+        "v13.adaptive",
+        "v14.node",
+        "v14.uniform",
+        "v14.transport",
+        "v15.node",
+        "v15.uniform",
+        "v15.motion",
+        "v16.node",
+        "v16.uniform",
+        "v16.static",
+        "v16.reverse",
+        "v16.motion",
+        "v17.node",
+        "v17.uniform",
+        "v17.distance",
+        "v17.terrain",
+        "v17.burn",
+        "v17.static",
+        "v18.node",
+        "v18.uniform",
+        "v18.burn",
+        "v18.update",
+        "v18.absorb",
+        "v18.both",
+        "v19.node",
+        "v19.uniform",
+        "v19.cold",
+        "v19.similar",
+        "v19.matched",
+        "v19.swap",
+        "v28.node",
+        "v28.uniform",
+        "v28.pool",
+        "v28.terminal",
+        "v28.path",
+        "v7.extend",
+        "v7.align",
+        "v7.local",
+        "v7.scar",
+        "v7.range",
+        "v7.fused",
+        "v5.plain",
+        "v5.self",
+        "v5.detail",
+        "v5.flow",
+        "v5.relay",
+        "ts3d.unet3d",
+        "ts3d.attunet3d",
+        "ts3d.unetr3d",
+        "ts3d.swin3d"
+      ],
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "models": [
+        "v2.v2_plain",
+        "v6.time",
+        "v6.joint",
+        "v9.tune",
+        "v9.detail",
+        "v9.reach",
+        "v9.both",
+        "v23.uniform",
+        "v23.joint",
+        "v33.thermal",
+        "v33.terrain",
+        "v30.node",
+        "v30.content",
+        "v30.coupled",
+        "v24.self",
+        "v24.point",
+        "v24.message",
+        "v27.center",
+        "v27.active",
+        "v27.burned",
+        "v32.stop_af",
+        "v32.stop_ba",
+        "v32.stop_both",
+        "v20.node",
+        "v20.uniform",
+        "v20.scar",
+        "v20.fire",
+        "v20.joint",
+        "v20.detach",
+        "v20.fixed",
+        "v12.node",
+        "v12.uniform",
+        "v12.affinity",
+        "v12.transport",
+        "v12.dual",
+        "v13.node",
+        "v13.uniform",
+        "v13.adaptive",
+        "v14.node",
+        "v14.uniform",
+        "v14.transport",
+        "v15.node",
+        "v15.uniform",
+        "v15.motion",
+        "v16.node",
+        "v16.uniform",
+        "v16.static",
+        "v16.reverse",
+        "v16.motion",
+        "v17.node",
+        "v17.uniform",
+        "v17.distance",
+        "v17.terrain",
+        "v17.burn",
+        "v17.static",
+        "v18.node",
+        "v18.uniform",
+        "v18.burn",
+        "v18.update",
+        "v18.absorb",
+        "v18.both",
+        "v19.node",
+        "v19.uniform",
+        "v19.cold",
+        "v19.similar",
+        "v19.matched",
+        "v19.swap",
+        "v28.node",
+        "v28.uniform",
+        "v28.pool",
+        "v28.terminal",
+        "v28.path",
+        "v7.extend",
+        "v7.align",
+        "v7.local",
+        "v7.scar",
+        "v7.range",
+        "v7.fused",
+        "v5.plain",
+        "v5.self",
+        "v5.detail",
+        "v5.flow",
+        "v5.relay",
+        "ts3d.unet3d",
+        "ts3d.attunet3d",
+        "ts3d.unetr3d",
+        "ts3d.swin3d"
+      ],
+      "folds": [
+        -1
+      ]
+    }
+  ],
+  "order": [
+    "v6.space",
+    "v6.self",
+    "v6.plain",
+    "v8.message",
+    "v8.point",
+    "v6_review.noarrival",
+    "v6_review.af",
+    "v6_review.ba",
+    "v6_review.front",
+    "v9.focus",
+    "v23.fire",
+    "v23.node",
+    "v33.uniform",
+    "v30.source",
+    "v30.uniform",
+    "v6_review.unet",
+    "v6_review.convlstm",
+    "v6_review.pool",
+    "v6_review.conv",
+    "v6_review.swinunetr",
+    "v2.v2_plain",
+    "v6.time",
+    "v6.joint",
+    "v9.tune",
+    "v9.detail",
+    "v9.reach",
+    "v9.both",
+    "v23.uniform",
+    "v23.joint",
+    "v33.thermal",
+    "v33.terrain",
+    "v30.node",
+    "v30.content",
+    "v30.coupled",
+    "v24.self",
+    "v24.point",
+    "v24.message",
+    "v27.center",
+    "v27.active",
+    "v27.burned",
+    "v32.stop_af",
+    "v32.stop_ba",
+    "v32.stop_both",
+    "v20.node",
+    "v20.uniform",
+    "v20.scar",
+    "v20.fire",
+    "v20.joint",
+    "v20.detach",
+    "v20.fixed",
+    "v12.node",
+    "v12.uniform",
+    "v12.affinity",
+    "v12.transport",
+    "v12.dual",
+    "v13.node",
+    "v13.uniform",
+    "v13.adaptive",
+    "v14.node",
+    "v14.uniform",
+    "v14.transport",
+    "v15.node",
+    "v15.uniform",
+    "v15.motion",
+    "v16.node",
+    "v16.uniform",
+    "v16.static",
+    "v16.reverse",
+    "v16.motion",
+    "v17.node",
+    "v17.uniform",
+    "v17.distance",
+    "v17.terrain",
+    "v17.burn",
+    "v17.static",
+    "v18.node",
+    "v18.uniform",
+    "v18.burn",
+    "v18.update",
+    "v18.absorb",
+    "v18.both",
+    "v19.node",
+    "v19.uniform",
+    "v19.cold",
+    "v19.similar",
+    "v19.matched",
+    "v19.swap",
+    "v28.node",
+    "v28.uniform",
+    "v28.pool",
+    "v28.terminal",
+    "v28.path",
+    "v7.extend",
+    "v7.align",
+    "v7.local",
+    "v7.scar",
+    "v7.range",
+    "v7.fused",
+    "v5.plain",
+    "v5.self",
+    "v5.detail",
+    "v5.flow",
+    "v5.relay",
+    "ts3d.unet3d",
+    "ts3d.attunet3d",
+    "ts3d.unetr3d",
+    "ts3d.swin3d"
+  ],
+  "models": [
+    {
+      "key": "v6.plain",
+      "version": 6,
+      "kind": "plain",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v6.self",
+      "version": 6,
+      "kind": "self",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v6.time",
+      "version": 6,
+      "kind": "time",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v6.space",
+      "version": 6,
+      "kind": "space",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v6.joint",
+      "version": 6,
+      "kind": "joint",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v6_review.noarrival",
+      "version": "6_review",
+      "kind": "noarrival",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4"
+    },
+    {
+      "key": "v6_review.af",
+      "version": "6_review",
+      "kind": "af",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4"
+    },
+    {
+      "key": "v6_review.ba",
+      "version": "6_review",
+      "kind": "ba",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4"
+    },
+    {
+      "key": "v6_review.front",
+      "version": "6_review",
+      "kind": "front",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4"
+    },
+    {
+      "key": "v6_review.pool",
+      "version": "6_review",
+      "kind": "pool",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v6_review.conv",
+      "version": "6_review",
+      "kind": "conv",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v6_review.unet",
+      "version": "6_review",
+      "kind": "unet",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v6_review.convlstm",
+      "version": "6_review",
+      "kind": "convlstm",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v6_review.swinunetr",
+      "version": "6_review",
+      "kind": "swinunetr",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v8.point",
+      "version": 8,
+      "kind": "point",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v8.message",
+      "version": 8,
+      "kind": "message",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v9.tune",
+      "version": 9,
+      "kind": "tune",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 16,
+      "lr": 7e-05,
+      "lr_new": 0.0015,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v9.detail",
+      "version": 9,
+      "kind": "detail",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 16,
+      "lr": 7e-05,
+      "lr_new": 0.0015,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v9.reach",
+      "version": 9,
+      "kind": "reach",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 16,
+      "lr": 7e-05,
+      "lr_new": 0.0015,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v9.both",
+      "version": 9,
+      "kind": "both",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 16,
+      "lr": 7e-05,
+      "lr_new": 0.0015,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v9.focus",
+      "version": 9,
+      "kind": "focus",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 16,
+      "lr": 7e-05,
+      "lr_new": 0.0015,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v10.raw",
+      "version": 10,
+      "kind": "raw",
+      "parent": "v9.focus",
+      "calibration": true,
+      "epochs": 16,
+      "lr": null,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v10.offset",
+      "version": 10,
+      "kind": "offset",
+      "parent": "v9.focus",
+      "calibration": true,
+      "epochs": 16,
+      "lr": null,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v10.source",
+      "version": 10,
+      "kind": "source",
+      "parent": "v9.focus",
+      "calibration": true,
+      "epochs": 16,
+      "lr": null,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v10.consensus",
+      "version": 10,
+      "kind": "consensus",
+      "parent": "v9.focus",
+      "calibration": true,
+      "epochs": 16,
+      "lr": null,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v10.arrival",
+      "version": 10,
+      "kind": "arrival",
+      "parent": "v9.focus",
+      "calibration": true,
+      "epochs": 16,
+      "lr": null,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v10.activity",
+      "version": 10,
+      "kind": "activity",
+      "parent": "v9.focus",
+      "calibration": true,
+      "epochs": 16,
+      "lr": null,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v11.raw",
+      "version": 11,
+      "kind": "raw",
+      "parent": "v9.focus",
+      "calibration": true,
+      "epochs": 16,
+      "lr": null,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v11.moderate",
+      "version": 11,
+      "kind": "moderate",
+      "parent": "v9.focus",
+      "calibration": true,
+      "epochs": 16,
+      "lr": null,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v11.steady",
+      "version": 11,
+      "kind": "steady",
+      "parent": "v9.focus",
+      "calibration": true,
+      "epochs": 16,
+      "lr": null,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v11.strong",
+      "version": 11,
+      "kind": "strong",
+      "parent": "v9.focus",
+      "calibration": true,
+      "epochs": 16,
+      "lr": null,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v11.steep",
+      "version": 11,
+      "kind": "steep",
+      "parent": "v9.focus",
+      "calibration": true,
+      "epochs": 16,
+      "lr": null,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v11.wide",
+      "version": 11,
+      "kind": "wide",
+      "parent": "v9.focus",
+      "calibration": true,
+      "epochs": 16,
+      "lr": null,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v11.local",
+      "version": 11,
+      "kind": "local",
+      "parent": "v9.focus",
+      "calibration": true,
+      "epochs": 16,
+      "lr": null,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v23.node",
+      "version": 23,
+      "kind": "node",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v23.uniform",
+      "version": 23,
+      "kind": "uniform",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v23.fire",
+      "version": 23,
+      "kind": "fire",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v23.joint",
+      "version": 23,
+      "kind": "joint",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v33.uniform",
+      "version": 33,
+      "kind": "uniform",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v33.thermal",
+      "version": 33,
+      "kind": "thermal",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v33.terrain",
+      "version": 33,
+      "kind": "terrain",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v30.node",
+      "version": 30,
+      "kind": "node",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v30.uniform",
+      "version": 30,
+      "kind": "uniform",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v30.source",
+      "version": 30,
+      "kind": "source",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v30.content",
+      "version": 30,
+      "kind": "content",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v30.coupled",
+      "version": 30,
+      "kind": "coupled",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v24.self",
+      "version": 24,
+      "kind": "self",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4"
+    },
+    {
+      "key": "v24.point",
+      "version": 24,
+      "kind": "point",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4"
+    },
+    {
+      "key": "v24.message",
+      "version": 24,
+      "kind": "message",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4"
+    },
+    {
+      "key": "v27.center",
+      "version": 27,
+      "kind": "center",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v27.active",
+      "version": 27,
+      "kind": "active",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v27.burned",
+      "version": 27,
+      "kind": "burned",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v32.stop_af",
+      "version": 32,
+      "kind": "stop_af",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v32.stop_ba",
+      "version": 32,
+      "kind": "stop_ba",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v32.stop_both",
+      "version": 32,
+      "kind": "stop_both",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v20.node",
+      "version": 20,
+      "kind": "node",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v20.uniform",
+      "version": 20,
+      "kind": "uniform",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v20.scar",
+      "version": 20,
+      "kind": "scar",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v20.fire",
+      "version": 20,
+      "kind": "fire",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v20.joint",
+      "version": 20,
+      "kind": "joint",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v20.detach",
+      "version": 20,
+      "kind": "detach",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v20.fixed",
+      "version": 20,
+      "kind": "fixed",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v12.node",
+      "version": 12,
+      "kind": "node",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v12.uniform",
+      "version": 12,
+      "kind": "uniform",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v12.affinity",
+      "version": 12,
+      "kind": "affinity",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v12.transport",
+      "version": 12,
+      "kind": "transport",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v12.dual",
+      "version": 12,
+      "kind": "dual",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v13.node",
+      "version": 13,
+      "kind": "node",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.002,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v13.uniform",
+      "version": 13,
+      "kind": "uniform",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.002,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v13.adaptive",
+      "version": 13,
+      "kind": "adaptive",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.002,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v14.node",
+      "version": 14,
+      "kind": "node",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v14.uniform",
+      "version": 14,
+      "kind": "uniform",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v14.transport",
+      "version": 14,
+      "kind": "transport",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v15.node",
+      "version": 15,
+      "kind": "node",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v15.uniform",
+      "version": 15,
+      "kind": "uniform",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v15.motion",
+      "version": 15,
+      "kind": "motion",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v16.node",
+      "version": 16,
+      "kind": "node",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v16.uniform",
+      "version": 16,
+      "kind": "uniform",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v16.static",
+      "version": 16,
+      "kind": "static",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v16.reverse",
+      "version": 16,
+      "kind": "reverse",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v16.motion",
+      "version": 16,
+      "kind": "motion",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v17.node",
+      "version": 17,
+      "kind": "node",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v17.uniform",
+      "version": 17,
+      "kind": "uniform",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v17.distance",
+      "version": 17,
+      "kind": "distance",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v17.terrain",
+      "version": 17,
+      "kind": "terrain",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v17.burn",
+      "version": 17,
+      "kind": "burn",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v17.static",
+      "version": 17,
+      "kind": "static",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v18.node",
+      "version": 18,
+      "kind": "node",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v18.uniform",
+      "version": 18,
+      "kind": "uniform",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v18.burn",
+      "version": 18,
+      "kind": "burn",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v18.update",
+      "version": 18,
+      "kind": "update",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v18.absorb",
+      "version": 18,
+      "kind": "absorb",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v18.both",
+      "version": 18,
+      "kind": "both",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v19.node",
+      "version": 19,
+      "kind": "node",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v19.uniform",
+      "version": 19,
+      "kind": "uniform",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v19.cold",
+      "version": 19,
+      "kind": "cold",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v19.similar",
+      "version": 19,
+      "kind": "similar",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v19.matched",
+      "version": 19,
+      "kind": "matched",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v19.swap",
+      "version": 19,
+      "kind": "swap",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v28.node",
+      "version": 28,
+      "kind": "node",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v28.uniform",
+      "version": 28,
+      "kind": "uniform",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v28.pool",
+      "version": 28,
+      "kind": "pool",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v28.terminal",
+      "version": 28,
+      "kind": "terminal",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v28.path",
+      "version": 28,
+      "kind": "path",
+      "parent": "v8.message",
+      "calibration": false,
+      "epochs": 12,
+      "lr": 0.0015,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v7.extend",
+      "version": 7,
+      "kind": "extend",
+      "parent": "v6.space",
+      "calibration": false,
+      "epochs": 16,
+      "lr": 4e-05,
+      "lr_new": 0.001,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v7.align",
+      "version": 7,
+      "kind": "align",
+      "parent": "v6.space",
+      "calibration": false,
+      "epochs": 16,
+      "lr": 4e-05,
+      "lr_new": 0.001,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v7.local",
+      "version": 7,
+      "kind": "local",
+      "parent": "v6.space",
+      "calibration": false,
+      "epochs": 16,
+      "lr": 4e-05,
+      "lr_new": 0.001,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v7.scar",
+      "version": 7,
+      "kind": "scar",
+      "parent": "v6.space",
+      "calibration": false,
+      "epochs": 16,
+      "lr": 4e-05,
+      "lr_new": 0.001,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v7.range",
+      "version": 7,
+      "kind": "range",
+      "parent": "v6.space",
+      "calibration": false,
+      "epochs": 16,
+      "lr": 4e-05,
+      "lr_new": 0.001,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v7.fused",
+      "version": 7,
+      "kind": "fused",
+      "parent": "v6.space",
+      "calibration": false,
+      "epochs": 16,
+      "lr": 4e-05,
+      "lr_new": 0.001,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "v5.plain",
+      "version": 5,
+      "kind": "plain",
+      "parent": "v2.v2_plain",
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0001,
+      "lr_new": 0.0008,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "key": "v5.self",
+      "version": 5,
+      "kind": "self",
+      "parent": "v2.v2_plain",
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0001,
+      "lr_new": 0.0008,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "key": "v5.detail",
+      "version": 5,
+      "kind": "detail",
+      "parent": "v2.v2_plain",
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0001,
+      "lr_new": 0.0008,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "key": "v5.flow",
+      "version": 5,
+      "kind": "flow",
+      "parent": "v2.v2_plain",
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0001,
+      "lr_new": 0.0008,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "key": "v5.relay",
+      "version": 5,
+      "kind": "relay",
+      "parent": "v2.v2_plain",
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0001,
+      "lr_new": 0.0008,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "key": "ts3d.unet3d",
+      "version": "ts3d",
+      "kind": "unet3d",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "ts3d.attunet3d",
+      "version": "ts3d",
+      "kind": "attunet3d",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "ts3d.unetr3d",
+      "version": "ts3d",
+      "kind": "unetr3d",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "key": "ts3d.swin3d",
+      "version": "ts3d",
+      "kind": "swin3d",
+      "parent": null,
+      "calibration": false,
+      "epochs": 40,
+      "lr": 0.0006,
+      "lr_new": null,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    }
+  ],
+  "pretrain": {
+    "key": "v2.v2_plain",
+    "version": 2,
+    "kind": "v2_plain",
+    "parent": null,
+    "calibration": false,
+    "epochs": 40,
+    "lr": 0.0006,
+    "lr_new": null,
+    "base": "bce_dice",
+    "physics": "arrival",
+    "aug": "raw"
+  },
+  "dev": [
+    "20899673",
+    "21890502",
+    "22141596",
+    "24332704",
+    "24332764",
+    "24332939",
+    "24461328"
+  ],
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "history": {
+    "6": "e808e98cf344cbd2",
+    "6_review": "54a173fa5fa91499",
+    "8": "364a5abc868afca6",
+    "9": "6dcc8fc803f87543",
+    "10": "400dfa86bf5f17cd",
+    "11": "11fe8fea1271cb4b",
+    "23": "bd479ca999d7ed76",
+    "33": "41f888c23c97194d",
+    "30": "ec2304c0205b83c5",
+    "24": "71b90a978d49302e",
+    "27": "a117ef4e6f03f05f",
+    "32": "7d909efa8ec687ed",
+    "20": "f7f4ae7d661dfa80",
+    "12": "b0baa34af01cc485",
+    "13": "780380a2e2c6d9de",
+    "14": "235f704eaf017ad7",
+    "15": "db30257fe7a29353",
+    "16": "d38931d762682231",
+    "17": "c1c93368fd8f070b",
+    "18": "37704b4b2b1199de",
+    "19": "e2813e99a3d9b2a7",
+    "28": "965bcab5679947d2",
+    "7": "d59248279e525f23",
+    "5": "473ff467b7464308",
+    "ts3d": "3ecf5e0aa7b3fe5c"
+  },
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "edges": [
+    [
+      "20777134",
+      "20899673"
+    ],
+    [
+      "20777134",
+      "24461328"
+    ],
+    [
+      "20899673",
+      "24332608"
+    ],
+    [
+      "20899673",
+      "24461328"
+    ],
+    [
+      "20899813",
+      "24332763"
+    ],
+    [
+      "21889779",
+      "21997828"
+    ],
+    [
+      "21889943",
+      "21890524"
+    ],
+    [
+      "21890502",
+      "21890524"
+    ],
+    [
+      "21997828",
+      "24332704"
+    ],
+    [
+      "21998313",
+      "22141596"
+    ],
+    [
+      "21998313",
+      "24333000"
+    ],
+    [
+      "22938749",
+      "24103571"
+    ],
+    [
+      "23300669",
+      "24332622"
+    ],
+    [
+      "23300669",
+      "24332647"
+    ],
+    [
+      "24332592",
+      "24332622"
+    ],
+    [
+      "24332608",
+      "24461328"
+    ],
+    [
+      "24332622",
+      "24332647"
+    ],
+    [
+      "24332732",
+      "24332746"
+    ],
+    [
+      "24332939",
+      "24462263"
+    ],
+    [
+      "24332939",
+      "24462488"
+    ],
+    [
+      "24333012",
+      "24462819"
+    ],
+    [
+      "24333012",
+      "24462847"
+    ],
+    [
+      "24461320",
+      "24461328"
+    ],
+    [
+      "24461320",
+      "24462610"
+    ],
+    [
+      "24462488",
+      "24462610"
+    ],
+    [
+      "24462819",
+      "24462847"
+    ]
+  ],
+  "components": [
+    [
+      "20777134",
+      "24332608",
+      "24461320",
+      "24462263",
+      "24462488",
+      "24462610"
+    ],
+    [
+      "20778186"
+    ],
+    [
+      "20899813",
+      "24332763"
+    ],
+    [
+      "21748801"
+    ],
+    [
+      "21751303"
+    ],
+    [
+      "21889763"
+    ],
+    [
+      "21889779",
+      "21997828"
+    ],
+    [
+      "21889943",
+      "21890524"
+    ],
+    [
+      "21890003"
+    ],
+    [
+      "21890160"
+    ],
+    [
+      "21998313",
+      "24333000"
+    ],
+    [
+      "22938749",
+      "24103571"
+    ],
+    [
+      "23300669",
+      "24332592",
+      "24332622",
+      "24332647"
+    ],
+    [
+      "24103557"
+    ],
+    [
+      "24103611"
+    ],
+    [
+      "24332732",
+      "24332746"
+    ],
+    [
+      "24332956"
+    ],
+    [
+      "24333012",
+      "24462819",
+      "24462847"
+    ],
+    [
+      "24333033"
+    ],
+    [
+      "24333039"
+    ],
+    [
+      "24461771"
+    ],
+    [
+      "24462335"
+    ],
+    [
+      "24462753"
+    ],
+    [
+      "24462788"
+    ]
+  ],
+  "folds": [
+    [
+      "20777134",
+      "21890003",
+      "24103557",
+      "24332608",
+      "24461320",
+      "24462263",
+      "24462488",
+      "24462610"
+    ],
+    [
+      "23300669",
+      "24332592",
+      "24332622",
+      "24332647",
+      "24332732",
+      "24332746",
+      "24333033",
+      "24333039"
+    ],
+    [
+      "21890160",
+      "21998313",
+      "24103611",
+      "24332956",
+      "24333000",
+      "24333012",
+      "24462819",
+      "24462847"
+    ],
+    [
+      "20778186",
+      "20899813",
+      "21751303",
+      "21889763",
+      "22938749",
+      "24103571",
+      "24332763",
+      "24462753"
+    ],
+    [
+      "21748801",
+      "21889779",
+      "21889943",
+      "21890524",
+      "21997828",
+      "24461771",
+      "24462335",
+      "24462788"
+    ]
+  ],
+  "truth": {
+    "20777134": [
+      [
+        2473,
+        3153,
+        2839,
+        1982,
+        356,
+        184,
+        159
+      ],
+      [
+        131072,
+        131072,
+        131072,
+        131072,
+        131072,
+        131072,
+        131072
+      ]
+    ],
+    "20778186": [
+      [
+        7286,
+        400,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      [
+        1441792,
+        1441792,
+        1441792,
+        1441792,
+        1441792,
+        1441792,
+        1441792
+      ]
+    ],
+    "20899813": [
+      [
+        612,
+        9493,
+        45,
+        65,
+        68,
+        47,
+        5
+      ],
+      [
+        262144,
+        262144,
+        262144,
+        262144,
+        262144,
+        262144,
+        262144
+      ]
+    ],
+    "21748801": [
+      [
+        1285,
+        8422,
+        596,
+        721,
+        595,
+        477,
+        366
+      ],
+      [
+        458752,
+        458752,
+        458752,
+        458752,
+        458752,
+        458752,
+        458752
+      ]
+    ],
+    "21751303": [
+      [
+        312,
+        7424,
+        111,
+        370,
+        111,
+        268,
+        514
+      ],
+      [
+        327680,
+        327680,
+        327680,
+        327680,
+        327680,
+        327680,
+        327680
+      ]
+    ],
+    "21889763": [
+      [
+        1160,
+        9559,
+        340,
+        497,
+        169,
+        148,
+        132
+      ],
+      [
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536
+      ]
+    ],
+    "21889779": [
+      [
+        8924,
+        49592,
+        2662,
+        2523,
+        2450,
+        2356,
+        2270
+      ],
+      [
+        1310720,
+        1310720,
+        1310720,
+        1310720,
+        1310720,
+        1310720,
+        1310720
+      ]
+    ],
+    "21889943": [
+      [
+        594,
+        8296,
+        63,
+        27,
+        165,
+        58,
+        70
+      ],
+      [
+        262144,
+        262144,
+        262144,
+        262144,
+        262144,
+        262144,
+        262144
+      ]
+    ],
+    "21890003": [
+      [
+        1682,
+        10879,
+        372,
+        257,
+        52,
+        45,
+        50
+      ],
+      [
+        458752,
+        458752,
+        458752,
+        458752,
+        458752,
+        458752,
+        458752
+      ]
+    ],
+    "21890160": [
+      [
+        1711,
+        6714,
+        1334,
+        1340,
+        1213,
+        991,
+        889
+      ],
+      [
+        524288,
+        524288,
+        524288,
+        524288,
+        524288,
+        524288,
+        524288
+      ]
+    ],
+    "21890524": [
+      [
+        12721,
+        72081,
+        3253,
+        3249,
+        3189,
+        3211,
+        2534
+      ],
+      [
+        1572864,
+        1572864,
+        1572864,
+        1572864,
+        1572864,
+        1572864,
+        1572864
+      ]
+    ],
+    "21997828": [
+      [
+        3332,
+        10019,
+        1459,
+        1459,
+        194,
+        129,
+        121
+      ],
+      [
+        589824,
+        589824,
+        589824,
+        589824,
+        589824,
+        589824,
+        589824
+      ]
+    ],
+    "21998313": [
+      [
+        1930,
+        30228,
+        687,
+        610,
+        535,
+        397,
+        252
+      ],
+      [
+        655360,
+        655360,
+        655360,
+        655360,
+        655360,
+        655360,
+        655360
+      ]
+    ],
+    "22938749": [
+      [
+        3693,
+        66288,
+        2571,
+        2460,
+        2339,
+        2199,
+        1690
+      ],
+      [
+        589824,
+        589824,
+        589824,
+        589824,
+        589824,
+        589824,
+        589824
+      ]
+    ],
+    "23300669": [
+      [
+        681,
+        4466,
+        89,
+        63,
+        77,
+        51,
+        7
+      ],
+      [
+        131072,
+        131072,
+        131072,
+        131072,
+        131072,
+        131072,
+        131072
+      ]
+    ],
+    "24103557": [
+      [
+        231,
+        8423,
+        142,
+        82,
+        31,
+        25,
+        12
+      ],
+      [
+        196608,
+        196608,
+        196608,
+        196608,
+        196608,
+        196608,
+        196608
+      ]
+    ],
+    "24103571": [
+      [
+        510,
+        28477,
+        80,
+        82,
+        135,
+        227,
+        229
+      ],
+      [
+        262144,
+        262144,
+        262144,
+        262144,
+        262144,
+        262144,
+        262144
+      ]
+    ],
+    "24103611": [
+      [
+        0,
+        42202,
+        3872,
+        3827,
+        3743,
+        3700,
+        3193
+      ],
+      [
+        1048576,
+        1048576,
+        1048576,
+        1048576,
+        1048576,
+        1048576,
+        1048576
+      ]
+    ],
+    "24332592": [
+      [
+        1639,
+        27937,
+        1843,
+        1086,
+        693,
+        590,
+        524
+      ],
+      [
+        589824,
+        589824,
+        589824,
+        589824,
+        589824,
+        589824,
+        589824
+      ]
+    ],
+    "24332608": [
+      [
+        17737,
+        141996,
+        4532,
+        4497,
+        4466,
+        4442,
+        4268
+      ],
+      [
+        2359296,
+        2359296,
+        2359296,
+        2359296,
+        2359296,
+        2359296,
+        2359296
+      ]
+    ],
+    "24332622": [
+      [
+        282,
+        13252,
+        541,
+        19,
+        14,
+        10,
+        6
+      ],
+      [
+        393216,
+        393216,
+        393216,
+        393216,
+        393216,
+        393216,
+        393216
+      ]
+    ],
+    "24332647": [
+      [
+        23203,
+        260067,
+        11836,
+        12007,
+        11872,
+        11907,
+        11837
+      ],
+      [
+        2293760,
+        2293760,
+        2293760,
+        2293760,
+        2293760,
+        2293760,
+        2293760
+      ]
+    ],
+    "24332732": [
+      [
+        7065,
+        117624,
+        5756,
+        4028,
+        2720,
+        1910,
+        1565
+      ],
+      [
+        589824,
+        589824,
+        589824,
+        589824,
+        589824,
+        589824,
+        589824
+      ]
+    ],
+    "24332746": [
+      [
+        111,
+        7121,
+        48,
+        45,
+        35,
+        44,
+        19
+      ],
+      [
+        131072,
+        131072,
+        131072,
+        131072,
+        131072,
+        131072,
+        131072
+      ]
+    ],
+    "24332763": [
+      [
+        24855,
+        172370,
+        5828,
+        5808,
+        5591,
+        5536,
+        5453
+      ],
+      [
+        2490368,
+        2490368,
+        2490368,
+        2490368,
+        2490368,
+        2490368,
+        2490368
+      ]
+    ],
+    "24332956": [
+      [
+        65,
+        6715,
+        18,
+        17,
+        0,
+        0,
+        0
+      ],
+      [
+        196608,
+        196608,
+        196608,
+        196608,
+        196608,
+        196608,
+        196608
+      ]
+    ],
+    "24333000": [
+      [
+        4405,
+        20920,
+        2523,
+        2513,
+        2522,
+        2524,
+        2538
+      ],
+      [
+        983040,
+        983040,
+        983040,
+        983040,
+        983040,
+        983040,
+        983040
+      ]
+    ],
+    "24333012": [
+      [
+        0,
+        4498,
+        0,
+        0,
+        3,
+        4,
+        1
+      ],
+      [
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536
+      ]
+    ],
+    "24333033": [
+      [
+        484,
+        6761,
+        81,
+        64,
+        39,
+        19,
+        38
+      ],
+      [
+        327680,
+        327680,
+        327680,
+        327680,
+        327680,
+        327680,
+        327680
+      ]
+    ],
+    "24333039": [
+      [
+        7433,
+        61824,
+        4247,
+        3784,
+        3128,
+        2781,
+        2614
+      ],
+      [
+        1048576,
+        1048576,
+        1048576,
+        1048576,
+        1048576,
+        1048576,
+        1048576
+      ]
+    ],
+    "24461320": [
+      [
+        308,
+        3295,
+        81,
+        34,
+        19,
+        3,
+        1
+      ],
+      [
+        131072,
+        131072,
+        131072,
+        131072,
+        131072,
+        131072,
+        131072
+      ]
+    ],
+    "24461771": [
+      [
+        6260,
+        27625,
+        3218,
+        3012,
+        2886,
+        2724,
+        2528
+      ],
+      [
+        655360,
+        655360,
+        655360,
+        655360,
+        655360,
+        655360,
+        655360
+      ]
+    ],
+    "24462263": [
+      [
+        3463,
+        228101,
+        1027,
+        778,
+        478,
+        357,
+        155
+      ],
+      [
+        786432,
+        786432,
+        786432,
+        786432,
+        786432,
+        786432,
+        786432
+      ]
+    ],
+    "24462335": [
+      [
+        4676,
+        29692,
+        983,
+        551,
+        202,
+        171,
+        128
+      ],
+      [
+        458752,
+        458752,
+        458752,
+        458752,
+        458752,
+        458752,
+        458752
+      ]
+    ],
+    "24462488": [
+      [
+        3410,
+        90210,
+        478,
+        478,
+        252,
+        252,
+        98
+      ],
+      [
+        786432,
+        786432,
+        786432,
+        786432,
+        786432,
+        786432,
+        786432
+      ]
+    ],
+    "24462610": [
+      [
+        2620,
+        55352,
+        551,
+        562,
+        398,
+        249,
+        237
+      ],
+      [
+        655360,
+        655360,
+        655360,
+        655360,
+        655360,
+        655360,
+        655360
+      ]
+    ],
+    "24462753": [
+      [
+        336,
+        1854,
+        111,
+        3,
+        362,
+        104,
+        0
+      ],
+      [
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536
+      ]
+    ],
+    "24462788": [
+      [
+        49,
+        8548,
+        10,
+        3,
+        3,
+        4,
+        4
+      ],
+      [
+        131072,
+        131072,
+        131072,
+        131072,
+        131072,
+        131072,
+        131072
+      ]
+    ],
+    "24462819": [
+      [
+        10949,
+        46657,
+        3935,
+        3692,
+        3711,
+        3627,
+        3201
+      ],
+      [
+        655360,
+        655360,
+        655360,
+        655360,
+        655360,
+        655360,
+        655360
+      ]
+    ],
+    "24462847": [
+      [
+        2918,
+        103861,
+        1375,
+        1377,
+        1418,
+        1437,
+        1463
+      ],
+      [
+        1376256,
+        1376256,
+        1376256,
+        1376256,
+        1376256,
+        1376256,
+        1376256
+      ]
+    ],
+    "20899673": [
+      [
+        1895,
+        1307,
+        33,
+        31,
+        13,
+        5,
+        6
+      ],
+      [
+        131072,
+        131072,
+        131072,
+        131072,
+        131072,
+        131072,
+        131072
+      ]
+    ],
+    "21890502": [
+      [
+        287,
+        14,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536
+      ]
+    ],
+    "22141596": [
+      [
+        2827,
+        30979,
+        1114,
+        1015,
+        585,
+        170,
+        120
+      ],
+      [
+        327680,
+        327680,
+        327680,
+        327680,
+        327680,
+        327680,
+        327680
+      ]
+    ],
+    "24332704": [
+      [
+        514,
+        4066,
+        50,
+        89,
+        119,
+        113,
+        111
+      ],
+      [
+        262144,
+        262144,
+        262144,
+        262144,
+        262144,
+        262144,
+        262144
+      ]
+    ],
+    "24332764": [
+      [
+        6973,
+        95824,
+        4023,
+        3995,
+        4005,
+        4015,
+        3941
+      ],
+      [
+        1507328,
+        1507328,
+        1507328,
+        1507328,
+        1507328,
+        1507328,
+        1507328
+      ]
+    ],
+    "24332939": [
+      [
+        41136,
+        326130,
+        20625,
+        20621,
+        20616,
+        20600,
+        20566
+      ],
+      [
+        1835008,
+        1835008,
+        1835008,
+        1835008,
+        1835008,
+        1835008,
+        1835008
+      ]
+    ],
+    "24461328": [
+      [
+        5860,
+        68631,
+        958,
+        868,
+        663,
+        495,
+        427
+      ],
+      [
+        655360,
+        655360,
+        655360,
+        655360,
+        655360,
+        655360,
+        655360
+      ]
+    ]
+  },
+  "selection": "No selection. Fixed final epoch for all five seeds and six lengths.",
+  "primary": "BA event-macro IoU on positive truth events. V6 Space minus V6 Self. Five paired spatial folds.",
+  "secondary": "All other contrasts descriptive. No-growth alarms separate. Original seven are diagnostics only.",
+  "requirements": {
+    "monai": "1.5.1",
+    "einops": "0.8.1"
+  },
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "baselines_review.py": "509befcba2913e35c8b9381a677a954727267a673b8d2426de82eba5c560ca9b",
+    "controls_review.py": "df56b29b6cb64ac444606fc5245942ce9339a25539f5e03ecb19f8bf184122e2",
+    "universal_v8.py": "1b7b07df755378ef3933ee63989438d357692a42e6cb88d6b339feb1151defad",
+    "universal_v9.py": "1fdcc675feae2a34a976cd4c62d34eab4d55014a3ec962b53f1b5e03187d9a06",
+    "score_v9.py": "9df64444b408da13e4c7aed02e7bfdff79505bc45442f66b0ad2e15871bf2699",
+    "support_v10.py": "68bcd625cdcd7de5322c37368e34321341b27961f36945eefcd48e5c2c030d66",
+    "support_v11.py": "ad246ab3464c41de3dab231c05182457641a28d26fc82a550c5f6b786630f0b6",
+    "universal_v23.py": "e58424c7fd8071a27895e347a0f04f0f12821247d86c165d4dd3afe86e254653",
+    "universal_v12.py": "b5543ef9c585a2c99919844d6a0958b795ff01830f3d47ab25a7c79a3a795e92",
+    "universal_v14.py": "f8ca8f03502fb237a84eb6ae438b3049b593409819e8dbde511e2a35bdea939e",
+    "universal_v15.py": "1aec7d99cdd55898f13c7c33c049555bd431d2003e26ada3f7437475aab3ceb3",
+    "universal_v17.py": "2c07826fdeb9ad549a2dfdb90acc823a512c5604551a1447030d1f6d41cfc5d3",
+    "universal_v19.py": "0f6cf7ef3ebd0a6811decc1678cee9585b914080760ce862cc82555bb4a5a9fa",
+    "universal_v20.py": "1a7debb05dd9004b7db4117ae66c45f2c5fd19a52cb36607ca9cbc97b8e23d75",
+    "universal_v33.py": "185e8e004fa306fe64f7881c079de3bc52daaa7fac73a399c38d971da13eaf4c",
+    "universal_v30.py": "a17d1d37a76370cb2068b1b39470f92b8c5840defcb8be3e70d87868a59e8006",
+    "universal_v24.py": "b88aab5aa01e4d5dca6e70444dcbe02caa498c6ca3a7bda55509ede7efda1566",
+    "universal_v27.py": "5cfd558c02bd9553c109b6c447e629e8d539759518ac32c4bcc7b5a461ae018e",
+    "universal_v32.py": "3f2a833bb310e69031382b1050f4e760012606186cbd4038bb66f90f0c3b6308",
+    "universal_v13.py": "55e72d060568a62cdcdc6aa09257357b6dfa96c37eb195096237dade17b5e211",
+    "universal_v16.py": "75c400e873bbc4877439a72e73ea6aff960bc673f50c1a8af511e33ab1996a43",
+    "universal_v18.py": "bedabb194653472b1f5b3b6ef81eff02e01a228eb182e6176606251c59d1168b",
+    "universal_v28.py": "fe61d4b2ee7f39f9e5f593f001018f10a6f03cc8e6d6e466edd2012e84335761",
+    "universal_v7.py": "dc29e289d213ad742fb9961708edfdddfbda5ab2f1ee43821c8f56e50334f5a8",
+    "refine_v7.py": "acd07a764ae47c47a5bd0cc510e362bb7571a9c631cd5edbc8befbeb4f5cb61e",
+    "relay_v5.py": "4cc75d196b7a9940ef0346d410378eaa4f045bb33796e191465748fec08a8fbc",
+    "universal_v5.py": "1be41da586159ba015e1c7693f71931e152198c8b3c05185a2e440e56e61657f",
+    "baselines_ts3d.py": "11c895c632c3fd95185b1d2d9e4a879a3ab27552c1e3c9a131253a92ef5bec52",
+    "worker_ts3d.py": "dd5aba91afec5adc3b43614f7afbe39f11c3e2a91ecc5aba3bb0e864b3ad0a86",
+    "five_common.py": "b57c5b6730f43ca050fd29d5a34ccc89d884370e28cb38df3dce49673f6c0938",
+    "five_worker.py": "db3349fafc62a4d8254745f2d84fc639d1d088ad96fa0889b14753a5d87be9bb",
+    "five_models.py": "e3c8cdda256340e8df351e71db7f6e34ac074005d0a744ce86bc4847866b472a",
+    "folds_overnight.py": "7f8b70c9449e51c48b95ec858231551288a0afc5547d30d90ff159ae73b157c1",
+    "group_folds_overnight.py": "551283bc7480fe632f93e1b812dd24f0b559c0bde14101318e3e472f37ccc993"
+  },
+  "id": "7b3bc38c6c45fdaf",
+  "plan_id": "7b3bc38c6c45fdaf"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "pod": "tang-wfv18-37704b4b2b-val-0-pnpwv",
+    "phase": "Succeeded",
+    "node": "gpn-fiona-mizzou-3.rnet.missouri.edu",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED 0",
+    "tests": 0
+  },
+  {
+    "pod": "tang-wfv18-37704b4b2b-val-1-rds7v",
+    "phase": "Succeeded",
+    "node": "gp-engine.beocat.ksu.edu",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED 1",
+    "tests": 0
+  },
+  {
+    "pod": "tang-wfv18-37704b4b2b-val-2-5m7lp",
+    "phase": "Succeeded",
+    "node": "sdsmt.gp-argo.greatplains.net",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "latest": "FINISHED 2",
+    "tests": 0
+  },
+  {
+    "pod": "tang-wfv18-37704b4b2b-val-3-bch8d",
+    "phase": "Succeeded",
+    "node": "node-1-1.sdsc.optiputer.net",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED 3",
+    "tests": 0
+  },
+  {
+    "pod": "tang-wfv18-37704b4b2b-val-4-gpu-wmrlr",
+    "phase": "Succeeded",
+    "node": "ry-gpu-08.sdsc.optiputer.net",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "latest": "FINISHED 4",
+    "tests": 0
+  },
+  {
+    "pod": "tang-wfv18-37704b4b2b-val-5-gpu-blqbz",
+    "phase": "Succeeded",
+    "node": "hcc-chase-shor-c4709.unl.edu",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "latest": "FINISHED 5",
+    "tests": 0
+  }
+]

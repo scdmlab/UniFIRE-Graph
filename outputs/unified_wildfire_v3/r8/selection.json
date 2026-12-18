@@ -1,0 +1,13 @@
+{
+  "id": "3cc6b46cced77d04",
+  "ids": [
+    "42_advance_near_bce_dice_arrival_d4",
+    "42_advance_self_bce_dice_arrival_d4",
+    "43_advance_near_bce_dice_arrival_d4",
+    "43_advance_self_bce_dice_arrival_d4",
+    "45_advance_near_bce_dice_arrival_d4",
+    "45_advance_self_bce_dice_arrival_d4"
+  ],
+  "model": "advance_near",
+  "met": false
+}

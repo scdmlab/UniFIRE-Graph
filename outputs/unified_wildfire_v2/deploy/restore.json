@@ -1,0 +1,80 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "tang-wfv2-restore-1214",
+    "namespace": "scdmlab",
+    "labels": {
+      "app.kubernetes.io/part-of": "tang-wildfire-v2",
+      "scdmlab/member": "tang"
+    }
+  },
+  "spec": {
+    "backoffLimit": 1,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app.kubernetes.io/part-of": "tang-wildfire-v2",
+          "scdmlab/member": "tang"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "export",
+            "image": "python:3.11-slim",
+            "command": [
+              "python",
+              "-u",
+              "-c",
+              "\"\"\"Restore the archived TS-SatFire events into an isolated working directory.\"\"\"\nimport hashlib\nimport json\nimport os\nimport shutil\nimport time\nimport zipfile\nfrom pathlib import Path\n\n\ndef restore():\n    base = Path(\"/workspace\")\n    work = base/\"study-v2\"\n    work.mkdir(exist_ok=True)\n    incoming = work/\"incoming\"\n    events = work/\"events\"\n    for directory in (incoming,events):\n        directory.mkdir(exist_ok=True)\n    manifest = json.loads((base/\"inbox/manifest.json\").read_text())\n    protocol = dict(version=1,manifest=manifest,batch=4,epochs=40,window=10,horizon=5)\n    assert hashlib.sha256(json.dumps(protocol,sort_keys=True).encode()).hexdigest() == \"aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a\"\n    wanted = sorted(e for s in manifest.values() for e in s)\n    assert len(set(wanted)) == len(wanted) == 59\n    archive_sha = json.loads((base/\"inbox/upload.sha256.json\").read_text())\n    names = [\"anchors.npy\",\"dates.npy\",\"image.npy\",\"label.npy\",\"static.npy\"]\n    done = set()\n    deadline = time.monotonic() + 1800\n    print(\"ACCEPTING\",len(wanted),flush=True)\n    while len(done) != len(wanted):\n        for event in wanted:\n            archive = incoming/(event+\".zip\")\n            if event in done or not archive.exists():\n                continue\n            with archive.open(\"rb\") as f:\n                if hashlib.file_digest(f,\"sha256\").hexdigest() != archive_sha[\"events/\"+archive.name]:\n                    raise ValueError(f\"Wrong archive for {event}\")\n            dest = events/event\n            dest.mkdir(exist_ok=True)\n            with zipfile.ZipFile(archive) as z:\n                assert sorted(z.namelist()) == names\n                for name in names:\n                    temp = dest/(name+\".tmp\")\n                    with z.open(name) as src, temp.open(\"wb\") as dst:\n                        shutil.copyfileobj(src,dst)\n                    os.replace(temp,dest/name)\n            done.add(event)\n            print(f\"EXTRACTED {len(done)} / {len(wanted)} {event}\",flush=True)\n        if time.monotonic() >= deadline:\n            raise TimeoutError(\"Missing event uploads: \"+str(set(wanted)-done))\n        if len(done) < len(wanted):\n            time.sleep(1)\n    h=hashlib.sha256()\n    for event in wanted:\n        for n in names:\n            with (events/event/n).open(\"rb\") as f:\n                sub=hashlib.file_digest(f,\"sha256\").hexdigest()\n            h.update(f\"{event}/{n} {sub}\\n\".encode())\n    assert h.hexdigest()==\"5a82f9b8593eefaeb460b2b8123221fd0a51b27b730e8cbe8f273fb3a0bad6f2\"\n    (work/\"VERIFIED\").write_text(h.hexdigest())\n    print(\"VERIFIED\",h.hexdigest(),flush=True)\n\n\nif __name__ == \"__main__\":\n    restore()\n"
+            ],
+            "env": [
+              {
+                "name": "NODE_NAME",
+                "valueFrom": {
+                  "fieldRef": {
+                    "fieldPath": "spec.nodeName"
+                  }
+                }
+              },
+              {
+                "name": "OMP_NUM_THREADS",
+                "value": "2"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "memory": "512Mi",
+                "cpu": "1"
+              },
+              "requests": {
+                "memory": "512Mi",
+                "cpu": "1"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "project",
+                "mountPath": "/workspace",
+                "readOnly": false
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "project",
+            "persistentVolumeClaim": {
+              "claimName": "tang-unified-wildfire-v1"
+            }
+          }
+        ]
+      }
+    },
+    "suspend": false,
+    "ttlSecondsAfterFinished": 3600
+  }
+}

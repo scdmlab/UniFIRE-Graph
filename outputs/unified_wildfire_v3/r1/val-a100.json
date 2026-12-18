@@ -1,0 +1,488 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "immutable": true,
+      "data": {
+        "graph_v2.py": "\"\"\"Weather-free graph U-Net variants for the TS-SatFire 10-day / 5-day protocol.\n\nAll variants take only the ten VIIRS frames and three static terrain channels.\nThey return logits for current AF, current BA, and five daily *increments*.\nNo labels or future imagery enter the model, including during recurrent training.\n\"\"\"\n\nimport torch\nfrom torch import nn\nfrom torch.nn import functional as F\n\n\nVARIANTS = (\"v2_plain\", \"v2_graph\", \"v2_coupled\", \"v2_rollout\")\n\n\ndef _conv(inputs, outputs):\n    return nn.Sequential(\n        nn.Conv2d(inputs, outputs, 3, padding=1, bias=False),\n        nn.GroupNorm(4, outputs),\n        nn.GELU(),\n    )\n\n\ndef _block(inputs, outputs):\n    return nn.Sequential(_conv(inputs, outputs), _conv(outputs, outputs))\n\n\ndef _classifier(inputs, outputs):\n    layer = nn.Conv2d(inputs, outputs, 1)\n    # Start on the background side of the threshold for sparse fire masks.\n    nn.init.constant_(layer.bias, -2.0)\n    return layer\n\n\nclass TerrainResidual(nn.Module):\n    \"\"\"Mix local and gated neighbor features at a fixed patch resolution.\n\n    The no-graph ablation keeps all the same trainable transformations and\n    replaces the normalized neighbor aggregate with each patch's own message.\n    \"\"\"\n\n    def __init__(self, channels, use_graph):\n        super().__init__()\n        self.use_graph = use_graph\n        self.values = nn.Conv2d(channels, channels, 1, bias=False)\n        self.gate = nn.Conv2d(channels, channels, 1)\n        self.mix = nn.Sequential(\n            nn.Conv2d(2 * channels, channels, 1, bias=False),\n            nn.GroupNorm(4, channels),\n            nn.GELU(),\n            nn.Conv2d(channels, channels, 1),\n        )\n\n    @staticmethod\n    def aggregate(messages, terrain):\n        h, w = messages.shape[-2:]\n        # Elevation and slope are normalized continuous variables. Preserve\n        # categorical land cover codes by nearest-neighbor sampling.\n        z, slope = F.adaptive_avg_pool2d(terrain[:, :2].float(), (h, w)).split(1, 1)\n        land = F.interpolate(terrain[:, 2:3].float(), size=(h, w), mode=\"nearest\")\n        fields = F.pad(torch.cat((z, slope, land, torch.ones_like(z)), 1), (1, 1, 1, 1))\n        padded = F.pad(messages, (1, 1, 1, 1))\n        summed = torch.zeros_like(messages)\n        degree = torch.zeros_like(z)\n        for i, j in ((0, 1), (2, 1), (1, 0), (1, 2)):\n            window = (..., slice(i, i + h), slice(j, j + w))\n            zn, sn, ln, present = fields[window].split(1, 1)\n            distance = 8 * (zn - z).abs() + (sn - slope).abs() + 0.5 * (ln != land)\n            weight = present * torch.exp(-distance)\n            summed = summed + weight * padded[window]\n            degree = degree + weight\n        return (summed / degree.clamp_min(1e-8)).to(messages.dtype)\n\n    def forward(self, x, terrain):\n        msg = self.values(x) * self.gate(x).sigmoid()\n        if self.use_graph:\n            msg = self.aggregate(msg, terrain)\n        return x + self.mix(torch.cat((x, msg), dim=1))\n\n\nclass GraphV2(nn.Module):\n    \"\"\"Shared multiscale encoder and three task-specific prediction branches.\"\"\"\n\n    def __init__(self, kind=\"v2_graph\"):\n        super().__init__()\n        if kind not in VARIANTS:\n            raise ValueError(f\"Unknown GraphV2 variant {kind!r}\")\n        self.kind = kind\n        use_graph = kind != \"v2_plain\"\n        # The complete temporal stack reaches the high-resolution skips.\n        self.stem = _block(10 * 8 + 3 + 2 * 8, 24)\n        self.half_scale = _block(24, 32)\n        self.quarter = _block(32, 48)\n        self.eighth = _block(48, 64)\n        self.graph4 = TerrainResidual(48, use_graph)\n        self.graph8 = TerrainResidual(64, use_graph)\n        self.decode4 = _block(64 + 48, 48)\n        self.decode2 = _block(48 + 32, 32)\n        self.decode1 = _block(32 + 24, 24)\n        self.af = nn.Sequential(_block(24 + 16, 16), _classifier(16, 1))\n        self.ba = nn.Sequential(_block(24 + 16, 16), _classifier(16, 1))\n        self.front_features = _conv(24 + 8, 24)\n        self.front = nn.Sequential(_conv(24, 24), _classifier(24, 5))\n        # Instantiate added modules last so matched seeds give identical\n        # initial weights for the shared network in every ablation.\n        if kind in (\"v2_coupled\", \"v2_rollout\"):\n            self.link = nn.Conv2d(4, 24, 3, padding=1, bias=False)\n        if kind == \"v2_rollout\":\n            self.correction = nn.Sequential(\n                nn.Conv2d(5, 8, 3, padding=1),\n                nn.GELU(),\n                nn.Conv2d(8, 1, 1, bias=False),\n            )\n\n    @staticmethod\n    def _fuse(x, skip):\n        up = F.interpolate(x, size=skip.shape[-2:], mode=\"bilinear\", align_corners=False)\n        return torch.cat((up, skip), dim=1)\n\n    def _rollout(self, direct, current_ba):\n        # Keep D1 and the direct D2-D5 path. Allow a shared local update to\n        # adjust each later day using only earlier predicted states.\n        daily = direct.split(1, dim=1)\n        outputs = [daily[0]]\n        state = current_ba.float()\n        for forecast in daily[1:]:\n            previous = outputs[-1].float().sigmoid()\n            state = state + (1 - state) * previous\n            evidence = torch.cat(\n                (forecast.float().sigmoid(), previous, F.max_pool2d(previous, 9, 1, 4),\n                 state, F.max_pool2d(state, 9, 1, 4)),\n                dim=1,\n            )\n            outputs.append(forecast + self.correction(evidence))\n        return torch.cat(outputs, dim=1)\n\n    def forward(self, image, terrain):\n        if image.ndim != 5 or image.shape[1:3] != (10, 8):\n            raise ValueError(\"Expected [batch,10,8,height,width] VIIRS input\")\n        if terrain.shape != (image.shape[0], 3, *image.shape[-2:]):\n            raise ValueError(\"Expected aligned [batch,3,height,width] terrain\")\n        latest = image[:, -1]\n        peak = image.amax(dim=1)\n        mean = image.mean(dim=1)\n        change = latest - mean\n        x = torch.cat((image.flatten(1, 2), terrain, peak, mean), dim=1)\n        h1 = self.stem(x)\n        h2 = self.half_scale(F.avg_pool2d(h1, 2))\n        h4 = self.graph4(self.quarter(F.avg_pool2d(h2, 2)), terrain)\n        h8 = self.graph8(self.eighth(F.avg_pool2d(h4, 2)), terrain)\n        d4 = self.decode4(self._fuse(h8, h4))\n        d2 = self.decode2(self._fuse(d4, h2))\n        shared = self.decode1(self._fuse(d2, h1))\n        af = self.af(torch.cat((shared, latest, change), dim=1))\n        ba = self.ba(torch.cat((shared, peak, mean), dim=1))\n        features = self.front_features(torch.cat((shared, change), dim=1))\n        if self.kind in (\"v2_coupled\", \"v2_rollout\"):\n            current = torch.cat((af, ba), dim=1).float().sigmoid()\n            context = torch.cat((current, F.max_pool2d(current, 9, 1, 4)), dim=1)\n            features = features + self.link(context)\n        growth = self.front(features)\n        if self.kind == \"v2_rollout\":\n            growth = self._rollout(growth, current[:, 1:2])\n        return torch.cat((af, ba, growth), dim=1)\n",
+        "loss_v2.py": "\"\"\"Training objectives for the seven weather-free wildfire outputs.\n\nChannel order is current AF, current BA, then daily BA increments 1 through 5.\nAll target tensors, including future masks, are used for supervision only.\nInference retains the original seven logits, threshold, and reconstruction.\n\"\"\"\nimport torch\nfrom torch.nn import functional as F\n\n\nLOSSES = (\"bce_dice\", \"macro_dice\", \"late_tversky\")\nPHYSICS = (\"none\", \"arrival\")\n_DIMS = (0, 2, 3)\n\n\ndef _dice(p, y, valid, dims=_DIMS):\n    intersection = (p * y * valid).sum(dims)\n    area = ((p + y) * valid).sum(dims)\n    return 1 - (2 * intersection + 1) / (area + 1)\n\n\ndef _supervised(z, p, y, valid, base):\n    ce = F.binary_cross_entropy_with_logits(z, y, reduction=\"none\")\n    bce = (ce * valid).sum(_DIMS) / valid.sum(_DIMS).clamp_min(1)\n    dice = _dice(p, y, valid)\n    if base == \"macro_dice\":\n        # Reduce the influence of large fires. The per-window term gives each\n        # positive window equal weight, while pooled Dice and BCE cover blanks.\n        # This approximates scale balancing, not the event-level validation IoU.\n        per_window = _dice(p, y, valid, (2, 3))\n        positive = (y * valid).sum((2, 3)) > 0\n        n = positive.sum(0)\n        macro = (per_window * positive).sum(0) / n.clamp_min(1)\n        dice = torch.where(n > 0, (macro + dice) / 2, dice)\n    channels = (dice + bce) / 2\n    if base == \"late_tversky\":\n        # Leave the AF and BA objectives intact. Increase the cost of missing\n        # sparse growth and shift some of the front budget towards days 2-5.\n        g, truth, mask = p[:, 2:], y[:, 2:], valid[:, 2:]\n        tp = (g * truth * mask).sum(_DIMS)\n        fp = (g * (1 - truth) * mask).sum(_DIMS)\n        fn = ((1 - g) * truth * mask).sum(_DIMS)\n        tversky = 1 - (tp + 0.5) / (tp + 0.4 * fp + 0.6 * fn + 0.5)\n        w = torch.linspace(1., 1.5, g.size(1), device=g.device, dtype=g.dtype)\n        growth = (((tversky + bce[2:]) / 2) * w).sum() / w.sum()\n    else:\n        growth = channels[2:].mean()\n    return (channels[0] + channels[1] + growth) / 3\n\n\ndef _arrival(p, y, valid, future, future_valid):\n    \"\"\"Soft first-arrival consistency with an absorbing burned state.\n\n    Growth probabilities are also supervised directly. Here, the mass of a\n    *first* arrival on day h is the predicted unburned fraction at h-1 times\n    the growth probability at h. Once burned, a pixel cannot enter BA again.\n    Use only complete observed prefixes so a later label cannot indirectly\n    supervise an unobserved earlier transition.\n    \"\"\"\n    ba, g = p[:, 1:2], p[:, 2:]\n    mask = valid[:, 1:2] * (valid[:, 2:] * future_valid).float().cumprod(1)\n    unburned = (1 - ba) * (1 - g).cumprod(1)\n    before = torch.cat((1 - ba, unburned[:, :-1]), dim=1)\n    arrival = _dice(before * g, y[:, 2:], mask).mean()\n    state = _dice(1 - unburned, future, mask).mean()\n    # Only this penalty treats prior predictions as fixed, so lowering today's\n    # BA cannot serve as a shortcut for escaping the overlap penalty.\n    prior = (1 - before).detach() * mask\n    repeat = ((g * prior).sum(_DIMS) / prior.sum(_DIMS).clamp_min(1)).mean()\n    return 0.06 * arrival + 0.06 * state + 0.04 * repeat\n\n\ndef objective(logits, y, valid, future, future_valid, weights, base, physics, epoch):\n    \"\"\"Drop-in replacement for the notebook objective on the v2 matrix.\"\"\"\n    if base not in LOSSES or physics not in PHYSICS:\n        raise ValueError(f\"Unsupported v2 objective {base!r} / {physics!r}\")\n    if logits.ndim != 4 or logits.size(1) != 7 or logits.shape != y.shape or valid.shape != y.shape:\n        raise ValueError(\"Expected matching [batch, 7, height, width] logits, labels and masks\")\n    z = logits.float()\n    p = z.sigmoid()\n    loss = _supervised(z, p, y, valid, base)\n    if physics == \"arrival\" and epoch > 2:\n        if future.shape != y[:, 2:].shape or future_valid.shape != future.shape:\n            raise ValueError(\"Expected five matching future BA labels and masks\")\n        loss = loss + min(1., (epoch - 2) / 4) * _arrival(p, y, valid, future, future_valid)\n    return loss\n",
+        "train_v2.py": "\"\"\"One resumable, validation-selected training run. The queue owns completion.\"\"\"\n\nimport json\nimport math\nimport os\nimport random\nfrom time import perf_counter\n\nimport torch\n\nimport loss_v2\nfrom graph_v2 import GraphV2\n\n\ndef make_model(c, kind):\n    return c[\"Unified\"](\"graph\") if kind == \"graph\" else GraphV2(kind)\n\n\ndef _d4(fields, index):\n    # A shared transpose and pair of flips represents one square symmetry.\n    # Only spatial axes change, including for [B,T,C,H,W] inputs.\n    if index & 4:\n        fields = [field.transpose(-2, -1) for field in fields]\n    axes = tuple(axis for axis, bit in ((-2, 2), (-1, 1)) if index & bit)\n    return [field.flip(axes) for field in fields] if axes else fields\n\n\ndef train(c, row, train_set, val_loader, out, protocol):\n    started = perf_counter()\n    kind, base, physics, seed, aug, rid = (\n        row[k] for k in (\"kind\", \"base\", \"physics\", \"seed\", \"aug\", \"run_id\")\n    )\n    if aug not in (\"raw\", \"d4\") or base not in loss_v2.LOSSES:\n        raise ValueError(f\"Invalid augmentation or loss for {rid}\")\n    if physics == \"both\" and base == \"bce_dice\":\n        objective = c[\"objective\"]\n    elif physics in loss_v2.PHYSICS:\n        objective = loss_v2.objective\n    else:\n        raise ValueError(f\"Invalid physics setting for {rid}\")\n    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():\n        raise RuntimeError(\"This study requires a BF16-capable CUDA GPU\")\n    device = torch.device(\"cuda\")\n    hardware = dict(node=os.getenv(\"NODE_NAME\"), gpu=torch.cuda.get_device_name(),\n                    torch=str(torch.__version__), cuda=torch.version.cuda)\n    out.mkdir(parents=True, exist_ok=True)\n    last_path, best_path = out / \"last.pt\", out / \"best.pt\"\n    for path in (last_path, best_path):\n        if path.exists():\n            check = torch.load(path, map_location=\"cpu\", weights_only=True)\n            if check[\"protocol\"] != protocol or check.get(\"run_id\") != rid:\n                raise ValueError(f\"Checkpoint mismatch at {path}\")\n            del check\n    torch.manual_seed(seed)\n    model = make_model(c, kind).to(device)\n    opt = torch.optim.AdamW(model.parameters(), lr=6e-4, weight_decay=0.01)\n    epochs = c[\"EPOCHS\"]\n    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)\n    history, start, prior_time = [], 0, 0.0\n    if last_path.exists():\n        checkpoint = torch.load(last_path, map_location=device, weights_only=True)\n        model.load_state_dict(checkpoint[\"model\"])\n        opt.load_state_dict(checkpoint[\"optimizer\"])\n        scheduler.load_state_dict(checkpoint[\"scheduler\"])\n        history, start = checkpoint[\"history\"], checkpoint[\"epoch\"]\n        prior_time = checkpoint[\"elapsed\"]\n        del checkpoint\n    if start != len(history) or start > epochs:\n        raise ValueError(f\"Invalid resume history for {rid}\")\n    if start and not best_path.exists():\n        raise FileNotFoundError(best_path)\n    # A prior worker may have saved a better model ahead of its resume point.\n    # Preserve it while replaying any epochs since the last four-epoch boundary.\n    best = -1.0\n    if best_path.exists():\n        best = torch.load(best_path, map_location=\"cpu\", weights_only=True)[\"metrics\"][\"score\"]\n    for epoch in range(start + 1, epochs + 1):\n        epoch_seed = seed * 1000 + epoch\n        torch.manual_seed(epoch_seed)\n        order = torch.Generator().manual_seed(epoch_seed)\n        rng = random.Random(epoch_seed)\n        loader = c[\"batch_loader\"](train_set, order)\n        model.train()\n        total = 0.0\n        for step, batch in enumerate(loader, 1):\n            fields = [t.to(device, non_blocking=True) for t in batch[:-1]]\n            if aug == \"d4\":\n                fields = _d4(fields, rng.randrange(8))\n            x, terrain, y, valid, future, future_valid = fields\n            opt.zero_grad(set_to_none=True)\n            with torch.autocast(\"cuda\", dtype=torch.bfloat16):\n                logits = model(x, terrain)\n            loss = objective(logits, y, valid, future, future_valid, None, base, physics, epoch)\n            if not torch.isfinite(loss):\n                raise FloatingPointError(f\"{rid} epoch {epoch} step {step}\")\n            loss.backward()\n            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)\n            opt.step()\n            total += loss.detach().item()\n            if step == 1 and epoch == start + 1:\n                print(f\"{rid} epoch {epoch} step 1/{len(loader)} loss={total:.5f}\", flush=True)\n        scheduler.step()\n        metrics = c[\"evaluate\"](model, val_loader, device)\n        score = metrics[\"score\"]\n        if not math.isfinite(score) or not all(map(math.isfinite, metrics[\"iou\"])):\n            raise FloatingPointError(f\"{rid} invalid validation metrics at epoch {epoch}\")\n        history.append(dict(epoch=epoch, loss=total / len(loader), score=score, iou=metrics[\"iou\"]))\n        if score > best:\n            best = score\n            c[\"save_pt\"](best_path, dict(protocol=protocol, run_id=rid, model=model.state_dict(),\n                                         epoch=epoch, metrics=metrics))\n        c[\"atomic_text\"](out / \"history.json\", json.dumps(history, allow_nan=False))\n        if epoch % 4 == 0 or epoch == epochs:\n            c[\"save_pt\"](last_path, dict(protocol=protocol, run_id=rid, model=model.state_dict(),\n                                         optimizer=opt.state_dict(), scheduler=scheduler.state_dict(),\n                                         history=history, epoch=epoch, best=best,\n                                         elapsed=prior_time + perf_counter() - started))\n        print(f\"{rid} epoch {epoch}/{epochs} validation={score:.5f} best={best:.5f}\", flush=True)\n    selected = torch.load(best_path, map_location=\"cpu\", weights_only=True)\n    return dict(**selected[\"metrics\"], epoch=selected[\"epoch\"],\n                elapsed=prior_time + perf_counter() - started, hardware=hardware)\n",
+        "worker_v3.py": "\"\"\"Four single-device lanes with checkpoint-safe A100 handoff on the study PVC.\"\"\"\nimport fcntl\nimport hashlib\nimport json\nimport os\nimport subprocess\nimport time\nfrom pathlib import Path\n\nimport torch\nimport train_v2\nfrom unified_worker import colab_definitions\n\n\nHERE=Path(__file__).resolve().parent\nROOT=Path(\"/workspace\")\nDATA=ROOT/\"study-v2\"\n\n\ndef load(path):\n    return json.loads(path.read_text())\n\n\ndef init():\n    if (DATA/\"VERIFIED\").read_text()!=\"5a82f9b8593eefaeb460b2b8123221fd0a51b27b730e8cbe8f273fb3a0bad6f2\":\n        raise ValueError(\"Unverified event data\")\n    plan=load(HERE/\"plan.json\")\n    for name,digest in plan[\"hashes\"].items():\n        if hashlib.sha256((HERE/name).read_bytes()).hexdigest()!=digest:\n            raise ValueError(\"Unexpected source \"+name)\n    c=colab_definitions(HERE/\"unified_wildfire_a100.ipynb\")\n    manifest=load(ROOT/\"inbox/manifest.json\")\n    settings=dict(version=1,manifest=manifest,batch=c[\"BATCH\"],epochs=c[\"EPOCHS\"],window=c[\"T\"],horizon=c[\"K\"])\n    if hashlib.sha256(json.dumps(settings,sort_keys=True).encode()).hexdigest()!=plan[\"original\"]:\n        raise ValueError(\"Split or settings changed\")\n    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():\n        raise RuntimeError(\"Native BF16 CUDA required\")\n    return plan,c,manifest\n\n\ndef make_model(c,kind):\n    if kind.startswith(\"prop_\"):\n        from propagate_v3 import PropagationNet\n        return PropagationNet(kind[5:])\n    if kind.startswith(\"refine_\"):\n        from refine_v3 import Refinement\n        return Refinement(kind[7:])\n    if kind.startswith(\"flux_\"):\n        from flux_v3 import FluxNet\n        return FluxNet(kind[5:])\n    raise ValueError(kind)\n\n\nclass Transfer(Exception):\n    pass\n\n\ndef run(plan,c,manifest):\n    slot=int(os.environ[\"LANE\"])\n    assert 0<=slot<4\n    primary=os.environ[\"POOL\"]==\"a100\"\n    live=os.environ[\"PHASE\"]\n    assert live in (\"val\",\"test\")\n    pid=plan[\"id\"]\n    base=ROOT/\"study-v3\"/pid\n    for d in (\"val\",\"test\",\"locks\",\"runs\"):\n        (base/d).mkdir(exist_ok=True,parents=True)\n    rows=plan[\"rows\"]\n    if live==\"test\":\n        locked=load(HERE/\"selection.json\")\n        assert locked[\"id\"]==pid\n        rows=[r for r in rows if r[\"run_id\"] in locked[\"ids\"]]\n        assert len(rows)==len(locked[\"ids\"])\n    print(\"GPU\",torch.cuda.get_device_name(),\"PLAN\",pid,\"LANE\",slot,live,flush=True)\n    flag=base/\"locks\"/f\"{live}-{slot}.a100\"\n    if primary:\n        flag.touch()\n    def yield_now():\n        return not primary and flag.exists()\n    slotfile=(base/\"locks\"/f\"{live}-{slot}.lane\").open(\"a\")\n    if yield_now():\n        return\n    # Primary requests win after the current checkpoint. No concurrent training\n    # is permitted for the same lane or the same configuration.\n    start=time.monotonic()\n    while True:\n        try:\n            fcntl.flock(slotfile,fcntl.LOCK_EX|fcntl.LOCK_NB)\n            break\n        except BlockingIOError:\n            if yield_now() or not primary:\n                return\n            if time.monotonic()-start>150:\n                raise TimeoutError(\"Previous lane has not released the device lock\")\n            time.sleep(1)\n    cached=None\n    n=0\n    def dataset(group):\n        return c[\"GPUWindows\"](c[\"Windows\"](DATA/\"events\",manifest[group]))\n    train_v2.make_model=make_model\n    save=c[\"save_pt\"]\n    def handoff(path,state):\n        save(path,state)\n        if path.name==\"last.pt\" and yield_now():\n            raise Transfer\n    c[\"save_pt\"]=handoff\n    for row in rows:\n        if yield_now():\n            return\n        rid=row[\"run_id\"]\n        dest=base/live/(rid+\".json\")\n        folder=base/\"runs\"/rid\n        if dest.exists():\n            continue\n        with (base/\"locks\"/(rid+\".lock\")).open(\"a\") as lock:\n            try:\n                fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)\n            except BlockingIOError:\n                continue\n            if dest.exists():\n                continue\n            print(\"BEGIN\",rid,flush=True)\n            if cached is None:\n                if live==\"test\":\n                    cached=c[\"batch_loader\"](dataset(\"test\"))\n                else:\n                    tr=dataset(\"train\")\n                    if yield_now():\n                        return\n                    cached=tr,c[\"batch_loader\"](dataset(\"val\"))\n                print(\"CACHE_READY\",live,flush=True)\n            if yield_now():\n                return\n            if live==\"val\":\n                try:\n                    result=train_v2.train(c,row,*cached,folder,pid)\n                except Transfer:\n                    print(\"HANDOFF\",slot,rid,flush=True)\n                    return\n                result.update(**row,id=pid,parameters=sum(t.numel() for t in make_model(c,row[\"kind\"]).parameters()))\n            else:\n                state=torch.load(folder/\"best.pt\",map_location=\"cpu\",weights_only=True)\n                assert state[\"protocol\"]==pid and state[\"run_id\"]==rid\n                model=make_model(c,row[\"kind\"])\n                model.load_state_dict(state[\"model\"])\n                metrics=c[\"evaluate\"](model.cuda(),cached,torch.device(\"cuda\"))\n                result=dict(**row,id=pid,epoch=state[\"epoch\"],**metrics)\n                del model,state\n            assert set(result[\"event_counts\"])==set(manifest[live])\n            result.update(split=live,gpu=torch.cuda.get_device_name(),lane=slot)\n            txt=json.dumps(result,separators=(\",\",\":\"),allow_nan=False)\n            c[\"atomic_text\"](dest,txt)\n            print(\"SAVED \"+txt,flush=True)\n            n+=1\n    print(\"FINISHED\",live,n,flush=True)\n\n\nif __name__==\"__main__\":\n    p,c,m=init()\n    sampler=None\n    try:\n        try:\n            sampler=subprocess.Popen([\"nvidia-smi\",\"--query-gpu=utilization.gpu,memory.used\",\"--format=csv,noheader,nounits\",\"-l\",\"25\"])\n        except OSError:\n            pass\n        run(p,c,m)\n    finally:\n        if sampler is not None:\n            sampler.terminate()\n            sampler.wait()\n",
+        "unified_worker.py": "\"\"\"Run one of four disjoint shards of the Colab wildfire experiment on Nautilus.\"\"\"\nimport ast\nimport csv\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\n\nimport numpy as np\nimport torch\n\n\ndef colab_definitions(notebook_path):\n    cells = {\n        cell[\"id\"]: \"\".join(cell[\"source\"])\n        for cell in json.loads(notebook_path.read_text())[\"cells\"]\n        if cell[\"cell_type\"] == \"code\"\n    }\n    # Data has already been packed by Colab. Exclude only its raster packaging\n    # functions/imports so workers can use the original dataset without GDAL.\n    tree = ast.parse(cells[\"data\"])\n    tree.body = [\n        node for node in tree.body\n        if not (isinstance(node, ast.ImportFrom) and node.module.startswith(\"rasterio\"))\n        and not (isinstance(node, ast.Import) and node.names[0].name == \"rasterio\")\n        and not (isinstance(node, ast.FunctionDef) and node.name in {\"file_for\", \"prepare\", \"pack_event\"})\n    ]\n    namespace = {}\n    exec(compile(tree, str(notebook_path), \"exec\"), namespace)\n    for key in (\"models\", \"training\"):\n        exec(compile(cells[key], str(notebook_path), \"exec\"), namespace)\n    return namespace\n\n\ndef pending_runs(inventory, expected):\n    \"\"\"Preserve Colab ordering and require exactly the active model and seed matrix.\"\"\"\n    seen, pending = set(), []\n    with inventory.open(encoding=\"utf-8-sig\", newline=\"\") as stream:\n        for row in csv.DictReader(stream):\n            rid = row[\"run_id\"]\n            if (rid in seen or rid not in expected or\n                    rid != f\"{row['seed']}_{row['model']}_{row['loss']}_{row['physics']}\"):\n                raise ValueError(f\"Unexpected or duplicate run in inventory: {rid}\")\n            seen.add(rid)\n            if row[\"status\"] in (\"partial\", \"not_started\"):\n                pending.append(row)\n            elif row[\"status\"] != \"completed\":\n                raise ValueError(f\"Unexpected run status for {rid}\")\n    if seen != expected:\n        raise ValueError(f\"Training inventory is missing {len(expected - seen)} runs\")\n    return pending\n\n\ndef main():\n    import fcntl\n\n    root = Path(\"/workspace\")\n    entry = root / \"inbox\"\n    slot = int(os.environ[\"WILDFIRE_SLOT\"])\n    if slot not in range(4) or not (root / \"READY\").is_file():\n        raise RuntimeError(\"Invalid worker slot or data staging is incomplete\")\n    # Serialise retries and GPU handoffs for the same shard on the shared PVC.\n    lock = (root / f\"worker-{slot}.lock\").open(\"a\")\n    fcntl.flock(lock, fcntl.LOCK_EX)\n    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():\n        raise RuntimeError(\"The selected device does not support the study's BF16 training\")\n    c = colab_definitions(Path(__file__).with_name(\"unified_wildfire_a100.ipynb\"))\n    m = json.loads((entry / \"manifest.json\").read_text())\n    protocol = dict(version=1, manifest=m, batch=c[\"BATCH\"], epochs=c[\"EPOCHS\"],\n                    window=c[\"T\"], horizon=c[\"K\"])\n    identity = hashlib.sha256(json.dumps(protocol, sort_keys=True).encode()).hexdigest()\n    if identity != json.loads((entry / \"gpu_cache_benchmark.json\").read_text())[\"protocol\"]:\n        raise ValueError(\"Colab protocol fingerprint mismatch\")\n    output = root / \"runs\"\n    expected = c[\"check_run_directory\"](output)\n    pending = pending_runs(entry / \"inventory.csv\", expected)\n    rows = pending[slot::4]\n    print(f\"Slot {slot}: {len(rows)} runs on {torch.cuda.get_device_name()}; protocol {identity}\", flush=True)\n    if not rows:\n        return\n    source = c[\"Windows\"](root / \"events\", m[\"train\"])\n    validation = c[\"Windows\"](root / \"events\", m[\"val\"])\n    positive = np.zeros(2 + c[\"K\"])\n    total = np.zeros_like(positive)\n    for event, i in source.rows:\n        y, v, _, _ = source.target(event, i)\n        positive += (y * v).sum((1, 2))\n        total += v.sum((1, 2))\n    if np.any(positive == 0):\n        raise ValueError(\"Missing positive training targets\")\n    device = torch.device(\"cuda\")\n    weights = torch.tensor((total - positive) / positive, device=device, dtype=torch.float32)\n    train = c[\"GPUWindows\"](source)\n    val = c[\"batch_loader\"](c[\"GPUWindows\"](validation))\n    for row in rows:\n        folder = output / row[\"run_id\"]\n        done = folder / \"complete.json\"\n        if done.exists():\n            if json.loads(done.read_text())[\"protocol\"] != identity:\n                raise ValueError(f\"Protocol mismatch in {folder}\")\n            continue\n        if (root / f\"drain-{slot}\").exists():\n            print(f\"Slot {slot} drained at configuration boundary\", flush=True)\n            return\n        folder.mkdir(parents=True, exist_ok=True)\n        if row[\"status\"] == \"partial\" and not all((folder / p).exists() for p in (\"best.pt\", \"last.pt\")):\n            raise RuntimeError(f\"Missing original checkpoint for {row['run_id']}\")\n        record = dict(node=os.environ.get(\"NODE_NAME\"), gpu=torch.cuda.get_device_name(),\n                      torch=str(torch.__version__), cuda=torch.version.cuda, protocol=identity)\n        with (folder / \"hardware.jsonl\").open(\"a\") as stream:\n            print(json.dumps(record), file=stream)\n        c[\"run_one\"](row[\"model\"], row[\"loss\"], row[\"physics\"], int(row[\"seed\"]),\n                     train, val, device, weights, output, identity)\n    print(f\"COMPLETE slot {slot}: {len(rows)} configurations\", flush=True)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "metrics_v3.py": "\"\"\"Descriptive Graph minus control comparisons on paired wildfire events.\n\nUse the seven direct output count triplets for the intended split. V2 held-out\nreports store the test counts in events[event][\"counts\"], while event_counts\nin those same reports is the validation data from the training checkpoint.\n\"\"\"\n\nimport numpy as np\n\n\nSEEDS = (42, 43, 45)\n\n\ndef _cube(records):\n    rows = {r[\"seed\"]: r[\"event_counts\"] for r in records}\n    if len(records) != len(SEEDS) or set(rows) != set(SEEDS):\n        raise ValueError(\"Expected exactly one record per seed 42, 43, 45\")\n    events = sorted(rows[SEEDS[0]])\n    if not events or any(set(group) != set(events) for group in rows.values()):\n        raise ValueError(\"Expected the same nonempty event set for all seeds\")\n    counts = np.asarray([[rows[s][e] for e in events] for s in SEEDS])\n    if (counts.shape != (len(SEEDS), len(events), 7, 3)\n            or not np.issubdtype(counts.dtype, np.integer) or (counts < 0).any()):\n        raise ValueError(\"Expected seven nonnegative integer TP/FP/FN triplets per event\")\n    return events, counts\n\n\ndef _tasks(iou):\n    return np.stack([iou[..., 0], iou[..., 1], iou[..., 2:].mean(-1)], axis=-1)\n\n\ndef compare(graph, control):\n    \"\"\"Compare two lists of {seed, event_counts} records on a common split.\n\n    IoU is averaged over fires and seeds with equal weights for AF, BA and\n    mean daily growth. The primary empty-union score is one. The positive-only\n    diagnostic averages over fires with nonzero target support per channel,\n    then equally weights all five horizons and the three tasks. It is undefined\n    if any channel has no positive ground truth in the entire split.\n\n    The percentile interval resamples paired fires, keeping seeds fixed. It\n    describes this comparison and does not correct for adaptive selection.\n    \"\"\"\n    events, g = _cube(graph)\n    other_events, c = _cube(control)\n    if events != other_events:\n        raise ValueError(\"Graph and control event identifiers differ\")\n    counts = np.stack((g, c))\n    truth = counts[..., 0] + counts[..., 2]\n    if not np.all(truth == truth[0, 0]):\n        raise ValueError(\"Different target supports across seeds or model arms\")\n    union = counts.sum(-1)\n    iou = np.divide(counts[..., 0], union, out=np.ones(union.shape), where=union > 0)\n    tasks = _tasks(iou)\n    scores = tasks.mean(-1)\n    diff = scores[0] - scores[1]\n    by_event = diff.mean(0)\n    n = len(events)\n    draws = np.random.default_rng(731).integers(n, size=(10000, n))\n    interval = np.quantile(by_event[draws].mean(1), [0.025, 0.975])\n\n    zero_tasks = _tasks(np.where(union > 0, iou, 0.0))\n    positive = truth[0, 0] > 0\n    n_positive = positive.sum(0)\n    positive_delta = None\n    if np.all(n_positive):\n        # Seed and event order are identical across both model arms.\n        channel_delta = (iou[0] - iou[1]).mean(0)\n        positive_delta = float(_tasks((channel_delta * positive).sum(0) / n_positive).mean())\n    return dict(\n        graph=float(scores[0].mean()), control=float(scores[1].mean()),\n        delta=float(diff.mean()), ci95=interval.tolist(),\n        seeds=list(SEEDS), by_seed=diff.mean(1).tolist(),\n        events=events, by_event=by_event.tolist(),\n        graph_tasks=tasks[0].mean((0, 1)).tolist(),\n        control_tasks=tasks[1].mean((0, 1)).tolist(),\n        task_delta=(tasks[0] - tasks[1]).mean((0, 1)).tolist(),\n        day_delta=(iou[0, ..., 2:] - iou[1, ..., 2:]).mean((0, 1)).tolist(),\n        delta_empty0=float((zero_tasks[0] - zero_tasks[1]).mean()),\n        delta_positive=positive_delta, positive_events=n_positive.tolist(),\n    )\n",
+        "propagate_v3.py": "\"\"\"Weather-free thermal message passing on the TS-SatFire observation window.\n\nUse PropagationNet('self'), PropagationNet('temporal') or PropagationNet('spread').\nEach has identical learned weights at matched initialization. Only the source\nof the messages changes. All image channels available to the graph are also\nsupplied directly to the control model.\n\"\"\"\nimport torch\nfrom torch import nn\nfrom torch.nn import functional as F\n\nfrom graph_v2 import GraphV2\n\n\nMODES = (\"self\", \"temporal\", \"spread\")\n\n\ndef _heat(x):\n    \"\"\"Soft heat evidence from normalized VIIRS I4, I5, day and night.\n\n    The dual gate discounts cold cloud pixels with a large apparent contrast.\n    The constants are heuristic operating points in (kelvin-280)/60 units,\n    informed by the training imagery. These scores are not AF ground truth.\n    \"\"\"\n    day, d5, night, n5 = x[:, :, 3], x[:, :, 4], x[:, :, 6], x[:, :, 7]\n    hot_day = torch.sigmoid(14 * (day - .78)) * torch.sigmoid(16 * (day - d5 - .28))\n    hot_night = torch.sigmoid(19 * (night - .25)) * torch.sigmoid(22 * (night - n5 - .11))\n    return 1 - (1 - hot_day) * (1 - hot_night)\n\n\ndef _transport(state, terrain, scale):\n    \"\"\"Aggregate directed messages from 3x3 patch neighborhoods at one scale.\n\n    Each source sends its history, recent heat and current activity. A recently\n    heated source is given more weight when its receiving patch had less\n    historical activity. Sending uphill versus downhill can differ. The\n    self-loop and explicit local bypass retain sharp evidence at the receiver.\n    \"\"\"\n    shape = state.shape[-2:]\n    heat = F.max_pool2d(state, scale, scale)\n    h, w = heat.shape[-2:]\n    elev = F.avg_pool2d(terrain[:, :1], scale, scale)\n    cover = F.interpolate(terrain[:, 2:3], (h, w), mode=\"nearest\")\n    fields = torch.cat((heat, elev, cover, torch.ones_like(elev)), 1)\n    # Axis 2 indexes the nine possible source patches at each receiver.\n    src = F.unfold(fields, 3, padding=1).view(fields.size(0), 7, 9, h, w)\n    sent = src[:, :4]\n    rise = elev[:, :, None] - src[:, 4:5]\n    barrier = (cover[:, :, None] != src[:, 5:6]).float()\n    old_dst = heat[:, 0:1, None]\n    recent_src = sent[:, 2:3]\n    outward = recent_src * (sent[:, 0:1] - old_dst).clamp_min(0)\n    logits = 2.0 * recent_src + 1.5 * outward + 3 * rise - 5 * rise.abs() - .35 * barrier\n    affinity = logits.masked_fill(src[:, 6:7] == 0, -torch.inf).softmax(2)\n    received = (sent * affinity).sum(2)\n    return F.interpolate(received, size=shape, mode=\"bilinear\", align_corners=False)\n\n\ndef messages(image, terrain, mode):\n    \"\"\"Return the temporal readout, local evidence and two spatial readouts.\n\n    Temporal nodes summarize same-pixel observations up to the cutoff. The\n    control uses only the latest source in its readout and the center patch\n    in its two spatial readouts. All modes retain the same ten-day inputs,\n    unweighted temporal summaries and resolutions.\n    \"\"\"\n    if mode not in MODES:\n        raise ValueError(mode)\n    heat = _heat(image)\n    # Common summaries, capturing the order of evidence seen at a location.\n    state = torch.cat((heat[:, :-3].amax(1, keepdim=True),\n                       heat.mean(1, keepdim=True),\n                       heat[:, -3:].amax(1, keepdim=True),\n                       heat[:, -1:]), 1)\n    latest = image[:, -1]\n    if mode == \"self\":\n        memory = latest\n    else:\n        # Incoming attention to day t from day s <= t. Heat selects a\n        # representative spectrum, while weak evidence favors recent days.\n        recency = torch.linspace(-1., 0., heat.size(1), device=heat.device)\n        weights = (6 * heat + recency[None, :, None, None]).softmax(1)\n        memory = (weights[:, :, None] * image).sum(1)\n    spatial = []\n    for scale in (2, 8):\n        if mode == \"spread\":\n            spatial.append(_transport(state, terrain, scale))\n        else:\n            center = F.max_pool2d(state, scale, scale)\n            spatial.append(F.interpolate(center, size=state.shape[-2:],\n                                         mode=\"bilinear\", align_corners=False))\n    return torch.cat((memory, state, *spatial), 1)\n\n\nclass PropagationNet(GraphV2):\n    \"\"\"Shared U-Net with a thermal graph and soft AF/BA conditioning.\n\n    All learned message projections, AF/BA-to-growth links and self-only\n    residual blocks are present in all three modes. Graph computation occurs\n    upstream of the stem and again in the growth branch, independently of\n    training labels. No recurrent prediction is fed the true preceding mask.\n    \"\"\"\n    def __init__(self, mode=\"spread\"):\n        if mode not in MODES:\n            raise ValueError(f\"Unsupported graph mode: {mode!r}\")\n        super().__init__(\"v2_plain\")\n        self.mode = mode\n        self.thermal = nn.Conv2d(20, 24, 1, bias=False)\n        self.link = nn.Conv2d(4 + 20, 24, 3, padding=1, bias=False)\n\n    def forward(self, image, terrain):\n        if image.ndim != 5 or image.shape[1:3] != (10, 8):\n            raise ValueError(\"Expected [B,10,8,H,W] observations\")\n        if terrain.shape != (image.size(0), 3, *image.shape[-2:]):\n            raise ValueError(\"Expected aligned [B,3,H,W] terrain\")\n        latest, peak, mean = image[:, -1], image.amax(1), image.mean(1)\n        change = latest - mean\n        with torch.autocast(device_type=image.device.type, enabled=False):\n            evidence = messages(image.float(), terrain.float(), self.mode)\n        inputs = torch.cat((image.flatten(1, 2), terrain, peak, mean), 1)\n        h1 = self.stem(inputs) + self.thermal(evidence)\n        h2 = self.half_scale(F.avg_pool2d(h1, 2))\n        h4 = self.graph4(self.quarter(F.avg_pool2d(h2, 2)), terrain)\n        h8 = self.graph8(self.eighth(F.avg_pool2d(h4, 2)), terrain)\n        d4 = self.decode4(self._fuse(h8, h4))\n        d2 = self.decode2(self._fuse(d4, h2))\n        shared = self.decode1(self._fuse(d2, h1))\n        af = self.af(torch.cat((shared, latest, change), 1))\n        ba = self.ba(torch.cat((shared, peak, mean), 1))\n        growth = self.front_features(torch.cat((shared, change), 1))\n        current = torch.cat((af, ba), 1).float().sigmoid()\n        context = torch.cat((current, F.max_pool2d(current, 9, 1, 4), evidence), 1)\n        growth = self.front(growth + self.link(context))\n        return torch.cat((af, ba, growth), 1)\n",
+        "unified_wildfire_a100.ipynb": "{\n \"nbformat\": 4,\n \"nbformat_minor\": 5,\n \"metadata\": {\n  \"accelerator\": \"GPU\",\n  \"colab\": {\n   \"gpuType\": \"A100\"\n  },\n  \"kernelspec\": {\n   \"display_name\": \"Python 3\",\n   \"language\": \"python\",\n   \"name\": \"python3\"\n  }\n },\n \"cells\": [\n  {\n   \"cell_type\": \"markdown\",\n   \"id\": \"intro\",\n   \"metadata\": {},\n   \"source\": [\n    \"# Unified wildfire study \u00b7 A100\\n\",\n    \"10 observed days, current active fire and cumulative burned area, five future daily increments. Run all cells in one A100 session. Rerunning resumes the current epoch boundary from Drive. Run only one copy per results directory. This post hoc subset comprises five backbones \u00d7 six supervised losses \u00d7 four physics settings \u00d7 three seeds (42, 43, 45). Use a separate results directory if existing runs include other configurations. The archive uses a native-resolution 256 \u00d7 256 center crop per event.\"\n   ]\n  },\n  {\n   \"cell_type\": \"code\",\n   \"id\": \"runtime\",\n   \"metadata\": {},\n   \"source\": [\n    \"import torch\\n\",\n    \"if not torch.cuda.is_available() or \\\"A100\\\" not in torch.cuda.get_device_name():\\n\",\n    \"    raise RuntimeError(\\\"Select an A100 GPU in Runtime > Change runtime type and rerun.\\\")\\n\",\n    \"from google.colab import drive\\n\",\n    \"drive.mount(\\\"/content/drive\\\")\\n\",\n    \"%pip -q install --no-deps \\\"monai==1.5.1\\\"\\n\",\n    \"%pip -q install rasterio einops\\n\",\n    \"print(\\\"GPU:\\\",torch.cuda.get_device_name())\"\n   ],\n   \"execution_count\": null,\n   \"outputs\": []\n  },\n  {\n   \"cell_type\": \"code\",\n   \"id\": \"data\",\n   \"metadata\": {},\n   \"source\": [\n    \"from datetime import date, timedelta\\n\",\n    \"from pathlib import Path\\n\",\n    \"from tempfile import TemporaryDirectory\\n\",\n    \"import hashlib\\n\",\n    \"import itertools\\n\",\n    \"import json\\n\",\n    \"import os\\n\",\n    \"import random\\n\",\n    \"import shutil\\n\",\n    \"import zipfile\\n\",\n    \"\\n\",\n    \"import numpy as np\\n\",\n    \"import rasterio\\n\",\n    \"from rasterio.enums import Resampling\\n\",\n    \"from rasterio.vrt import WarpedVRT\\n\",\n    \"from rasterio.windows import Window\\n\",\n    \"import torch\\n\",\n    \"from torch import nn\\n\",\n    \"from torch.nn import functional as F\\n\",\n    \"from torch.utils.data import DataLoader, Dataset\\n\",\n    \"\\n\",\n    \"T, K, SIZE = 10, 5, 256\\n\",\n    \"MODELS = (\\\"graph\\\", \\\"no_graph\\\", \\\"unet\\\", \\\"convlstm\\\", \\\"swinunetr\\\")\\n\",\n    \"LOSSES = (\\\"bce\\\", \\\"weighted_bce\\\", \\\"dice\\\", \\\"focal\\\", \\\"bce_dice\\\", \\\"focal_boundary_time\\\")\\n\",\n    \"PHYSICS = (\\\"both\\\", \\\"none\\\", \\\"state\\\", \\\"local\\\")\\n\",\n    \"SEEDS = (42, 43, 45)\\n\",\n    \"EPOCHS, BATCH = 40, 4\\n\",\n    \"\\n\",\n    \"def check_run_directory(output):\\n\",\n    \"    expected = {f\\\"{s}_{m}_{l}_{p}\\\" for s,m,l,p in itertools.product(SEEDS,MODELS,LOSSES,PHYSICS)}\\n\",\n    \"    if output.is_dir() and any(p.name not in expected for p in output.glob(\\\"[0-9]*_*\\\") if p.is_dir()):\\n\",\n    \"        raise ValueError(f\\\"Out-of-scope runs in {output}. Use a separate results directory for this subset.\\\")\\n\",\n    \"    return expected\\n\",\n    \"\\n\",\n    \"def file_for(event, group, stamp):\\n\",\n    \"    return event / group / f\\\"{stamp}_{group}.tif\\\"\\n\",\n    \"\\n\",\n    \"def pack_event(event, archive):\\n\",\n    \"    days = sorted((event / \\\"VIIRS_Day\\\").glob(\\\"*_VIIRS_Day.tif\\\"))\\n\",\n    \"    if len(days) < T + K:\\n\",\n    \"        return False\\n\",\n    \"    dates = [p.name[:10] for p in days]\\n\",\n    \"    with rasterio.open(days[0]) as ref:\\n\",\n    \"        window = Window((ref.width-SIZE)//2, (ref.height-SIZE)//2, SIZE, SIZE)\\n\",\n    \"        if min(ref.shape) < SIZE:\\n\",\n    \"            raise ValueError(f\\\"{event.name}: scene smaller than crop\\\")\\n\",\n    \"        grid = dict(crs=ref.crs, transform=ref.transform, width=ref.width, height=ref.height)\\n\",\n    \"    stage = archive.with_suffix(\\\".partial\\\")\\n\",\n    \"    with TemporaryDirectory() as temp:\\n\",\n    \"        root = Path(temp)\\n\",\n    \"        def alloc(name, dtype, dims):\\n\",\n    \"            return np.lib.format.open_memmap(root / (name + \\\".npy\\\"), mode=\\\"w+\\\", dtype=dtype, shape=dims)\\n\",\n    \"        x = alloc(\\\"image\\\", \\\"float16\\\", (len(days), 8, SIZE, SIZE))\\n\",\n    \"        labels = alloc(\\\"label\\\", \\\"uint8\\\", (len(days), 3, SIZE, SIZE))\\n\",\n    \"        flags = np.zeros((len(days), 3), dtype=bool)\\n\",\n    \"        footprint = np.zeros((SIZE,SIZE), dtype=bool)\\n\",\n    \"        terrain = None\\n\",\n    \"        for i, (day, stamp) in enumerate(zip(days, dates)):\\n\",\n    \"            if terrain is None and file_for(event, \\\"FirePred\\\", stamp).is_file():\\n\",\n    \"                with rasterio.open(file_for(event, \\\"FirePred\\\", stamp)) as fp:\\n\",\n    \"                    names = list(fp.descriptions)\\n\",\n    \"                    idx = [names.index(k)+1 for k in (\\\"elevation\\\",\\\"slope\\\",\\\"LC_Type1\\\")]\\n\",\n    \"                    with WarpedVRT(fp, **grid, resampling=Resampling.nearest) as aligned:\\n\",\n    \"                        terrain = aligned.read(idx,window=window,masked=True).astype(\\\"float32\\\").filled(np.nan)\\n\",\n    \"                terrain = np.nan_to_num(terrain / np.array([3000,90,17],np.float32)[:,None,None]).clip(-2,2)\\n\",\n    \"                terrain_start = i\\n\",\n    \"            with rasterio.open(day) as src:\\n\",\n    \"                if src.descriptions[6:8] != (\\\"af\\\",\\\"first\\\") or src.crs != grid[\\\"crs\\\"] or src.transform != grid[\\\"transform\\\"] or src.shape != (grid[\\\"height\\\"],grid[\\\"width\\\"]):\\n\",\n    \"                    raise ValueError(f\\\"Unexpected day schema/grid: {day}\\\")\\n\",\n    \"                # Check label presence in the entire scene before cropping.\\n\",\n    \"                raw = src.read([7,8], masked=True).astype(\\\"float32\\\").filled(np.nan)\\n\",\n    \"                flags[i,1:] = np.isfinite(raw).any(axis=(1,2))\\n\",\n    \"                rows, cols = window.toslices()\\n\",\n    \"                af, ba = raw[:,rows,cols]\\n\",\n    \"                footprint |= np.isfinite(ba)\\n\",\n    \"                image = src.read([1,2,3,4,5,6],window=window,masked=True).astype(\\\"float32\\\").filled(np.nan)\\n\",\n    \"            observed = np.isfinite(image).any(axis=0)\\n\",\n    \"            labels[i] = np.stack((np.isfinite(af) & (af>0), footprint, observed))\\n\",\n    \"            night = file_for(event,\\\"VIIRS_Night\\\",stamp)\\n\",\n    \"            night_data = np.full((2,SIZE,SIZE), np.nan, dtype=\\\"float32\\\")\\n\",\n    \"            if night.is_file():\\n\",\n    \"                with rasterio.open(night) as src:\\n\",\n    \"                    idx = (4,5) if src.count == 5 else (1,2)\\n\",\n    \"                    with WarpedVRT(src, **grid, nodata=np.nan, dtype=\\\"float32\\\") as aligned:\\n\",\n    \"                        night_data = aligned.read(idx,window=window)\\n\",\n    \"                flags[i,0] = observed.any() and np.isfinite(night_data).any()\\n\",\n    \"            image = np.concatenate((image,night_data))\\n\",\n    \"            image[[0,1,2,5]] /= 100\\n\",\n    \"            image[[3,4,6,7]] = (image[[3,4,6,7]]-280)/60\\n\",\n    \"            x[i] = np.nan_to_num(image).clip(-5,5)\\n\",\n    \"        if terrain is None:\\n\",\n    \"            return False\\n\",\n    \"        stamps = np.array(dates,dtype=\\\"datetime64[D]\\\").astype(\\\"int64\\\")\\n\",\n    \"        anchors = [i for i in range(T-1,len(days)-K)\\n\",\n    \"                   if i-T+1 >= terrain_start and stamps[i+K]-stamps[i-T+1] == T+K-1\\n\",\n    \"                   and flags[i-T+1:i+1,0].all() and flags[i,1] and flags[i:i+K+1,2].all()\\n\",\n    \"                   and labels[i:i+K+1,2].any(axis=(1,2)).all()]\\n\",\n    \"        np.save(root/\\\"static.npy\\\",terrain.astype(\\\"float32\\\"))\\n\",\n    \"        np.save(root/\\\"anchors.npy\\\",np.array(anchors,dtype=np.int64))\\n\",\n    \"        np.save(root/\\\"dates.npy\\\",stamps)\\n\",\n    \"        del x, labels\\n\",\n    \"        with zipfile.ZipFile(stage,\\\"w\\\",zipfile.ZIP_DEFLATED,compresslevel=1) as z:\\n\",\n    \"            for f in sorted(root.glob(\\\"*.npy\\\")):\\n\",\n    \"                z.write(f, f.name)\\n\",\n    \"    os.replace(stage,archive)\\n\",\n    \"    return True\\n\",\n    \"\\n\",\n    \"def prepare(raw, saved, local, prior=None):\\n\",\n    \"    cache = saved/\\\"events\\\"\\n\",\n    \"    cache.mkdir(parents=True,exist_ok=True)\\n\",\n    \"    local.mkdir(parents=True,exist_ok=True)\\n\",\n    \"    events = sorted(p for p in raw.iterdir() if (p/\\\"VIIRS_Day\\\").is_dir())\\n\",\n    \"    if not events:\\n\",\n    \"        raise FileNotFoundError(f\\\"No event folders under {raw}\\\")\\n\",\n    \"    eligible = {}\\n\",\n    \"    for j,event in enumerate(events):\\n\",\n    \"        archive = cache/(event.name+\\\".zip\\\")\\n\",\n    \"        if not archive.exists():\\n\",\n    \"            previous = prior/\\\"events\\\"/archive.name if prior is not None else None\\n\",\n    \"            if previous is not None and previous.is_file():\\n\",\n    \"                archive = previous\\n\",\n    \"            elif not pack_event(event,archive):\\n\",\n    \"                continue\\n\",\n    \"        folder = local/event.name\\n\",\n    \"        if not (folder/\\\".ready\\\").exists():\\n\",\n    \"            folder.mkdir(exist_ok=True)\\n\",\n    \"            with zipfile.ZipFile(archive) as z:\\n\",\n    \"                for name in (\\\"image\\\",\\\"label\\\",\\\"static\\\",\\\"anchors\\\",\\\"dates\\\"):\\n\",\n    \"                    with z.open(name+\\\".npy\\\") as src, (folder/(name+\\\".npy\\\")).open(\\\"wb\\\") as dest:\\n\",\n    \"                        shutil.copyfileobj(src,dest)\\n\",\n    \"            (folder/\\\".ready\\\").touch()\\n\",\n    \"        anchors = np.load(folder/\\\"anchors.npy\\\").tolist()\\n\",\n    \"        if anchors:\\n\",\n    \"            eligible[event.name] = anchors\\n\",\n    \"        if j%10 == 0:\\n\",\n    \"            print(f\\\"Prepared {j+1}/{len(events)} events\\\",flush=True)\\n\",\n    \"    # Numeric-id training collection only. Named and US_2021 collections are held out.\\n\",\n    \"    ids = sorted(k for k in eligible if k.isdigit())\\n\",\n    \"    random.Random(731).shuffle(ids)\\n\",\n    \"    nval=max(1,round(len(ids)*0.15))\\n\",\n    \"    split = dict(train=sorted(ids[nval:]),val=sorted(ids[:nval]),test=sorted(set(eligible)-set(ids)))\\n\",\n    \"    if not all(split.values()):\\n\",\n    \"        raise ValueError(f\\\"Insufficient eligible events: {split}\\\")\\n\",\n    \"    manifest = {s:{e:eligible[e] for e in keys} for s,keys in split.items()}\\n\",\n    \"    encoded=json.dumps(manifest,sort_keys=True)\\n\",\n    \"    if prior is not None and (prior/\\\"manifest.json\\\").is_file():\\n\",\n    \"        if json.loads((prior/\\\"manifest.json\\\").read_text()) != manifest:\\n\",\n    \"            raise ValueError(\\\"The event split differs from the original study.\\\")\\n\",\n    \"    path=saved/\\\"manifest.json\\\"\\n\",\n    \"    if path.exists() and json.loads(path.read_text()) != manifest:\\n\",\n    \"        raise ValueError(\\\"Event manifest changed. Verify source data before resuming.\\\")\\n\",\n    \"    atomic_text(path,encoded)\\n\",\n    \"    print({s:{\\\"events\\\":len(group),\\\"windows\\\":sum(map(len,group.values()))} for s,group in manifest.items()})\\n\",\n    \"    return manifest\\n\",\n    \"\\n\",\n    \"def atomic_text(path,text):\\n\",\n    \"    temp=path.with_suffix(path.suffix+\\\".tmp\\\")\\n\",\n    \"    temp.write_text(text,encoding=\\\"utf-8\\\")\\n\",\n    \"    os.replace(temp,path)\\n\",\n    \"\\n\",\n    \"class Windows(Dataset):\\n\",\n    \"    def __init__(self, root, group):\\n\",\n    \"        self.root=root\\n\",\n    \"        self.rows=[(e,i) for e,anchors in group.items() for i in anchors]\\n\",\n    \"        self.cache={}\\n\",\n    \"    def __len__(self):\\n\",\n    \"        return len(self.rows)\\n\",\n    \"    def arrays(self,event):\\n\",\n    \"        if event not in self.cache:\\n\",\n    \"            self.cache[event]=[np.load(self.root/event/(n+\\\".npy\\\"),mmap_mode=\\\"r\\\") for n in (\\\"image\\\",\\\"label\\\",\\\"static\\\")]\\n\",\n    \"        return self.cache[event]\\n\",\n    \"    def target(self,e,i):\\n\",\n    \"        labels=self.arrays(e)[1]\\n\",\n    \"        ba=labels[i:i+K+1,1].astype(bool)\\n\",\n    \"        obs=labels[i:i+K+1,2].astype(bool)\\n\",\n    \"        y=np.concatenate((labels[i,:2], ba[1:] & ~ba[:-1])).astype(\\\"float32\\\")\\n\",\n    \"        valid=np.concatenate((obs[:1],obs[:1],obs[1:] & obs[:-1])).astype(\\\"float32\\\")\\n\",\n    \"        return y, valid, ba[1:].astype(\\\"float32\\\"), obs[1:].astype(\\\"float32\\\")\\n\",\n    \"    def __getitem__(self,index):\\n\",\n    \"        e,i=self.rows[index]\\n\",\n    \"        image,_,terrain=self.arrays(e)\\n\",\n    \"        return (image[i-T+1:i+1].astype(\\\"float32\\\"),np.array(terrain),*self.target(e,i),e)\\n\"\n   ],\n   \"execution_count\": null,\n   \"outputs\": []\n  },\n  {\n   \"cell_type\": \"code\",\n   \"id\": \"models\",\n   \"metadata\": {},\n   \"source\": [\n    \"def block(inputs,outputs):\\n\",\n    \"    return nn.Sequential(nn.Conv2d(inputs,outputs,3,padding=1,bias=False),nn.GroupNorm(4,outputs),nn.GELU(),\\n\",\n    \"                         nn.Conv2d(outputs,outputs,3,padding=1,bias=False),nn.GroupNorm(4,outputs),nn.GELU())\\n\",\n    \"\\n\",\n    \"class ConvMemory(nn.Module):\\n\",\n    \"    def __init__(self,c):\\n\",\n    \"        super().__init__()\\n\",\n    \"        self.gates=nn.Conv2d(2*c,4*c,3,padding=1)\\n\",\n    \"    def forward(self,seq):\\n\",\n    \"        h=torch.zeros_like(seq[:,0])\\n\",\n    \"        cell=torch.zeros_like(h)\\n\",\n    \"        for frame in seq.unbind(1):\\n\",\n    \"            i,f,o,g=self.gates(torch.cat((frame,h),1)).chunk(4,1)\\n\",\n    \"            cell=f.sigmoid()*cell+i.sigmoid()*g.tanh()\\n\",\n    \"            h=o.sigmoid()*cell.tanh()\\n\",\n    \"        return h\\n\",\n    \"\\n\",\n    \"class TerrainGraph(nn.Module):\\n\",\n    \"    def __init__(self,c):\\n\",\n    \"        super().__init__()\\n\",\n    \"        self.message=nn.Conv2d(c,c,1,bias=False)\\n\",\n    \"        self.mix=nn.Conv2d(c*2,c,1)\\n\",\n    \"    def forward(self,h,elevation):\\n\",\n    \"        # Four directed spatial neighbors per interior patch. Padding has no edges.\\n\",\n    \"        z=F.adaptive_avg_pool2d(elevation,h.shape[-2:])\\n\",\n    \"        p=F.pad(self.message(h),(1,1,1,1))\\n\",\n    \"        terrain=F.pad(z,(1,1,1,1))\\n\",\n    \"        exists=F.pad(torch.ones_like(z),(1,1,1,1))\\n\",\n    \"        total=torch.zeros_like(h)\\n\",\n    \"        degree=torch.zeros_like(z)\\n\",\n    \"        H,W=h.shape[-2:]\\n\",\n    \"        for r,c in ((0,1),(2,1),(1,0),(1,2)):\\n\",\n    \"            window=(slice(None),slice(None),slice(r,r+H),slice(c,c+W))\\n\",\n    \"            w=exists[window]*torch.exp(-8*(terrain[window]-z).abs())\\n\",\n    \"            total=total+p[window]*w\\n\",\n    \"            degree=degree+w\\n\",\n    \"        return h+self.mix(torch.cat((h,total/degree.clamp_min(1e-6)),1))\\n\",\n    \"\\n\",\n    \"class Unified(nn.Module):\\n\",\n    \"    def __init__(self,kind):\\n\",\n    \"        super().__init__()\\n\",\n    \"        if kind not in MODELS:\\n\",\n    \"            raise ValueError(f\\\"Unsupported model: {kind}\\\")\\n\",\n    \"        self.kind=kind\\n\",\n    \"        if kind==\\\"swinunetr\\\":\\n\",\n    \"            from monai.networks.nets import SwinUNETR\\n\",\n    \"            self.swin=SwinUNETR(in_channels=8*T+3,out_channels=2+K,spatial_dims=2,feature_size=24)\\n\",\n    \"            return\\n\",\n    \"        inputs=8*T+3 if kind==\\\"unet\\\" else 11\\n\",\n    \"        self.low=block(inputs,16)\\n\",\n    \"        self.mid=block(16,32)\\n\",\n    \"        self.deep=block(32,48)\\n\",\n    \"        if kind in (\\\"graph\\\",\\\"no_graph\\\",\\\"convlstm\\\"):\\n\",\n    \"            self.time=ConvMemory(48)\\n\",\n    \"        if kind==\\\"graph\\\":\\n\",\n    \"            self.graph=TerrainGraph(48)\\n\",\n    \"        self.use_skips=kind!=\\\"convlstm\\\"\\n\",\n    \"        self.up1=block(48+(32 if self.use_skips else 0),32)\\n\",\n    \"        self.up2=block(32+(16 if self.use_skips else 0),16)\\n\",\n    \"        self.heads=nn.ModuleList(nn.Conv2d(16,c,1) for c in (1,1,K))\\n\",\n    \"    def forward(self,image,terrain):\\n\",\n    \"        B,L,C,H,W=image.shape\\n\",\n    \"        if self.kind in (\\\"swinunetr\\\",\\\"unet\\\"):\\n\",\n    \"            x=torch.cat((image.flatten(1,2),terrain),1)\\n\",\n    \"            if self.kind==\\\"swinunetr\\\":\\n\",\n    \"                return self.swin(x)\\n\",\n    \"        else:\\n\",\n    \"            x=torch.cat((image,terrain[:,None].expand(-1,L,-1,-1,-1)),2).flatten(0,1)\\n\",\n    \"        low=self.low(x)\\n\",\n    \"        mid=self.mid(F.avg_pool2d(low,2))\\n\",\n    \"        deep=self.deep(F.avg_pool2d(mid,4))\\n\",\n    \"        if self.kind!=\\\"unet\\\":\\n\",\n    \"            if self.kind==\\\"graph\\\":\\n\",\n    \"                deep=self.graph(deep,terrain[:,:1].repeat_interleave(L,0))\\n\",\n    \"            seq=deep.unflatten(0,(B,L))\\n\",\n    \"            deep=self.time(seq)\\n\",\n    \"            low=low.unflatten(0,(B,L))[:,-1]\\n\",\n    \"            mid=mid.unflatten(0,(B,L))[:,-1]\\n\",\n    \"        for layer,skip in ((self.up1,mid),(self.up2,low)):\\n\",\n    \"            deep=F.interpolate(deep,size=skip.shape[-2:],mode=\\\"bilinear\\\",align_corners=False)\\n\",\n    \"            deep=layer(torch.cat((deep,skip),1) if self.use_skips else deep)\\n\",\n    \"        return torch.cat([head(deep) for head in self.heads],1)\\n\"\n   ],\n   \"execution_count\": null,\n   \"outputs\": []\n  },\n  {\n   \"cell_type\": \"code\",\n   \"id\": \"training\",\n   \"metadata\": {},\n   \"source\": [\n    \"def reduced(values,valid):\\n\",\n    \"    return (values*valid).sum((0,2,3))/valid.sum((0,2,3)).clamp_min(1)\\n\",\n    \"\\n\",\n    \"def task_mean(channels):\\n\",\n    \"    return (channels[0]+channels[1]+channels[2:].mean())/3\\n\",\n    \"\\n\",\n    \"def objective(logits,y,valid,future,future_valid,weights,base,physics,epoch):\\n\",\n    \"    z=logits.float()\\n\",\n    \"    p=z.sigmoid()\\n\",\n    \"    ce=F.binary_cross_entropy_with_logits(z,y,reduction=\\\"none\\\")\\n\",\n    \"    dims=(0,2,3)\\n\",\n    \"    if base in (\\\"dice\\\",\\\"bce_dice\\\"):\\n\",\n    \"        dice=1-(2*(p*y*valid).sum(dims)+1)/(((p+y)*valid).sum(dims)+1)\\n\",\n    \"        loss=task_mean(dice if base==\\\"dice\\\" else (dice+reduced(ce,valid))/2)\\n\",\n    \"    else:\\n\",\n    \"        if base==\\\"weighted_bce\\\":\\n\",\n    \"            ce=ce*(1+(weights[None,:,None,None]-1)*y)\\n\",\n    \"        elif base.startswith(\\\"focal\\\"):\\n\",\n    \"            ce=ce*(-torch.expm1(-ce)).square()\\n\",\n    \"        loss=task_mean(reduced(ce,valid))\\n\",\n    \"    g=p[:,2:]\\n\",\n    \"    if base==\\\"focal_boundary_time\\\":\\n\",\n    \"        truth=y[:,2:]\\n\",\n    \"        band=F.max_pool2d(truth,3,1,1)+F.max_pool2d(-truth,3,1,1)\\n\",\n    \"        edge=F.binary_cross_entropy_with_logits(z[:,2:],truth,reduction=\\\"none\\\")*(1+band)\\n\",\n    \"        change=(g.diff(dim=1)-truth.diff(dim=1)).abs()\\n\",\n    \"        loss=loss+(.30*reduced(edge,valid[:,2:]).mean()+.08*reduced(change,valid[:,3:]*valid[:,2:-1]).mean())/3\\n\",\n    \"    if physics!=\\\"none\\\":\\n\",\n    \"        state=1-(1-p[:,1:2])*(1-g).cumprod(dim=1)\\n\",\n    \"        reg=0\\n\",\n    \"        if physics in (\\\"both\\\",\\\"state\\\"):\\n\",\n    \"            reg=reg+.1*reduced((state-future).square(),future_valid).mean()\\n\",\n    \"        if physics in (\\\"both\\\",\\\"local\\\"):\\n\",\n    \"            previous=torch.cat((p[:,1:2],state[:,:-1]),1)\\n\",\n    \"            outside=1-F.max_pool2d(previous,9,1,4)\\n\",\n    \"            reg=reg+.1*reduced(g*outside,valid[:,2:]).mean()\\n\",\n    \"        loss=loss+min(1,max(0,(epoch-2)/4))*reg\\n\",\n    \"    return loss\\n\",\n    \"\\n\",\n    \"def counts(logits,truth,valid):\\n\",\n    \"    pred=logits>=0\\n\",\n    \"    positive=truth.bool()\\n\",\n    \"    mask=valid.bool()\\n\",\n    \"    return torch.stack([((pred&positive)&mask).sum((-1,-2)),((pred&~positive)&mask).sum((-1,-2)),\\n\",\n    \"                        ((~pred&positive)&mask).sum((-1,-2))],-1)\\n\",\n    \"\\n\",\n    \"@torch.inference_mode()\\n\",\n    \"def evaluate(model,loader,device):\\n\",\n    \"    model.eval()\\n\",\n    \"    events={}\\n\",\n    \"    for x,s,y,v,_,__,names in loader:\\n\",\n    \"        with torch.autocast(\\\"cuda\\\",dtype=torch.bfloat16,enabled=device.type==\\\"cuda\\\"):\\n\",\n    \"            z=model(x.to(device),s.to(device))\\n\",\n    \"        rows=counts(z,y.to(device),v.to(device)).cpu().numpy()\\n\",\n    \"        for name,row in zip(names,rows):\\n\",\n    \"            events[name]=events.get(name,0)+row\\n\",\n    \"    matrix=np.stack(list(events.values()))\\n\",\n    \"    # Empty truth and empty prediction give IoU 1 for that event and horizon.\\n\",\n    \"    denom=matrix.sum(-1)\\n\",\n    \"    iou=np.divide(matrix[:,:,0],denom,out=np.ones_like(denom,dtype=float),where=denom>0).mean(0)\\n\",\n    \"    score=float((iou[0]+iou[1]+iou[2:].mean())/3)\\n\",\n    \"    return dict(score=score,iou=iou.tolist(),event_counts={k:v.tolist() for k,v in events.items()})\\n\",\n    \"\\n\",\n    \"def save_pt(path,state):\\n\",\n    \"    tmp=path.with_suffix(\\\".partial\\\")\\n\",\n    \"    torch.save(state,tmp)\\n\",\n    \"    os.replace(tmp,path)\\n\",\n    \"\\n\",\n    \"from time import perf_counter\\n\",\n    \"import subprocess\\n\",\n    \"import statistics\\n\",\n    \"\\n\",\n    \"class GPUWindows:\\n\",\n    \"    \\\"\\\"\\\"Cache unique input frames and exact binary targets. Keep the CPU sampler.\\\"\\\"\\\"\\n\",\n    \"    def __init__(self, windows):\\n\",\n    \"        self.rows = windows.rows\\n\",\n    \"        frames, static, frame_ids, static_ids = [], [], [], []\\n\",\n    \"        offset = 0\\n\",\n    \"        for event, rows in itertools.groupby(self.rows, key=lambda row: row[0]):\\n\",\n    \"            anchors = [anchor for _, anchor in rows]\\n\",\n    \"            days = sorted({day for anchor in anchors for day in range(anchor-T+1, anchor+1)})\\n\",\n    \"            image, _, terrain = windows.arrays(event)\\n\",\n    \"            frames.append(torch.as_tensor(image[days], device=\\\"cuda\\\"))\\n\",\n    \"            static.append(torch.tensor(terrain, device=\\\"cuda\\\"))\\n\",\n    \"            lookup = {day: offset+j for j, day in enumerate(days)}\\n\",\n    \"            offset += len(days)\\n\",\n    \"            for anchor in anchors:\\n\",\n    \"                frame_ids.append([lookup[day] for day in range(anchor-T+1, anchor+1)])\\n\",\n    \"                static_ids.append(len(static)-1)\\n\",\n    \"        self.images = torch.cat(frames)\\n\",\n    \"        self.terrain = torch.stack(static)\\n\",\n    \"        self.frame_ids = torch.tensor(frame_ids, device=\\\"cuda\\\")\\n\",\n    \"        self.static_ids = torch.tensor(static_ids, device=\\\"cuda\\\")\\n\",\n    \"        self.targets = torch.empty((len(self.rows), 4*K+4, SIZE, SIZE), dtype=torch.uint8, device=\\\"cuda\\\")\\n\",\n    \"        for j,(event,anchor) in enumerate(self.rows):\\n\",\n    \"            fields = np.concatenate(windows.target(event,anchor)).astype(np.uint8)\\n\",\n    \"            self.targets[j].copy_(torch.from_numpy(fields))\\n\",\n    \"\\n\",\n    \"    def __len__(self):\\n\",\n    \"        return len(self.rows)\\n\",\n    \"\\n\",\n    \"    def batch(self, ids):\\n\",\n    \"        index = torch.tensor(ids, device=\\\"cuda\\\")\\n\",\n    \"        x = self.images[self.frame_ids[index]].float()\\n\",\n    \"        s = self.terrain[self.static_ids[index]]\\n\",\n    \"        y,v,b,bv = self.targets[index].float().split((2+K,2+K,K,K),dim=1)\\n\",\n    \"        return x,s,y,v,b,bv,[self.rows[i][0] for i in ids]\\n\",\n    \"\\n\",\n    \"def batch_loader(windows, order=None):\\n\",\n    \"    args = dict(batch_size=BATCH, shuffle=order is not None, generator=order)\\n\",\n    \"    if isinstance(windows, GPUWindows):\\n\",\n    \"        return DataLoader(range(len(windows)), **args, collate_fn=windows.batch, num_workers=0)\\n\",\n    \"    return DataLoader(windows, **args, num_workers=2, pin_memory=True)\\n\",\n    \"\\n\",\n    \"def compare_loaders(train, validation, weights, output, identity):\\n\",\n    \"    start = perf_counter()\\n\",\n    \"    cached = GPUWindows(train), GPUWindows(validation)\\n\",\n    \"    torch.cuda.synchronize()\\n\",\n    \"    setup = perf_counter()-start\\n\",\n    \"    # Verify all fields and names over a complete shuffled epoch and ordered validation pass.\\n\",\n    \"    for original, resident, shuffle in ((train,cached[0],True),(validation,cached[1],False)):\\n\",\n    \"        def generator():\\n\",\n    \"            return torch.Generator().manual_seed(42001) if shuffle else None\\n\",\n    \"        pairs = zip(batch_loader(original,generator()),batch_loader(resident,generator()),strict=True)\\n\",\n    \"        for reference,candidate in pairs:\\n\",\n    \"            if list(reference[-1]) != candidate[-1] or not all(\\n\",\n    \"                torch.equal(x.to(\\\"cuda\\\"),y) for x,y in zip(reference[:-1],candidate[:-1])\\n\",\n    \"            ):\\n\",\n    \"                raise ValueError(\\\"Cached batch differs from the reference loader\\\")\\n\",\n    \"    print(\\\"All training and validation batches match; timing full epochs.\\\",flush=True)\\n\",\n    \"    times = {\\\"disk\\\":[],\\\"gpu\\\":[]}\\n\",\n    \"    samples = {\\\"disk\\\":[],\\\"gpu\\\":[]}\\n\",\n    \"    with TemporaryDirectory() as tmp:\\n\",\n    \"        for j, mode in enumerate((\\\"disk\\\",\\\"gpu\\\",\\\"gpu\\\",\\\"disk\\\")):\\n\",\n    \"            tr,va = cached if mode==\\\"gpu\\\" else (train,validation)\\n\",\n    \"            log=Path(tmp)/f\\\"util-{j}.txt\\\"\\n\",\n    \"            with log.open(\\\"w\\\") as stream:\\n\",\n    \"                proc=subprocess.Popen([\\\"nvidia-smi\\\",\\\"--query-gpu=utilization.gpu\\\",\\n\",\n    \"                    \\\"--format=csv,noheader,nounits\\\",\\\"-lms\\\",\\\"500\\\"],stdout=stream)\\n\",\n    \"                try:\\n\",\n    \"                    torch.cuda.synchronize()\\n\",\n    \"                    before=perf_counter()\\n\",\n    \"                    run_one(\\\"graph\\\",\\\"bce\\\",\\\"both\\\",42,tr,batch_loader(va),torch.device(\\\"cuda\\\"),\\n\",\n    \"                            weights,Path(tmp)/str(j),identity,epochs=1)\\n\",\n    \"                    torch.cuda.synchronize()\\n\",\n    \"                    times[mode].append(perf_counter()-before)\\n\",\n    \"                finally:\\n\",\n    \"                    proc.terminate()\\n\",\n    \"                    proc.wait()\\n\",\n    \"            samples[mode].extend(int(n) for n in log.read_text().splitlines() if n.strip().isdigit())\\n\",\n    \"    speedup=statistics.mean(times[\\\"disk\\\"])/statistics.mean(times[\\\"gpu\\\"])\\n\",\n    \"    result=dict(batch=BATCH,setup_seconds=setup,epoch_seconds=times,speedup=speedup,\\n\",\n    \"                train_windows=len(train),validation_windows=len(validation),verified_all_batches=True,\\n\",\n    \"                mean_gpu_utilization={k:statistics.mean(v) if v else None for k,v in samples.items()},\\n\",\n    \"                peak_allocated_GiB=torch.cuda.max_memory_allocated()/2**30,protocol=identity)\\n\",\n    \"    print(\\\"BENCHMARK\\\",json.dumps(result),flush=True)\\n\",\n    \"    atomic_text(output.parent/\\\"gpu_cache_benchmark.json\\\",json.dumps(result,indent=2))\\n\",\n    \"    return cached if speedup>1 else (train,validation)\\n\",\n    \"\\n\",\n    \"def run_one(kind,base,physics,seed,train,val,device,weights,out,identity,epochs=EPOCHS):\\n\",\n    \"    if seed not in SEEDS or kind not in MODELS or base not in LOSSES or physics not in PHYSICS:\\n\",\n    \"        raise ValueError(\\\"Run is outside the active experiment\\\")\\n\",\n    \"    folder=out/f\\\"{seed}_{kind}_{base}_{physics}\\\"\\n\",\n    \"    folder.mkdir(parents=True,exist_ok=True)\\n\",\n    \"    done=folder/\\\"complete.json\\\"\\n\",\n    \"    if done.exists():\\n\",\n    \"        if json.loads(done.read_text())[\\\"protocol\\\"]!=identity:\\n\",\n    \"            raise ValueError(f\\\"Protocol mismatch in {folder}\\\")\\n\",\n    \"        return\\n\",\n    \"    torch.manual_seed(seed)\\n\",\n    \"    model=Unified(kind).to(device)\\n\",\n    \"    optim=torch.optim.AdamW(model.parameters(),lr=6e-4,weight_decay=.01)\\n\",\n    \"    scheduler=torch.optim.lr_scheduler.CosineAnnealingLR(optim,T_max=epochs)\\n\",\n    \"    last=folder/\\\"last.pt\\\"\\n\",\n    \"    start,best,history=0,-1,[]\\n\",\n    \"    if last.exists():\\n\",\n    \"        state=torch.load(last,map_location=device,weights_only=True)\\n\",\n    \"        if state[\\\"protocol\\\"]!=identity:\\n\",\n    \"            raise ValueError(f\\\"Checkpoint protocol mismatch in {folder}\\\")\\n\",\n    \"        model.load_state_dict(state[\\\"model\\\"])\\n\",\n    \"        optim.load_state_dict(state[\\\"optimizer\\\"])\\n\",\n    \"        scheduler.load_state_dict(state[\\\"scheduler\\\"])\\n\",\n    \"        start,best,history=state[\\\"epoch\\\"],state[\\\"best\\\"],state[\\\"history\\\"]\\n\",\n    \"        del state\\n\",\n    \"    for epoch in range(start+1,epochs+1):\\n\",\n    \"        torch.manual_seed(seed*1000+epoch)\\n\",\n    \"        order=torch.Generator().manual_seed(seed*1000+epoch)\\n\",\n    \"        loader=batch_loader(train,order)\\n\",\n    \"        model.train()\\n\",\n    \"        total=0.0\\n\",\n    \"        for step,batch in enumerate(loader,1):\\n\",\n    \"            x,s,y,v,b,bv=[t.to(device,non_blocking=True) for t in batch[:-1]]\\n\",\n    \"            optim.zero_grad(set_to_none=True)\\n\",\n    \"            with torch.autocast(\\\"cuda\\\",dtype=torch.bfloat16,enabled=device.type==\\\"cuda\\\"):\\n\",\n    \"                z=model(x,s)\\n\",\n    \"            loss=objective(z,y,v,b,bv,weights,base,physics,epoch)\\n\",\n    \"            if not torch.isfinite(loss):\\n\",\n    \"                raise FloatingPointError(f\\\"{folder.name} epoch {epoch} step {step}\\\")\\n\",\n    \"            loss.backward()\\n\",\n    \"            nn.utils.clip_grad_norm_(model.parameters(),1.0,error_if_nonfinite=True)\\n\",\n    \"            optim.step()\\n\",\n    \"            total+=loss.detach().item()\\n\",\n    \"            if step==1 and epoch==start+1:\\n\",\n    \"                print(f\\\"{folder.name} epoch {epoch}: optimizer step 1/{len(loader)}, loss={total:.4f}\\\",flush=True)\\n\",\n    \"        scheduler.step()\\n\",\n    \"        metrics=evaluate(model,val,device)\\n\",\n    \"        score=metrics[\\\"score\\\"]\\n\",\n    \"        history.append(dict(epoch=epoch,loss=total/len(loader),score=score,iou=metrics[\\\"iou\\\"]))\\n\",\n    \"        if score>best:\\n\",\n    \"            best=score\\n\",\n    \"            save_pt(folder/\\\"best.pt\\\",dict(model=model.state_dict(),epoch=epoch,metrics=metrics,protocol=identity))\\n\",\n    \"        save_pt(last,dict(protocol=identity,model=model.state_dict(),optimizer=optim.state_dict(),\\n\",\n    \"                          scheduler=scheduler.state_dict(),epoch=epoch,best=best,history=history))\\n\",\n    \"        atomic_text(folder/\\\"history.json\\\",json.dumps(history))\\n\",\n    \"        print(f\\\"{folder.name} epoch {epoch}/{epochs} validation={score:.4f}\\\",flush=True)\\n\",\n    \"    atomic_text(done,json.dumps(dict(protocol=identity,score=best,epochs=epochs)))\\n\",\n    \"    # Completed runs retain the selected model. Free only this run's resume checkpoint.\\n\",\n    \"    last.unlink(missing_ok=True)\\n\",\n    \"\\n\",\n    \"def train_matrix(root,manifest,output):\\n\",\n    \"    check_run_directory(output)\\n\",\n    \"    train=Windows(root,manifest[\\\"train\\\"])\\n\",\n    \"    validation=Windows(root,manifest[\\\"val\\\"])\\n\",\n    \"    positive=np.zeros(2+K)\\n\",\n    \"    total=np.zeros(2+K)\\n\",\n    \"    for e,i in train.rows:\\n\",\n    \"        y,v,_,__=train.target(e,i)\\n\",\n    \"        positive+=(y*v).sum((1,2))\\n\",\n    \"        total+=v.sum((1,2))\\n\",\n    \"    if np.any(positive==0):\\n\",\n    \"        raise ValueError(f\\\"Training channel(s) missing positives: {positive}\\\")\\n\",\n    \"    weights=torch.tensor((total-positive)/positive,device=\\\"cuda\\\",dtype=torch.float32)\\n\",\n    \"    protocol=dict(version=1,manifest=manifest,batch=BATCH,epochs=EPOCHS,window=T,horizon=K)\\n\",\n    \"    identity=hashlib.sha256(json.dumps(protocol,sort_keys=True).encode()).hexdigest()\\n\",\n    \"    source = train\\n\",\n    \"    train, val_set = compare_loaders(source,validation,weights,output,identity)\\n\",\n    \"    val=batch_loader(val_set)\\n\",\n    \"    print(\\\"Production loader:\\\", \\\"GPU cache\\\" if isinstance(train,GPUWindows) else \\\"disk\\\",flush=True)\\n\",\n    \"    for seed,kind,base,phys in itertools.product(SEEDS,MODELS,LOSSES,PHYSICS):\\n\",\n    \"        params=(kind,base,phys,seed)\\n\",\n    \"        try:\\n\",\n    \"            run_one(*params,train,val,torch.device(\\\"cuda\\\"),weights,output,identity)\\n\",\n    \"            continue\\n\",\n    \"        except torch.OutOfMemoryError:\\n\",\n    \"            if not isinstance(train,GPUWindows):\\n\",\n    \"                raise\\n\",\n    \"        train,val_set=source,validation\\n\",\n    \"        val=batch_loader(val_set)\\n\",\n    \"        import gc\\n\",\n    \"        gc.collect()\\n\",\n    \"        torch.cuda.empty_cache()\\n\",\n    \"        print(\\\"Released GPU cache after OOM; resuming from latest checkpoint.\\\",flush=True)\\n\",\n    \"        run_one(*params,train,val,torch.device(\\\"cuda\\\"),weights,output,identity)\\n\"\n   ],\n   \"execution_count\": null,\n   \"outputs\": []\n  },\n  {\n   \"cell_type\": \"code\",\n   \"id\": \"launch\",\n   \"metadata\": {},\n   \"source\": [\n    \"project = Path(\\\"/content/drive/MyDrive/FireST-GraphNet\\\")\\n\",\n    \"raw = project / \\\"ts-satfire_raw\\\"\\n\",\n    \"prior = project / \\\"unified_wildfire_a100_v1\\\"\\n\",\n    \"output = project / \\\"unified_wildfire_42_43_45\\\"\\n\",\n    \"local = Path(\\\"/content/unified_wildfire_cache_v1\\\")\\n\",\n    \"if not raw.is_dir():\\n\",\n    \"    raise FileNotFoundError(f\\\"Set raw to the TS-SatFire event directory: {raw}\\\")\\n\",\n    \"manifest = prepare(raw, output, local, prior=prior)\\n\",\n    \"train_matrix(local, manifest, output / \\\"runs\\\")\"\n   ],\n   \"execution_count\": null,\n   \"outputs\": []\n  }\n ]\n}\n",
+        "plan.json": "{\"round\": \"r1\", \"rows\": [{\"kind\": \"prop_self\", \"seed\": 42, \"base\": \"bce_dice\", \"physics\": \"arrival\", \"aug\": \"d4\", \"run_id\": \"42_prop_self_bce_dice_arrival_d4\"}, {\"kind\": \"prop_temporal\", \"seed\": 42, \"base\": \"bce_dice\", \"physics\": \"arrival\", \"aug\": \"d4\", \"run_id\": \"42_prop_temporal_bce_dice_arrival_d4\"}, {\"kind\": \"prop_spread\", \"seed\": 42, \"base\": \"bce_dice\", \"physics\": \"arrival\", \"aug\": \"d4\", \"run_id\": \"42_prop_spread_bce_dice_arrival_d4\"}, {\"kind\": \"prop_self\", \"seed\": 43, \"base\": \"bce_dice\", \"physics\": \"arrival\", \"aug\": \"d4\", \"run_id\": \"43_prop_self_bce_dice_arrival_d4\"}, {\"kind\": \"prop_temporal\", \"seed\": 43, \"base\": \"bce_dice\", \"physics\": \"arrival\", \"aug\": \"d4\", \"run_id\": \"43_prop_temporal_bce_dice_arrival_d4\"}, {\"kind\": \"prop_spread\", \"seed\": 43, \"base\": \"bce_dice\", \"physics\": \"arrival\", \"aug\": \"d4\", \"run_id\": \"43_prop_spread_bce_dice_arrival_d4\"}, {\"kind\": \"prop_self\", \"seed\": 45, \"base\": \"bce_dice\", \"physics\": \"arrival\", \"aug\": \"d4\", \"run_id\": \"45_prop_self_bce_dice_arrival_d4\"}, {\"kind\": \"prop_temporal\", \"seed\": 45, \"base\": \"bce_dice\", \"physics\": \"arrival\", \"aug\": \"d4\", \"run_id\": \"45_prop_temporal_bce_dice_arrival_d4\"}, {\"kind\": \"prop_spread\", \"seed\": 45, \"base\": \"bce_dice\", \"physics\": \"arrival\", \"aug\": \"d4\", \"run_id\": \"45_prop_spread_bce_dice_arrival_d4\"}], \"hashes\": {\"graph_v2.py\": \"489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6\", \"loss_v2.py\": \"cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58\", \"train_v2.py\": \"fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df\", \"worker_v3.py\": \"0bf3d7accb2ab0d7c1b29431df789d1ed6b84b46c475c2afb966c58dcbc94cd6\", \"unified_worker.py\": \"f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254\", \"metrics_v3.py\": \"9ad934523d8887e7992285a19eef708661796d023311171b37645cacd8602b3d\", \"propagate_v3.py\": \"1dfa6ab567fd688604ec475d61d267837c32f041481fdf83151b9edfc90fb9db\", \"unified_wildfire_a100.ipynb\": \"2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852\"}, \"original\": \"aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a\", \"control\": \"prop_self\", \"models\": [\"prop_self\", \"prop_temporal\", \"prop_spread\"], \"target\": {\"three_task_gain\": 0.01, \"positive_seeds\": 2, \"positive_truth_gain\": 0.005, \"min_empty_zero_gain\": 0.0, \"validation_confirmation\": \"matched three seeds, then lock before test\"}, \"id\": \"35479bd2ed913efd\"}"
+      },
+      "metadata": {
+        "name": "tang-wfv3-35479bd2ed",
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-v3",
+          "study": "35479bd2ed913efd",
+          "phase": "val"
+        },
+        "namespace": "scdmlab"
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "name": "tang-wfv3-35479bd2ed-val-a100-0",
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-v3",
+          "study": "35479bd2ed913efd",
+          "phase": "val",
+          "lane": "0",
+          "pool": "a100"
+        },
+        "namespace": "scdmlab"
+      },
+      "spec": {
+        "backoffLimit": 1,
+        "template": {
+          "metadata": {
+            "labels": {
+              "scdmlab/member": "tang",
+              "app.kubernetes.io/part-of": "tang-wildfire-v3",
+              "study": "35479bd2ed913efd",
+              "phase": "val",
+              "lane": "0",
+              "pool": "a100"
+            }
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "name": "training",
+                "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime",
+                "command": [
+                  "python",
+                  "-u",
+                  "-B",
+                  "/study/worker_v3.py"
+                ],
+                "env": [
+                  {
+                    "name": "NODE_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "fieldPath": "spec.nodeName"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OMP_NUM_THREADS",
+                    "value": "2"
+                  },
+                  {
+                    "name": "PHASE",
+                    "value": "val"
+                  },
+                  {
+                    "name": "LANE",
+                    "value": "0"
+                  },
+                  {
+                    "name": "POOL",
+                    "value": "a100"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "2",
+                    "memory": "7Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  },
+                  "limits": {
+                    "cpu": "2",
+                    "memory": "7Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "project",
+                    "mountPath": "/workspace"
+                  },
+                  {
+                    "name": "code",
+                    "mountPath": "/study",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "project",
+                "persistentVolumeClaim": {
+                  "claimName": "tang-unified-wildfire-v1"
+                }
+              },
+              {
+                "name": "code",
+                "configMap": {
+                  "name": "tang-wfv3-35479bd2ed"
+                }
+              }
+            ]
+          }
+        },
+        "ttlSecondsAfterFinished": 43200,
+        "activeDeadlineSeconds": 7200
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "name": "tang-wfv3-35479bd2ed-val-a100-1",
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-v3",
+          "study": "35479bd2ed913efd",
+          "phase": "val",
+          "lane": "1",
+          "pool": "a100"
+        },
+        "namespace": "scdmlab"
+      },
+      "spec": {
+        "backoffLimit": 1,
+        "template": {
+          "metadata": {
+            "labels": {
+              "scdmlab/member": "tang",
+              "app.kubernetes.io/part-of": "tang-wildfire-v3",
+              "study": "35479bd2ed913efd",
+              "phase": "val",
+              "lane": "1",
+              "pool": "a100"
+            }
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "name": "training",
+                "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime",
+                "command": [
+                  "python",
+                  "-u",
+                  "-B",
+                  "/study/worker_v3.py"
+                ],
+                "env": [
+                  {
+                    "name": "NODE_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "fieldPath": "spec.nodeName"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OMP_NUM_THREADS",
+                    "value": "2"
+                  },
+                  {
+                    "name": "PHASE",
+                    "value": "val"
+                  },
+                  {
+                    "name": "LANE",
+                    "value": "1"
+                  },
+                  {
+                    "name": "POOL",
+                    "value": "a100"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "2",
+                    "memory": "7Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  },
+                  "limits": {
+                    "cpu": "2",
+                    "memory": "7Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "project",
+                    "mountPath": "/workspace"
+                  },
+                  {
+                    "name": "code",
+                    "mountPath": "/study",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "project",
+                "persistentVolumeClaim": {
+                  "claimName": "tang-unified-wildfire-v1"
+                }
+              },
+              {
+                "name": "code",
+                "configMap": {
+                  "name": "tang-wfv3-35479bd2ed"
+                }
+              }
+            ]
+          }
+        },
+        "ttlSecondsAfterFinished": 43200,
+        "activeDeadlineSeconds": 7200
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "name": "tang-wfv3-35479bd2ed-val-a100-2",
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-v3",
+          "study": "35479bd2ed913efd",
+          "phase": "val",
+          "lane": "2",
+          "pool": "a100"
+        },
+        "namespace": "scdmlab"
+      },
+      "spec": {
+        "backoffLimit": 1,
+        "template": {
+          "metadata": {
+            "labels": {
+              "scdmlab/member": "tang",
+              "app.kubernetes.io/part-of": "tang-wildfire-v3",
+              "study": "35479bd2ed913efd",
+              "phase": "val",
+              "lane": "2",
+              "pool": "a100"
+            }
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "name": "training",
+                "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime",
+                "command": [
+                  "python",
+                  "-u",
+                  "-B",
+                  "/study/worker_v3.py"
+                ],
+                "env": [
+                  {
+                    "name": "NODE_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "fieldPath": "spec.nodeName"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OMP_NUM_THREADS",
+                    "value": "2"
+                  },
+                  {
+                    "name": "PHASE",
+                    "value": "val"
+                  },
+                  {
+                    "name": "LANE",
+                    "value": "2"
+                  },
+                  {
+                    "name": "POOL",
+                    "value": "a100"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "2",
+                    "memory": "7Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  },
+                  "limits": {
+                    "cpu": "2",
+                    "memory": "7Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "project",
+                    "mountPath": "/workspace"
+                  },
+                  {
+                    "name": "code",
+                    "mountPath": "/study",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "project",
+                "persistentVolumeClaim": {
+                  "claimName": "tang-unified-wildfire-v1"
+                }
+              },
+              {
+                "name": "code",
+                "configMap": {
+                  "name": "tang-wfv3-35479bd2ed"
+                }
+              }
+            ]
+          }
+        },
+        "ttlSecondsAfterFinished": 43200,
+        "activeDeadlineSeconds": 7200
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "name": "tang-wfv3-35479bd2ed-val-a100-3",
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-v3",
+          "study": "35479bd2ed913efd",
+          "phase": "val",
+          "lane": "3",
+          "pool": "a100"
+        },
+        "namespace": "scdmlab"
+      },
+      "spec": {
+        "backoffLimit": 1,
+        "template": {
+          "metadata": {
+            "labels": {
+              "scdmlab/member": "tang",
+              "app.kubernetes.io/part-of": "tang-wildfire-v3",
+              "study": "35479bd2ed913efd",
+              "phase": "val",
+              "lane": "3",
+              "pool": "a100"
+            }
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "name": "training",
+                "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime",
+                "command": [
+                  "python",
+                  "-u",
+                  "-B",
+                  "/study/worker_v3.py"
+                ],
+                "env": [
+                  {
+                    "name": "NODE_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "fieldPath": "spec.nodeName"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OMP_NUM_THREADS",
+                    "value": "2"
+                  },
+                  {
+                    "name": "PHASE",
+                    "value": "val"
+                  },
+                  {
+                    "name": "LANE",
+                    "value": "3"
+                  },
+                  {
+                    "name": "POOL",
+                    "value": "a100"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "2",
+                    "memory": "7Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  },
+                  "limits": {
+                    "cpu": "2",
+                    "memory": "7Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "project",
+                    "mountPath": "/workspace"
+                  },
+                  {
+                    "name": "code",
+                    "mountPath": "/study",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "project",
+                "persistentVolumeClaim": {
+                  "claimName": "tang-unified-wildfire-v1"
+                }
+              },
+              {
+                "name": "code",
+                "configMap": {
+                  "name": "tang-wfv3-35479bd2ed"
+                }
+              }
+            ]
+          }
+        },
+        "ttlSecondsAfterFinished": 43200,
+        "activeDeadlineSeconds": 7200
+      }
+    }
+  ]
+}

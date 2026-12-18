@@ -1,0 +1,7 @@
+{
+  "source": "refine_v3.py",
+  "models": ["refine_self", "refine_near", "refine_regional"],
+  "base": "bce_dice",
+  "physics": "arrival",
+  "aug": "d4"
+}

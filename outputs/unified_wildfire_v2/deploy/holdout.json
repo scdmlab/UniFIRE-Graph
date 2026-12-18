@@ -1,0 +1,483 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "tang-wfv2-2f79f115-selection",
+        "namespace": "scdmlab",
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-v2",
+          "study": "2f79f115b2d4edba"
+        }
+      },
+      "immutable": true,
+      "data": {
+        "selection.json": "{\n  \"plan_id\": \"2f79f115b2d4edba\",\n  \"primary\": [\n    \"42_v2_rollout_macro_dice_arrival_raw\",\n    \"43_v2_rollout_macro_dice_arrival_raw\",\n    \"45_v2_rollout_macro_dice_arrival_raw\"\n  ],\n  \"selected\": [\n    \"42_graph_bce_dice_arrival_raw\",\n    \"43_graph_bce_dice_arrival_raw\",\n    \"45_graph_bce_dice_arrival_raw\",\n    \"42_v2_plain_bce_dice_none_raw\",\n    \"43_v2_plain_bce_dice_none_raw\",\n    \"45_v2_plain_bce_dice_none_raw\",\n    \"42_v2_rollout_macro_dice_arrival_raw\",\n    \"43_v2_rollout_macro_dice_arrival_raw\",\n    \"45_v2_rollout_macro_dice_arrival_raw\",\n    \"42_v2_rollout_bce_dice_arrival_d4\",\n    \"43_v2_rollout_bce_dice_arrival_d4\",\n    \"45_v2_rollout_bce_dice_arrival_d4\",\n    \"42_v2_coupled_bce_dice_arrival_d4\",\n    \"43_v2_coupled_bce_dice_arrival_d4\",\n    \"45_v2_coupled_bce_dice_arrival_d4\",\n    \"42_v2_graph_bce_dice_none_d4\",\n    \"43_v2_graph_bce_dice_none_d4\",\n    \"45_v2_graph_bce_dice_none_d4\",\n    \"42_v2_graph_bce_dice_arrival_d4\",\n    \"43_v2_graph_bce_dice_arrival_d4\",\n    \"45_v2_graph_bce_dice_arrival_d4\",\n    \"42_v2_coupled_bce_dice_none_d4\",\n    \"43_v2_coupled_bce_dice_none_d4\",\n    \"45_v2_coupled_bce_dice_none_d4\",\n    \"42_v2_rollout_bce_dice_none_d4\",\n    \"43_v2_rollout_bce_dice_none_d4\",\n    \"45_v2_rollout_bce_dice_none_d4\",\n    \"42_v2_graph_bce_dice_arrival_raw\",\n    \"43_v2_graph_bce_dice_arrival_raw\",\n    \"45_v2_graph_bce_dice_arrival_raw\",\n    \"42_v2_graph_bce_dice_none_raw\",\n    \"43_v2_graph_bce_dice_none_raw\",\n    \"45_v2_graph_bce_dice_none_raw\",\n    \"42_v2_coupled_bce_dice_none_raw\",\n    \"43_v2_coupled_bce_dice_none_raw\",\n    \"45_v2_coupled_bce_dice_none_raw\",\n    \"42_v2_coupled_bce_dice_arrival_raw\",\n    \"43_v2_coupled_bce_dice_arrival_raw\",\n    \"45_v2_coupled_bce_dice_arrival_raw\",\n    \"42_v2_graph_bce_dice_both_raw\",\n    \"43_v2_graph_bce_dice_both_raw\",\n    \"45_v2_graph_bce_dice_both_raw\",\n    \"42_v2_graph_macro_dice_none_raw\",\n    \"43_v2_graph_macro_dice_none_raw\",\n    \"45_v2_graph_macro_dice_none_raw\",\n    \"42_v2_coupled_bce_dice_both_raw\",\n    \"43_v2_coupled_bce_dice_both_raw\",\n    \"45_v2_coupled_bce_dice_both_raw\",\n    \"42_v2_rollout_bce_dice_both_raw\",\n    \"43_v2_rollout_bce_dice_both_raw\",\n    \"45_v2_rollout_bce_dice_both_raw\",\n    \"42_v2_rollout_bce_dice_arrival_raw\",\n    \"43_v2_rollout_bce_dice_arrival_raw\",\n    \"45_v2_rollout_bce_dice_arrival_raw\",\n    \"42_v2_rollout_bce_dice_none_raw\",\n    \"43_v2_rollout_bce_dice_none_raw\",\n    \"45_v2_rollout_bce_dice_none_raw\",\n    \"42_v2_rollout_macro_dice_none_raw\",\n    \"43_v2_rollout_macro_dice_none_raw\",\n    \"45_v2_rollout_macro_dice_none_raw\",\n    \"42_v2_plain_bce_dice_arrival_raw\",\n    \"43_v2_plain_bce_dice_arrival_raw\",\n    \"45_v2_plain_bce_dice_arrival_raw\",\n    \"42_v2_coupled_macro_dice_none_raw\",\n    \"43_v2_coupled_macro_dice_none_raw\",\n    \"45_v2_coupled_macro_dice_none_raw\",\n    \"42_v2_coupled_macro_dice_arrival_raw\",\n    \"43_v2_coupled_macro_dice_arrival_raw\",\n    \"45_v2_coupled_macro_dice_arrival_raw\",\n    \"42_v2_graph_macro_dice_arrival_raw\",\n    \"43_v2_graph_macro_dice_arrival_raw\",\n    \"45_v2_graph_macro_dice_arrival_raw\"\n  ],\n  \"by_kind\": {\n    \"graph\": [\n      \"42_graph_bce_dice_arrival_raw\",\n      \"43_graph_bce_dice_arrival_raw\",\n      \"45_graph_bce_dice_arrival_raw\"\n    ],\n    \"v2_coupled\": [\n      \"42_v2_coupled_bce_dice_arrival_d4\",\n      \"43_v2_coupled_bce_dice_arrival_d4\",\n      \"45_v2_coupled_bce_dice_arrival_d4\"\n    ],\n    \"v2_graph\": [\n      \"42_v2_graph_bce_dice_none_d4\",\n      \"43_v2_graph_bce_dice_none_d4\",\n      \"45_v2_graph_bce_dice_none_d4\"\n    ],\n    \"v2_plain\": [\n      \"42_v2_plain_bce_dice_none_raw\",\n      \"43_v2_plain_bce_dice_none_raw\",\n      \"45_v2_plain_bce_dice_none_raw\"\n    ],\n    \"v2_rollout\": [\n      \"42_v2_rollout_macro_dice_arrival_raw\",\n      \"43_v2_rollout_macro_dice_arrival_raw\",\n      \"45_v2_rollout_macro_dice_arrival_raw\"\n    ]\n  },\n  \"augmented\": [\n    \"42_v2_rollout_bce_dice_arrival_d4\",\n    \"43_v2_rollout_bce_dice_arrival_d4\",\n    \"45_v2_rollout_bce_dice_arrival_d4\"\n  ],\n  \"primary_mean\": 0.45525678238037687,\n  \"rule\": \"Maximize mean validation three-task IoU across seeds per architecture. Primary = top validation recipe of v2_graph, v2_coupled, v2_rollout. Include matched none/arrival and, if available, both, matched V2 heads and new self-only control with bce_dice raw, and best augmented variant. Tie-break lexicographically. Fixed threshold 0.5.\"\n}"
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "name": "tang-wfv2-2f79f115-holdout-00",
+        "namespace": "scdmlab",
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-v2",
+          "study": "2f79f115b2d4edba",
+          "phase": "test",
+          "group": "holdout"
+        }
+      },
+      "spec": {
+        "backoffLimit": 2,
+        "template": {
+          "metadata": {
+            "labels": {
+              "scdmlab/member": "tang",
+              "app.kubernetes.io/part-of": "tang-wildfire-v2",
+              "study": "2f79f115b2d4edba",
+              "phase": "test",
+              "group": "holdout"
+            }
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "name": "training",
+                "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime",
+                "command": [
+                  "python",
+                  "-u",
+                  "-B",
+                  "/study/queue_v2.py"
+                ],
+                "env": [
+                  {
+                    "name": "PHASE",
+                    "value": "test"
+                  },
+                  {
+                    "name": "NODE_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "fieldPath": "spec.nodeName"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OMP_NUM_THREADS",
+                    "value": "2"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "2",
+                    "memory": "5Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  },
+                  "limits": {
+                    "cpu": "2",
+                    "memory": "5Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "project",
+                    "mountPath": "/workspace"
+                  },
+                  {
+                    "name": "code",
+                    "mountPath": "/study",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "project",
+                "persistentVolumeClaim": {
+                  "claimName": "tang-unified-wildfire-v1"
+                }
+              },
+              {
+                "name": "code",
+                "projected": {
+                  "sources": [
+                    {
+                      "configMap": {
+                        "name": "tang-wfv2-2f79f115"
+                      }
+                    },
+                    {
+                      "configMap": {
+                        "name": "tang-wfv2-2f79f115-selection"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "ttlSecondsAfterFinished": 43200,
+        "activeDeadlineSeconds": 14400
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "name": "tang-wfv2-2f79f115-holdout-01",
+        "namespace": "scdmlab",
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-v2",
+          "study": "2f79f115b2d4edba",
+          "phase": "test",
+          "group": "holdout"
+        }
+      },
+      "spec": {
+        "backoffLimit": 2,
+        "template": {
+          "metadata": {
+            "labels": {
+              "scdmlab/member": "tang",
+              "app.kubernetes.io/part-of": "tang-wildfire-v2",
+              "study": "2f79f115b2d4edba",
+              "phase": "test",
+              "group": "holdout"
+            }
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "name": "training",
+                "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime",
+                "command": [
+                  "python",
+                  "-u",
+                  "-B",
+                  "/study/queue_v2.py"
+                ],
+                "env": [
+                  {
+                    "name": "PHASE",
+                    "value": "test"
+                  },
+                  {
+                    "name": "NODE_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "fieldPath": "spec.nodeName"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OMP_NUM_THREADS",
+                    "value": "2"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "2",
+                    "memory": "5Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  },
+                  "limits": {
+                    "cpu": "2",
+                    "memory": "5Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "project",
+                    "mountPath": "/workspace"
+                  },
+                  {
+                    "name": "code",
+                    "mountPath": "/study",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "project",
+                "persistentVolumeClaim": {
+                  "claimName": "tang-unified-wildfire-v1"
+                }
+              },
+              {
+                "name": "code",
+                "projected": {
+                  "sources": [
+                    {
+                      "configMap": {
+                        "name": "tang-wfv2-2f79f115"
+                      }
+                    },
+                    {
+                      "configMap": {
+                        "name": "tang-wfv2-2f79f115-selection"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "ttlSecondsAfterFinished": 43200,
+        "activeDeadlineSeconds": 14400
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "name": "tang-wfv2-2f79f115-holdout-02",
+        "namespace": "scdmlab",
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-v2",
+          "study": "2f79f115b2d4edba",
+          "phase": "test",
+          "group": "holdout"
+        }
+      },
+      "spec": {
+        "backoffLimit": 2,
+        "template": {
+          "metadata": {
+            "labels": {
+              "scdmlab/member": "tang",
+              "app.kubernetes.io/part-of": "tang-wildfire-v2",
+              "study": "2f79f115b2d4edba",
+              "phase": "test",
+              "group": "holdout"
+            }
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "name": "training",
+                "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime",
+                "command": [
+                  "python",
+                  "-u",
+                  "-B",
+                  "/study/queue_v2.py"
+                ],
+                "env": [
+                  {
+                    "name": "PHASE",
+                    "value": "test"
+                  },
+                  {
+                    "name": "NODE_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "fieldPath": "spec.nodeName"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OMP_NUM_THREADS",
+                    "value": "2"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "2",
+                    "memory": "5Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  },
+                  "limits": {
+                    "cpu": "2",
+                    "memory": "5Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "project",
+                    "mountPath": "/workspace"
+                  },
+                  {
+                    "name": "code",
+                    "mountPath": "/study",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "project",
+                "persistentVolumeClaim": {
+                  "claimName": "tang-unified-wildfire-v1"
+                }
+              },
+              {
+                "name": "code",
+                "projected": {
+                  "sources": [
+                    {
+                      "configMap": {
+                        "name": "tang-wfv2-2f79f115"
+                      }
+                    },
+                    {
+                      "configMap": {
+                        "name": "tang-wfv2-2f79f115-selection"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "ttlSecondsAfterFinished": 43200,
+        "activeDeadlineSeconds": 14400
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "name": "tang-wfv2-2f79f115-holdout-03",
+        "namespace": "scdmlab",
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-v2",
+          "study": "2f79f115b2d4edba",
+          "phase": "test",
+          "group": "holdout"
+        }
+      },
+      "spec": {
+        "backoffLimit": 2,
+        "template": {
+          "metadata": {
+            "labels": {
+              "scdmlab/member": "tang",
+              "app.kubernetes.io/part-of": "tang-wildfire-v2",
+              "study": "2f79f115b2d4edba",
+              "phase": "test",
+              "group": "holdout"
+            }
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "name": "training",
+                "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime",
+                "command": [
+                  "python",
+                  "-u",
+                  "-B",
+                  "/study/queue_v2.py"
+                ],
+                "env": [
+                  {
+                    "name": "PHASE",
+                    "value": "test"
+                  },
+                  {
+                    "name": "NODE_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "fieldPath": "spec.nodeName"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OMP_NUM_THREADS",
+                    "value": "2"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "2",
+                    "memory": "5Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  },
+                  "limits": {
+                    "cpu": "2",
+                    "memory": "5Gi",
+                    "ephemeral-storage": "2Gi",
+                    "nvidia.com/a100": "1"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "project",
+                    "mountPath": "/workspace"
+                  },
+                  {
+                    "name": "code",
+                    "mountPath": "/study",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "project",
+                "persistentVolumeClaim": {
+                  "claimName": "tang-unified-wildfire-v1"
+                }
+              },
+              {
+                "name": "code",
+                "projected": {
+                  "sources": [
+                    {
+                      "configMap": {
+                        "name": "tang-wfv2-2f79f115"
+                      }
+                    },
+                    {
+                      "configMap": {
+                        "name": "tang-wfv2-2f79f115-selection"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "ttlSecondsAfterFinished": 43200,
+        "activeDeadlineSeconds": 14400
+      }
+    }
+  ]
+}

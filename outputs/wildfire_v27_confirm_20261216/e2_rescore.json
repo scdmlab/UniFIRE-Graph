@@ -1,0 +1,177 @@
+{
+  "job": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+      "name": "tang-wf-v27-confirm-20261216-e2-627e519c03",
+      "namespace": "scdmlab",
+      "labels": {
+        "scdmlab/member": "tang",
+        "study-series": "wf-v27-confirm-20261216",
+        "app.kubernetes.io/part-of": "tang-unified-wildfire",
+        "study": "e9bbe2498c52ebbe",
+        "pool": "a100",
+        "role": "e2-rescore"
+      }
+    },
+    "spec": {
+      "backoffLimit": 2,
+      "template": {
+        "metadata": {
+          "labels": {
+            "scdmlab/member": "tang",
+            "study-series": "wf-v27-confirm-20261216",
+            "app.kubernetes.io/part-of": "tang-unified-wildfire",
+            "study": "e9bbe2498c52ebbe",
+            "pool": "a100",
+            "role": "e2-rescore"
+          }
+        },
+        "spec": {
+          "restartPolicy": "Never",
+          "automountServiceAccountToken": false,
+          "containers": [
+            {
+              "name": "training",
+              "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime",
+              "command": [
+                "python",
+                "-u",
+                "-B",
+                "-c",
+                "\"\"\"Inference only. Run on the original immutable ConfigMap after all training entries.\"\"\"\nimport sys\nsys.path.insert(0,\"/study\")\nimport torch\nimport os\nfrom pathlib import Path\nimport json\nimport five_worker as fw\nfrom five_common import identity,read,DAYS\nfrom confirm_explore import Explore,attach_mask\nfrom queue_v2 import WORK,init\nfrom group_folds_overnight import split\nfrom window_worker import recent\n\nc,p,manifest=init()\nassert __debug__ and p[\"id\"]==identity(p)==\"e9bbe2498c52ebbe\"\nassert \"A100\" in torch.cuda.get_device_name()\nroot=Path(\"/results\")/p[\"id\"]\ndest=root/\"e2_rescore\"\ndest.mkdir(exist_ok=True)\nassert all((root/\"results\"/(r[\"run_id\"]+\".json\")).exists() for r in p[\"rows\"])\npool=dict(sorted(manifest[\"train\"].items()))\nmaster=c[\"GPUWindows\"](c[\"Windows\"](WORK/\"events\",dict(sorted({**pool,**manifest[\"val\"]}.items()))))\ndef masked_recent(ds,d):\n    view=recent(ds,d)\n    # Bind only AFTER forming the requested suffix, never on the master cache.\n    attach_mask(view)\n    assert view.batch([0])[0].shape[1]==d\n    return view\nfw.recent=masked_recent\nfor row in p[\"rows\"]:\n    if row[\"model\"]!=\"v35.valid\": continue\n    rid=row[\"run_id\"]\n    path=dest/(rid+\".json\")\n    if path.exists(): continue\n    q=read(root/\"results\"/path.name)\n    assert q[\"row\"]==row and q[\"id\"]==p[\"id\"]\n    ck=root/q[\"path\"]\n    assert fw.sha(ck)==q[\"checkpoint_sha256\"]\n    m=Explore(\"valid\")\n    m.load_state_dict(fw.get_weight(ck,p[\"id\"],rid,40)[\"model\"],strict=True)\n    held=fw.subset(master,split(pool,p[\"folds\"],row[\"fold\"])[\"oof\"])\n    pred=fw.evaluate(c,p,row,held,m.cuda().eval(),{})[row[\"model\"]]\n    assert pred[\"10\"]==q[\"output\"][\"oof\"][\"10\"]\n    item=dict(id=p[\"id\"],row=row,checkpoint_sha256=q[\"checkpoint_sha256\"],gpu=torch.cuda.get_device_name(),output=pred)\n    c[\"atomic_text\"](path,json.dumps(item,allow_nan=False,separators=(\",\",\":\")))\n    print(\"SCORED\",rid,flush=True)\n"
+              ],
+              "env": [
+                {
+                  "name": "NODE_NAME",
+                  "valueFrom": {
+                    "fieldRef": {
+                      "fieldPath": "spec.nodeName"
+                    }
+                  }
+                },
+                {
+                  "name": "OMP_NUM_THREADS",
+                  "value": "2"
+                },
+                {
+                  "name": "LANE",
+                  "value": "0"
+                },
+                {
+                  "name": "PHASE",
+                  "value": "val"
+                },
+                {
+                  "name": "PYTHONHASHSEED",
+                  "value": "0"
+                }
+              ],
+              "resources": {
+                "requests": {
+                  "cpu": "2",
+                  "memory": "12Gi",
+                  "ephemeral-storage": "2Gi",
+                  "nvidia.com/a100": "1"
+                },
+                "limits": {
+                  "cpu": "2",
+                  "memory": "12Gi",
+                  "ephemeral-storage": "2Gi",
+                  "nvidia.com/a100": "1"
+                }
+              },
+              "volumeMounts": [
+                {
+                  "name": "project",
+                  "mountPath": "/workspace",
+                  "readOnly": true
+                },
+                {
+                  "name": "code",
+                  "mountPath": "/study",
+                  "readOnly": true
+                },
+                {
+                  "name": "results",
+                  "mountPath": "/results"
+                }
+              ]
+            }
+          ],
+          "volumes": [
+            {
+              "name": "project",
+              "persistentVolumeClaim": {
+                "claimName": "tang-unified-wildfire-v1",
+                "readOnly": true
+              }
+            },
+            {
+              "name": "code",
+              "configMap": {
+                "name": "tang-wf-v27-confirm-20261216-e9bbe2498c"
+              }
+            },
+            {
+              "name": "results",
+              "persistentVolumeClaim": {
+                "claimName": "tang-wf-v27-confirm-20261216"
+              }
+            }
+          ],
+          "affinity": {
+            "nodeAffinity": {
+              "requiredDuringSchedulingIgnoredDuringExecution": {
+                "nodeSelectorTerms": [
+                  {
+                    "matchExpressions": [
+                      {
+                        "key": "kubernetes.io/hostname",
+                        "operator": "NotIn",
+                        "values": [
+                          "gp-engine.hpc.okstate.edu"
+                        ]
+                      },
+                      {
+                        "key": "kubernetes.io/hostname",
+                        "operator": "NotIn",
+                        "values": [
+                          "ren-gp-argo-01.madren.org"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "preferredDuringSchedulingIgnoredDuringExecution": [
+                {
+                  "weight": 90,
+                  "preference": {
+                    "matchExpressions": [
+                      {
+                        "key": "kubernetes.io/hostname",
+                        "operator": "In",
+                        "values": [
+                          "node-1-1.sdsc.optiputer.net",
+                          "node-2-3.sdsc.optiputer.net",
+                          "node-1-3.sdsc.optiputer.net",
+                          "gpn-fiona-mizzou-3.rnet.missouri.edu",
+                          "oru.gp-argo.greatplains.net"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "ttlSecondsAfterFinished": 43200,
+      "activeDeadlineSeconds": 86400
+    }
+  },
+  "sha256": "627e519c0388a9feaec7398a1ad613a6e84f9420672d5b9575d658f77e1f4b72",
+  "purpose": "Only E2 inference, correct binding of history suffix"
+}

@@ -1,0 +1,49 @@
+{'pods': {'Running': 2, 'Pending': 6}, 'utc': '2026-12-16T06:36:33.568922+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 2, 'stages': {'A': 2, 'B': 0, 'C': 0, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 4, 'Pending': 4}, 'utc': '2026-12-16T06:39:39.297214+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 4, 'stages': {'A': 4, 'B': 0, 'C': 0, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 4, 'Pending': 4}, 'utc': '2026-12-16T06:42:43.961351+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 7, 'stages': {'A': 7, 'B': 0, 'C': 0, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 4, 'Pending': 4}, 'utc': '2026-12-16T06:45:48.825904+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 11, 'stages': {'A': 11, 'B': 0, 'C': 0, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 4, 'Pending': 4}, 'utc': '2026-12-16T06:48:58.536748+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 15, 'stages': {'A': 15, 'B': 0, 'C': 0, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 5, 'Pending': 3}, 'utc': '2026-12-16T06:52:03.245299+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 21, 'stages': {'A': 21, 'B': 0, 'C': 0, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 5, 'Pending': 3}, 'utc': '2026-12-16T06:55:08.577222+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 25, 'stages': {'A': 24, 'B': 1, 'C': 0, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 6, 'Pending': 2}, 'utc': '2026-12-16T06:58:13.689596+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 29, 'stages': {'A': 24, 'B': 5, 'C': 0, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 6, 'Pending': 2}, 'utc': '2026-12-16T07:01:20.615694+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 34, 'stages': {'A': 24, 'B': 10, 'C': 0, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:04:27.740082+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 48, 'stages': {'A': 24, 'B': 10, 'C': 14, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:07:33.907571+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 62, 'stages': {'A': 24, 'B': 10, 'C': 28, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:10:40.376493+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 80, 'stages': {'A': 24, 'B': 10, 'C': 46, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:13:47.050736+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 96, 'stages': {'A': 24, 'B': 10, 'C': 62, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:16:53.538841+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 114, 'stages': {'A': 24, 'B': 10, 'C': 80, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:20:06.577445+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 131, 'stages': {'A': 24, 'B': 10, 'C': 97, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:23:14.413133+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 148, 'stages': {'A': 24, 'B': 10, 'C': 114, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:26:21.286159+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 166, 'stages': {'A': 24, 'B': 10, 'C': 132, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:29:28.028969+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 182, 'stages': {'A': 24, 'B': 10, 'C': 148, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:32:36.654174+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 202, 'stages': {'A': 24, 'B': 10, 'C': 168, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:35:43.721178+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 215, 'stages': {'A': 24, 'B': 10, 'C': 181, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:38:50.126177+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 234, 'stages': {'A': 24, 'B': 10, 'C': 200, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:41:57.781209+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 250, 'stages': {'A': 24, 'B': 10, 'C': 216, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:45:05.525982+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 269, 'stages': {'A': 24, 'B': 10, 'C': 235, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:48:12.950685+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 283, 'stages': {'A': 24, 'B': 10, 'C': 249, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:51:25.170869+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 299, 'stages': {'A': 24, 'B': 10, 'C': 265, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:54:31.736987+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 319, 'stages': {'A': 24, 'B': 10, 'C': 285, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T07:57:39.379810+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 335, 'stages': {'A': 24, 'B': 10, 'C': 301, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T08:00:46.409481+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 352, 'stages': {'A': 24, 'B': 10, 'C': 318, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T08:03:53.268772+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 368, 'stages': {'A': 24, 'B': 10, 'C': 334, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T08:07:00.515332+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 387, 'stages': {'A': 24, 'B': 10, 'C': 353, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T08:10:09.082305+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 402, 'stages': {'A': 24, 'B': 10, 'C': 368, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T08:13:16.563553+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 419, 'stages': {'A': 24, 'B': 10, 'C': 385, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T08:16:24.028532+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 440, 'stages': {'A': 24, 'B': 10, 'C': 406, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T08:19:32.393111+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 461, 'stages': {'A': 24, 'B': 10, 'C': 427, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T08:22:45.939061+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 483, 'stages': {'A': 24, 'B': 10, 'C': 449, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T08:25:55.209914+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 502, 'stages': {'A': 24, 'B': 10, 'C': 468, 'diag': 0, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T08:29:02.868630+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 532, 'stages': {'A': 24, 'B': 10, 'C': 480, 'diag': 18, 'E': 0}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T08:32:14.420018+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 558, 'stages': {'A': 24, 'B': 10, 'C': 480, 'diag': 30, 'E': 14}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T08:35:25.625712+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 576, 'stages': {'A': 24, 'B': 10, 'C': 480, 'diag': 30, 'E': 32}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T08:38:34.150690+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 595, 'stages': {'A': 24, 'B': 10, 'C': 480, 'diag': 30, 'E': 51}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 8}, 'utc': '2026-12-16T08:41:43.496304+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 610, 'stages': {'A': 24, 'B': 10, 'C': 480, 'diag': 30, 'E': 66}, 'complete': False, 'e2_rescored': 0}
+CalledProcessError Command '['kubectl', '--context', 'nautilus', '-n', 'scdmlab', '--request-timeout=120s', 'create', '-f', '-']' returned non-zero exit status 1.
+CalledProcessError Command '['kubectl', '--context', 'nautilus', '-n', 'scdmlab', '--request-timeout=120s', 'create', '-f', '-']' returned non-zero exit status 1.
+job.batch/tang-wf-v27-confirm-20261216-read created
+job.batch/tang-wf-v27-confirm-20261216-e2-627e519c03 created (server dry run)
+job.batch/tang-wf-v27-confirm-20261216-e2-627e519c03 created
+{'pods': {'Succeeded': 8}, 'utc': '2026-12-16T08:50:57.098843+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 619, 'stages': {'A': 24, 'B': 10, 'C': 480, 'diag': 30, 'E': 75}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Running': 1, 'Succeeded': 8}, 'utc': '2026-12-16T08:57:21.953369+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 619, 'stages': {'A': 24, 'B': 10, 'C': 480, 'diag': 30, 'E': 75}, 'complete': False, 'e2_rescored': 0}
+{'pods': {'Succeeded': 9}, 'utc': '2026-12-16T09:00:27.881547+00:00', 'id': 'e9bbe2498c52ebbe', 'received': 619, 'stages': {'A': 24, 'B': 10, 'C': 480, 'diag': 30, 'E': 75}, 'complete': True, 'e2_rescored': 25}

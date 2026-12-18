@@ -1,0 +1,150 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "namespace": "scdmlab",
+    "name": "tang-wfv7-d59248279e-val-4-retry",
+    "labels": {
+      "scdmlab/member": "tang",
+      "app.kubernetes.io/part-of": "tang-wildfire-v7",
+      "study": "d59248279e525f23",
+      "phase": "val",
+      "lane": "4",
+      "pool": "a100"
+    }
+  },
+  "spec": {
+    "backoffLimit": 1,
+    "template": {
+      "metadata": {
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-v7",
+          "study": "d59248279e525f23",
+          "phase": "val",
+          "lane": "4",
+          "pool": "a100"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "training",
+            "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime",
+            "command": [
+              "python",
+              "-u",
+              "-B",
+              "/study/worker_v7.py"
+            ],
+            "env": [
+              {
+                "name": "NODE_NAME",
+                "valueFrom": {
+                  "fieldRef": {
+                    "fieldPath": "spec.nodeName"
+                  }
+                }
+              },
+              {
+                "name": "OMP_NUM_THREADS",
+                "value": "2"
+              },
+              {
+                "name": "LANE",
+                "value": "4"
+              },
+              {
+                "name": "PHASE",
+                "value": "val"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "2",
+                "memory": "7Gi",
+                "ephemeral-storage": "2Gi",
+                "nvidia.com/a100": "1"
+              },
+              "limits": {
+                "cpu": "2",
+                "memory": "7Gi",
+                "ephemeral-storage": "2Gi",
+                "nvidia.com/a100": "1"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "project",
+                "mountPath": "/workspace"
+              },
+              {
+                "name": "code",
+                "mountPath": "/study",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "project",
+            "persistentVolumeClaim": {
+              "claimName": "tang-unified-wildfire-v1"
+            }
+          },
+          {
+            "name": "code",
+            "configMap": {
+              "name": "tang-wfv7-d59248279e-val"
+            }
+          }
+        ],
+        "affinity": {
+          "nodeAffinity": {
+            "requiredDuringSchedulingIgnoredDuringExecution": {
+              "nodeSelectorTerms": [
+                {
+                  "matchExpressions": [
+                    {
+                      "key": "kubernetes.io/hostname",
+                      "operator": "NotIn",
+                      "values": [
+                        "gp-engine.hpc.okstate.edu",
+                        "ren-gp-argo-01.madren.org"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "preferredDuringSchedulingIgnoredDuringExecution": [
+              {
+                "weight": 90,
+                "preference": {
+                  "matchExpressions": [
+                    {
+                      "key": "kubernetes.io/hostname",
+                      "operator": "In",
+                      "values": [
+                        "node-1-1.sdsc.optiputer.net",
+                        "node-2-3.sdsc.optiputer.net",
+                        "node-1-3.sdsc.optiputer.net",
+                        "gpn-fiona-mizzou-3.rnet.missouri.edu",
+                        "oru.gp-argo.greatplains.net"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "ttlSecondsAfterFinished": 43200,
+    "activeDeadlineSeconds": 7200
+  }
+}

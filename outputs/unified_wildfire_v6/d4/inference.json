@@ -1,0 +1,17 @@
+{
+  "id": "e808e98cf344cbd2",
+  "kind": "space",
+  "checkpoints": {
+    "42_space": "dd0b9020838d4cf7f795dd4b1d4bdedadf44cdc1902f4665429776dd6f033187",
+    "42_self": "f32b8dd06948ee9066ebeb8044051381c3ac405d164003af7985890fe44b153e",
+    "42_plain": "8880a5126918155305d4721264224be17a89c779910b36f5e4786d222cc19ba1",
+    "43_space": "401020c82da9f4061930cdc24f880509b8e5960e799591bd061d3ef00873c595",
+    "43_self": "f0983627ccfd4a12458ce40e0d359a36e6beb43169ba9e63268033f438739219",
+    "43_plain": "659d072b9d28a4b65d0b608b259c4f43d5a797094da1956082a6f9ad63e79d6c",
+    "45_space": "5a4d49fb139a23c0289a4707be6bbe91668dfa687a1b0598a0db88c6fc0f4f23",
+    "45_self": "3a732d8974d8033e814e7c0ab2e83cb8201c837f9393665297e58021169971b6",
+    "45_plain": "bf59032b1328e20a23179d6fd1f7ffffd985b8f2a5105352ca921a4e51f589ec"
+  },
+  "source": "e08095fb23f3e745d3ca115824df817a56537b1520e2e2320a3ae2ca4262a6e0",
+  "rule": "Average inverse-aligned sigmoid probabilities over all eight D4 actions, threshold >=0.5. Supplementary only. No re-selection."
+}

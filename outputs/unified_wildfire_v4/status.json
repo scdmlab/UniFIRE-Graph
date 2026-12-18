@@ -1,0 +1,42 @@
+[
+  {
+    "pod": "tang-wfv4-31f0398d9a-a100-0-nkflw",
+    "phase": "Succeeded",
+    "node": "rci-nrp-gpu-05.sdsu.edu",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "latest": "FINISHED 0",
+    "util_mem": "80, 4321",
+    "seconds_per_epoch": 3.27,
+    "tests": 9
+  },
+  {
+    "pod": "tang-wfv4-31f0398d9a-a100-1-n2j42",
+    "phase": "Succeeded",
+    "node": "gpn-fiona-mizzou-5.rnet.missouri.edu",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED 1",
+    "util_mem": "43, 4327",
+    "seconds_per_epoch": 4.5,
+    "tests": 8
+  },
+  {
+    "pod": "tang-wfv4-31f0398d9a-a100-2-wqnk2",
+    "phase": "Succeeded",
+    "node": "gp-engine.beocat.ksu.edu",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED 2",
+    "util_mem": "35, 4325",
+    "seconds_per_epoch": 5.26,
+    "tests": 7
+  },
+  {
+    "pod": "tang-wfv4-31f0398d9a-a100-3-j5qwz",
+    "phase": "Succeeded",
+    "node": "node-2-3.sdsc.optiputer.net",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED 3",
+    "util_mem": "6, 4323",
+    "seconds_per_epoch": 3.06,
+    "tests": 9
+  }
+]

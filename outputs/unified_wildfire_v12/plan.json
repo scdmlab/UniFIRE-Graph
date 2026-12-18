@@ -1,0 +1,176 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "lr": 0.0006,
+  "validate_every": 2,
+  "epochs": 40,
+  "reference": "364a5abc868afca6",
+  "arms": [
+    "node",
+    "uniform",
+    "affinity",
+    "transport",
+    "dual"
+  ],
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "node",
+      "run_id": "42_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "uniform",
+      "run_id": "42_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "affinity",
+      "run_id": "42_affinity",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "transport",
+      "run_id": "42_transport",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "dual",
+      "run_id": "42_dual",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "node",
+      "run_id": "43_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "uniform",
+      "run_id": "43_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "affinity",
+      "run_id": "43_affinity",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "transport",
+      "run_id": "43_transport",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "dual",
+      "run_id": "43_dual",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "node",
+      "run_id": "45_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "uniform",
+      "run_id": "45_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "affinity",
+      "run_id": "45_affinity",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "transport",
+      "run_id": "45_transport",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "dual",
+      "run_id": "45_dual",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    }
+  ],
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "universal_v8.py": "1b7b07df755378ef3933ee63989438d357692a42e6cb88d6b339feb1151defad",
+    "worker_v12.py": "418895f7bd12b613c675175d392bc584126d55ea5be2034fe362ec70a43341f1",
+    "universal_v12.py": "b5543ef9c585a2c99919844d6a0958b795ff01830f3d47ab25a7c79a3a795e92"
+  },
+  "train": "From scratch. Add two patch streams to V8 Message, aligned with the shared and future paths. Node and uniform keep all learned projections, changing only the new edge rule. Affinity normalizes incoming, transport outgoing, dual uses incoming history and outgoing activity.",
+  "target": "Use the original V8 75% all-length mean + 25% ten-day composite for each checkpoint. Three-seed validation mean composite must beat V8 Message, V11 Local, node and uniform. Beat V8 at 10 days and >=4/6 lengths, positive FFPM >= V8 minus 0.10 percentage points. Among qualifying affinity, transport, dual choose highest 75/25 score, ties in listed order. Use the same architecture at every length. Only test this winner and both controls.",
+  "id": "b0baa34af01cc485",
+  "plan_id": "b0baa34af01cc485"
+}

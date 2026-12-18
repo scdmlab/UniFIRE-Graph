@@ -1,0 +1,7 @@
+{
+  "source": "scale_v3.py",
+  "models": ["scale_self", "scale_grid", "scale_hub"],
+  "base": "bce_dice",
+  "physics": "arrival",
+  "aug": "d4"
+}

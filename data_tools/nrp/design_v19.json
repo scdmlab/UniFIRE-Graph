@@ -1,0 +1,9 @@
+{
+  "arms": ["node","uniform","cold","similar","matched","swap"],
+  "frozen_channels": [1,2,3,4,5,6],
+  "epochs": 12,
+  "lr": 0.0015,
+  "train": "Freeze V8 Message. Learn only a zero-initialized residual to the 24 latent AF channels before the V8 AF classifier block. Preserve all raw image channels and return the original V8 BA and forecasts including its original internal AF input. Two fixed spatial stencils with 8 senders at dilation 1 and 3 separately summarize day and night I4 and I4 minus I5. Node uses self values, uniform excludes self and averages valid senders. The 2x2 design switches on a low heat sender weight, a receiver-sender I5 similarity weight, or both. Swap exchanges only day/night heat weights in matched. Same projections and BCE-Dice plus arrival protocol, with zero arrival gradient to the AF residual.",
+  "hypothesis": "V13's joint logit update did not improve AF. Isolating AF may permit a cleaner assessment of background context. A cool neighbor with similar I5 on the same acquisition may be a more informative I4 background than a neighbor selected using the other acquisition or a uniform average. Surface differences, saturation and invalid observations may undermine this assumption.",
+  "target": "Validation only. Primary AF contrast matched minus uniform, then matched minus swapped acquisition weight and node. Compute heat and I5 main effects and interaction, precision, recall, pooled scores and sensitivity to each fire, seed and input length. Require improvements over V8 and V11, positive across seeds, most lengths including ten days and robust to omitting any single fire before considering this a transferable candidate. No change to BA or D1-D5 counts. Treat a node gain alone as head adaptation, not evidence for the new graph."
+}

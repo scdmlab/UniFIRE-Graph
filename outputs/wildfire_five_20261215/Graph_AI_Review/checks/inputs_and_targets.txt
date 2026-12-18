@@ -1,0 +1,94 @@
+Source excerpts from training notebook, cell 2. T=10, K=5, SIZE=256.
+
+def pack_event(event, archive):
+    days = sorted((event / "VIIRS_Day").glob("*_VIIRS_Day.tif"))
+    if len(days) < T + K:
+        return False
+    dates = [p.name[:10] for p in days]
+    with rasterio.open(days[0]) as ref:
+        window = Window((ref.width-SIZE)//2, (ref.height-SIZE)//2, SIZE, SIZE)
+        if min(ref.shape) < SIZE:
+            raise ValueError(f"{event.name}: scene smaller than crop")
+        grid = dict(crs=ref.crs, transform=ref.transform, width=ref.width, height=ref.height)
+    stage = archive.with_suffix(".partial")
+    with TemporaryDirectory() as temp:
+        root = Path(temp)
+        def alloc(name, dtype, dims):
+            return np.lib.format.open_memmap(root / (name + ".npy"), mode="w+", dtype=dtype, shape=dims)
+        x = alloc("image", "float16", (len(days), 8, SIZE, SIZE))
+        labels = alloc("label", "uint8", (len(days), 3, SIZE, SIZE))
+        flags = np.zeros((len(days), 3), dtype=bool)
+        footprint = np.zeros((SIZE,SIZE), dtype=bool)
+        terrain = None
+        for i, (day, stamp) in enumerate(zip(days, dates)):
+            if terrain is None and file_for(event, "FirePred", stamp).is_file():
+                with rasterio.open(file_for(event, "FirePred", stamp)) as fp:
+                    names = list(fp.descriptions)
+                    idx = [names.index(k)+1 for k in ("elevation","slope","LC_Type1")]
+                    with WarpedVRT(fp, **grid, resampling=Resampling.nearest) as aligned:
+                        terrain = aligned.read(idx,window=window,masked=True).astype("float32").filled(np.nan)
+                terrain = np.nan_to_num(terrain / np.array([3000,90,17],np.float32)[:,None,None]).clip(-2,2)
+                terrain_start = i
+            with rasterio.open(day) as src:
+                if src.descriptions[6:8] != ("af","first") or src.crs != grid["crs"] or src.transform != grid["transform"] or src.shape != (grid["height"],grid["width"]):
+                    raise ValueError(f"Unexpected day schema/grid: {day}")
+                # Check label presence in the entire scene before cropping.
+                raw = src.read([7,8], masked=True).astype("float32").filled(np.nan)
+                flags[i,1:] = np.isfinite(raw).any(axis=(1,2))
+                rows, cols = window.toslices()
+                af, ba = raw[:,rows,cols]
+                footprint |= np.isfinite(ba)
+                image = src.read([1,2,3,4,5,6],window=window,masked=True).astype("float32").filled(np.nan)
+            observed = np.isfinite(image).any(axis=0)
+            labels[i] = np.stack((np.isfinite(af) & (af>0), footprint, observed))
+            night = file_for(event,"VIIRS_Night",stamp)
+            night_data = np.full((2,SIZE,SIZE), np.nan, dtype="float32")
+            if night.is_file():
+                with rasterio.open(night) as src:
+                    idx = (4,5) if src.count == 5 else (1,2)
+                    with WarpedVRT(src, **grid, nodata=np.nan, dtype="float32") as aligned:
+                        night_data = aligned.read(idx,window=window)
+                flags[i,0] = observed.any() and np.isfinite(night_data).any()
+            image = np.concatenate((image,night_data))
+            image[[0,1,2,5]] /= 100
+            image[[3,4,6,7]] = (image[[3,4,6,7]]-280)/60
+            x[i] = np.nan_to_num(image).clip(-5,5)
+        if terrain is None:
+            return False
+        stamps = np.array(dates,dtype="datetime64[D]").astype("int64")
+        anchors = [i for i in range(T-1,len(days)-K)
+                   if i-T+1 >= terrain_start and stamps[i+K]-stamps[i-T+1] == T+K-1
+                   and flags[i-T+1:i+1,0].all() and flags[i,1] and flags[i:i+K+1,2].all()
+                   and labels[i:i+K+1,2].any(axis=(1,2)).all()]
+        np.save(root/"static.npy",terrain.astype("float32"))
+        np.save(root/"anchors.npy",np.array(anchors,dtype=np.int64))
+        np.save(root/"dates.npy",stamps)
+        del x, labels
+        with zipfile.ZipFile(stage,"w",zipfile.ZIP_DEFLATED,compresslevel=1) as z:
+            for f in sorted(root.glob("*.npy")):
+                z.write(f, f.name)
+    os.replace(stage,archive)
+    return True
+
+class Windows(Dataset):
+    def __init__(self, root, group):
+        self.root=root
+        self.rows=[(e,i) for e,anchors in group.items() for i in anchors]
+        self.cache={}
+    def __len__(self):
+        return len(self.rows)
+    def arrays(self,event):
+        if event not in self.cache:
+            self.cache[event]=[np.load(self.root/event/(n+".npy"),mmap_mode="r") for n in ("image","label","static")]
+        return self.cache[event]
+    def target(self,e,i):
+        labels=self.arrays(e)[1]
+        ba=labels[i:i+K+1,1].astype(bool)
+        obs=labels[i:i+K+1,2].astype(bool)
+        y=np.concatenate((labels[i,:2], ba[1:] & ~ba[:-1])).astype("float32")
+        valid=np.concatenate((obs[:1],obs[:1],obs[1:] & obs[:-1])).astype("float32")
+        return y, valid, ba[1:].astype("float32"), obs[1:].astype("float32")
+    def __getitem__(self,index):
+        e,i=self.rows[index]
+        image,_,terrain=self.arrays(e)
+        return (image[i-T+1:i+1].astype("float32"),np.array(terrain),*self.target(e,i),e)

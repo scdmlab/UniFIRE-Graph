@@ -1,0 +1,30 @@
+{
+  "base": "4faee86d37171a0bcbaea96c41c1d8e6f595518d7499a80cef62ee6049a324c3",
+  "arms": [
+    "noarrival",
+    "af",
+    "ba",
+    "front"
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "epoch": 40,
+  "purpose": "Post hoc matched epoch sensitivity. No selection or fitting.",
+  "sha256": {
+    "42_af.pt": "6d51c8c82562590fa5b15aad5f079e219679caa4fafdb4386f43351948b9a4f7",
+    "42_ba.pt": "87bc51e44873db81a1142fba779e20f49dfab5005aefd49c65cabfa03b03f7e1",
+    "42_front.pt": "230ae96332b696325a7cb97ee042e69f3e6086747ad9ab9054b8c65bbf9d1066",
+    "42_noarrival.pt": "e359296c64a9c50956581a31fc825629c7621c18ae70fa786aa469798cc169aa",
+    "43_af.pt": "6e0c3c0eca763c50753514292a5a3ca07fe1709ec790e428adb2a3fcfe7994da",
+    "43_ba.pt": "b4d1b743c2a9243de1804d655e76c1de7ba0a477208ead4722a93eebaf3c6651",
+    "43_front.pt": "2a64c35ae96635422acb46a59159b45897fbfdea3f514fa2539702d081ef05a7",
+    "43_noarrival.pt": "09dd162e71f4f3f1e8b6550007d49fc8686423f140f6d2103be10b7f5286067a",
+    "45_af.pt": "ad07f0bba57ca3aa4db4f9bbba95b138087a7ef7b87d397d7c8fc5c30b75c720",
+    "45_ba.pt": "76eabf99efefdd7022f13467c702c39f8c6db3325f13354d78b057e9948b359b",
+    "45_front.pt": "ba69b0550328415bf2c5418216f5973ecdcaf63323adcf7ac7e983b8d33cbd53",
+    "45_noarrival.pt": "3bd03bb3c429592ddd67fe497a310e8a5cb9df054e29b45377b26a2927064be0"
+  }
+}

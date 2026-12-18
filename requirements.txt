@@ -1,0 +1,10 @@
+# Install a PyTorch build for your CPU/GPU first (experiments: torch 2.6 on A100; local checks: torch 2.9).
+torch>=2.6
+numpy
+scipy
+matplotlib
+pillow
+# SwinUNETR / UNETR baselines only
+monai==1.5.1
+# Preprocessing raw TS-SatFire GeoTIFFs only
+rasterio

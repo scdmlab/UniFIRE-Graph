@@ -1,0 +1,181 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "epochs": 40,
+  "lr": 0.0006,
+  "validate_every": 2,
+  "version": 30,
+  "reference": "364a5abc868afca6",
+  "arms": [
+    "node",
+    "uniform",
+    "source",
+    "content",
+    "coupled"
+  ],
+  "lanes": 5,
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_node"
+    },
+    {
+      "seed": 42,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_uniform"
+    },
+    {
+      "seed": 42,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_source"
+    },
+    {
+      "seed": 42,
+      "kind": "content",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_content"
+    },
+    {
+      "seed": 42,
+      "kind": "coupled",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_coupled"
+    },
+    {
+      "seed": 43,
+      "kind": "node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_node"
+    },
+    {
+      "seed": 43,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_uniform"
+    },
+    {
+      "seed": 43,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_source"
+    },
+    {
+      "seed": 43,
+      "kind": "content",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_content"
+    },
+    {
+      "seed": 43,
+      "kind": "coupled",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_coupled"
+    },
+    {
+      "seed": 45,
+      "kind": "node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_node"
+    },
+    {
+      "seed": 45,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_uniform"
+    },
+    {
+      "seed": 45,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_source"
+    },
+    {
+      "seed": 45,
+      "kind": "content",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_content"
+    },
+    {
+      "seed": 45,
+      "kind": "coupled",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_coupled"
+    }
+  ],
+  "params": 330491,
+  "trainable": 330491,
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "universal_v8.py": "1b7b07df755378ef3933ee63989438d357692a42e6cb88d6b339feb1151defad",
+    "worker_v30.py": "fa57dc0e0b337dd4eff5d3a049a100c2c5ef067cd97d45361e9b08162fa80fab",
+    "universal_v30.py": "a17d1d37a76370cb2068b1b39470f92b8c5840defcb8be3e70d87868a59e8006"
+  },
+  "train": "Fifteen full fits from scratch. Original V8 Message 40-epoch recipe, arrival, D4, six histories, same original train and development events. Shared zero-start residual and matched parameter counts. No external weights.",
+  "hypothesis": "Does coupling predicted active-fire sources to receiver-specific relevance on near and far rings improve growth forecasts beyond the same local pathway?",
+  "target": "Primary paired difference: coupled minus node on macro positive-target FFPM across five days. Compare uniform, source, content, V8 Message and V11 Local. Report complete event, duration, lead, seed, false-alarm, composite, AF and BA sensitivity. Development only.",
+  "id": "ec2304c0205b83c5",
+  "plan_id": "ec2304c0205b83c5"
+}

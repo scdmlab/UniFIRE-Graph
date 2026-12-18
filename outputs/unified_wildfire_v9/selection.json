@@ -1,0 +1,20 @@
+{
+  "id": "6dcc8fc803f87543",
+  "kind": "focus",
+  "run_ids": [
+    "42_tune",
+    "42_focus",
+    "43_tune",
+    "43_focus",
+    "45_tune",
+    "45_focus"
+  ],
+  "checkpoints": {
+    "42_tune": "7d9b4a6ec3f00c62d19d964bd7969349ebd3aa19b0659dac8bcf6912fd238c3d",
+    "42_focus": "844e44f7eba701eefc9a4141da180b4d077785ff1d4edb6e3ce2c9c7c5a6b3bb",
+    "43_tune": "6a99a6e3aaaf2ea8ab72942c4aaa59f06121c1666f0d30c0f88ec1db6a349349",
+    "43_focus": "63b0c4df13c948e3e8dc4a6b2311160a2edda309aea689fc1ea1710756b59991",
+    "45_tune": "2a640b05bede01ea1af1131b9b33b2a8ee2697d3ab6d7041243bfbfd72d67523",
+    "45_focus": "5cb8cf851733d3b565e7d7bcda6ccaae9598300d93129ad49156fcb2be2d85c9"
+  }
+}

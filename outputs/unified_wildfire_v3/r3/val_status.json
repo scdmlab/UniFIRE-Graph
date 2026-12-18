@@ -1,0 +1,60 @@
+[
+  {
+    "name": "tang-wfv3-84c4e088b7-val-a100-0-n2kzz",
+    "phase": "Succeeded",
+    "node": "gpn-fiona-mizzou-5.rnet.missouri.edu",
+    "util": "0, 4",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED val 0",
+    "finished": 0
+  },
+  {
+    "name": "tang-wfv3-84c4e088b7-val-a100-1-mztx5",
+    "phase": "Succeeded",
+    "node": "node-2-3.sdsc.optiputer.net",
+    "util": "88, 3799",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED val 3",
+    "seconds_per_epoch": 3.35,
+    "finished": 3
+  },
+  {
+    "name": "tang-wfv3-84c4e088b7-val-a100-2-cb8x4",
+    "phase": "Succeeded",
+    "node": "node-1-1.sdsc.optiputer.net",
+    "util": "91, 3811",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED val 3",
+    "seconds_per_epoch": 3.12,
+    "finished": 3
+  },
+  {
+    "name": "tang-wfv3-84c4e088b7-val-a100-3-8fwp4",
+    "phase": "Succeeded",
+    "node": "node-1-1.sdsc.optiputer.net",
+    "util": "0, 4",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED val 0",
+    "finished": 0
+  },
+  {
+    "name": "tang-wfv3-84c4e088b7-val-general-0-k8ff5",
+    "phase": "Succeeded",
+    "node": "nautilus-it-gpu05.fullerton.edu",
+    "util": "96, 3526",
+    "gpu": "NVIDIA L4",
+    "latest": "FINISHED val 1",
+    "seconds_per_epoch": 5.47,
+    "finished": 1
+  },
+  {
+    "name": "tang-wfv3-84c4e088b7-val-general-3-4hj2g",
+    "phase": "Succeeded",
+    "node": "k8s-3090-02.clemson.edu",
+    "util": "93, 3610",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "latest": "FINISHED val 2",
+    "seconds_per_epoch": 3.86,
+    "finished": 2
+  }
+]

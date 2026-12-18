@@ -1,0 +1,125 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "tang-unified-wf-general-1-v1",
+    "namespace": "scdmlab",
+    "labels": {
+      "scdmlab/member": "tang",
+      "app.kubernetes.io/part-of": "tang-unified-wildfire",
+      "wildfire-slot": "1",
+      "wildfire-gpu": "general"
+    }
+  },
+  "spec": {
+    "backoffLimit": 2,
+    "template": {
+      "metadata": {
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-unified-wildfire",
+          "wildfire-slot": "1",
+          "wildfire-gpu": "general"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "training",
+            "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime",
+            "command": [
+              "bash",
+              "-ec",
+              "test -f /workspace/READY\npython -m pip install --disable-pip-version-check --no-deps --target /tmp/wf-deps monai==1.5.1 einops==0.8.1\nexport PYTHONPATH=/tmp/wf-deps\nexec python -u /study/unified_worker.py"
+            ],
+            "env": [
+              {
+                "name": "WILDFIRE_SLOT",
+                "value": "1"
+              },
+              {
+                "name": "NODE_NAME",
+                "valueFrom": {
+                  "fieldRef": {
+                    "fieldPath": "spec.nodeName"
+                  }
+                }
+              },
+              {
+                "name": "OMP_NUM_THREADS",
+                "value": "2"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "2",
+                "memory": "12Gi",
+                "ephemeral-storage": "8Gi",
+                "nvidia.com/gpu": "1"
+              },
+              "limits": {
+                "cpu": "2",
+                "memory": "12Gi",
+                "ephemeral-storage": "8Gi",
+                "nvidia.com/gpu": "1"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "project",
+                "mountPath": "/workspace"
+              },
+              {
+                "name": "code",
+                "mountPath": "/study",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "project",
+            "persistentVolumeClaim": {
+              "claimName": "tang-unified-wildfire-v1"
+            }
+          },
+          {
+            "name": "code",
+            "configMap": {
+              "name": "tang-unified-wf-code-v1"
+            }
+          }
+        ],
+        "affinity": {
+          "nodeAffinity": {
+            "requiredDuringSchedulingIgnoredDuringExecution": {
+              "nodeSelectorTerms": [
+                {
+                  "matchExpressions": [
+                    {
+                      "key": "nvidia.com/gpu.product",
+                      "operator": "In",
+                      "values": [
+                        "NVIDIA-A10",
+                        "NVIDIA-GeForce-RTX-3090",
+                        "NVIDIA-GeForce-RTX-4090",
+                        "NVIDIA-L4",
+                        "NVIDIA-L40",
+                        "NVIDIA-L40S",
+                        "NVIDIA-RTX-A5000",
+                        "NVIDIA-RTX-5000-Ada-Generation"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

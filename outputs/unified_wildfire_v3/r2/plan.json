@@ -1,0 +1,102 @@
+{
+  "round": "r2",
+  "rows": [
+    {
+      "kind": "flux_self",
+      "seed": 42,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_flux_self_bce_dice_arrival_d4"
+    },
+    {
+      "kind": "flux_short",
+      "seed": 42,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_flux_short_bce_dice_arrival_d4"
+    },
+    {
+      "kind": "flux_wide",
+      "seed": 42,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_flux_wide_bce_dice_arrival_d4"
+    },
+    {
+      "kind": "flux_self",
+      "seed": 43,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_flux_self_bce_dice_arrival_d4"
+    },
+    {
+      "kind": "flux_short",
+      "seed": 43,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_flux_short_bce_dice_arrival_d4"
+    },
+    {
+      "kind": "flux_wide",
+      "seed": 43,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_flux_wide_bce_dice_arrival_d4"
+    },
+    {
+      "kind": "flux_self",
+      "seed": 45,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_flux_self_bce_dice_arrival_d4"
+    },
+    {
+      "kind": "flux_short",
+      "seed": 45,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_flux_short_bce_dice_arrival_d4"
+    },
+    {
+      "kind": "flux_wide",
+      "seed": 45,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_flux_wide_bce_dice_arrival_d4"
+    }
+  ],
+  "hashes": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "worker_v3.py": "34bb50d9035e0f6c7c28bff7781fac2e3ae6075f7c7ff9063c54ffe7e4f16843",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "metrics_v3.py": "9ad934523d8887e7992285a19eef708661796d023311171b37645cacd8602b3d",
+    "flux_v3.py": "338401fa859880f9381f20a0b816c47bd671e4ab013f709c5b36c2be2eacbbea",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852"
+  },
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "control": "flux_self",
+  "models": [
+    "flux_self",
+    "flux_short",
+    "flux_wide"
+  ],
+  "target": {
+    "three_task_gain": 0.01,
+    "positive_seeds": 2,
+    "positive_truth_gain": 0.005,
+    "min_empty_zero_gain": 0.0,
+    "validation_confirmation": "matched three seeds, then lock before test"
+  },
+  "id": "0ade7c2fa11dbee2"
+}

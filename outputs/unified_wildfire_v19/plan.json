@@ -1,0 +1,234 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "reference": "364a5abc868afca6",
+  "initial": {
+    "42": {
+      "path": "/workspace/study-v8/364a5abc868afca6/runs/42_message/best.pt",
+      "run_id": "42_message",
+      "sha256": "63a6a215005bf13c31ce9a337966f417c0e33064b8031e9c7f51bb6aa26b3707",
+      "epoch": 38
+    },
+    "43": {
+      "path": "/workspace/study-v8/364a5abc868afca6/runs/43_message/best.pt",
+      "run_id": "43_message",
+      "sha256": "204ce606535feb7713292a68a3aafc926624e4e3ed3d9edc39c0012e5cfd9b60",
+      "epoch": 30
+    },
+    "45": {
+      "path": "/workspace/study-v8/364a5abc868afca6/runs/45_message/best.pt",
+      "run_id": "45_message",
+      "sha256": "56b53f238816e0f57c1f4c1030a0b5c6c308570fd38407c5a4093c7b16347e59",
+      "epoch": 38
+    }
+  },
+  "validate_every": 2,
+  "arms": [
+    "node",
+    "uniform",
+    "cold",
+    "similar",
+    "matched",
+    "swap"
+  ],
+  "frozen_channels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "epochs": 12,
+  "lr": 0.0015,
+  "train": "Freeze V8 Message. Learn only a zero-initialized residual to the 24 latent AF channels before the V8 AF classifier block. Preserve all raw image channels and return the original V8 BA and forecasts including its original internal AF input. Two fixed spatial stencils with 8 senders at dilation 1 and 3 separately summarize day and night I4 and I4 minus I5. Node uses self values, uniform excludes self and averages valid senders. The 2x2 design switches on a low heat sender weight, a receiver-sender I5 similarity weight, or both. Swap exchanges only day/night heat weights in matched. Same projections and BCE-Dice plus arrival protocol, with zero arrival gradient to the AF residual.",
+  "hypothesis": "V13's joint logit update did not improve AF. Isolating AF may permit a cleaner assessment of background context. A cool neighbor with similar I5 on the same acquisition may be a more informative I4 background than a neighbor selected using the other acquisition or a uniform average. Surface differences, saturation and invalid observations may undermine this assumption.",
+  "target": "Validation only. Primary AF contrast matched minus uniform, then matched minus swapped acquisition weight and node. Compute heat and I5 main effects and interaction, precision, recall, pooled scores and sensitivity to each fire, seed and input length. Require improvements over V8 and V11, positive across seeds, most lengths including ten days and robust to omitting any single fire before considering this a transferable candidate. No change to BA or D1-D5 counts. Treat a node gain alone as head adaptation, not evidence for the new graph.",
+  "version": 19,
+  "params": 329819,
+  "trainable": 1848,
+  "lanes": 4,
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "node",
+      "run_id": "42_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "uniform",
+      "run_id": "42_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "cold",
+      "run_id": "42_cold",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "similar",
+      "run_id": "42_similar",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "matched",
+      "run_id": "42_matched",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "swap",
+      "run_id": "42_swap",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "node",
+      "run_id": "43_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "uniform",
+      "run_id": "43_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "cold",
+      "run_id": "43_cold",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "similar",
+      "run_id": "43_similar",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "matched",
+      "run_id": "43_matched",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "swap",
+      "run_id": "43_swap",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "node",
+      "run_id": "45_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "uniform",
+      "run_id": "45_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "cold",
+      "run_id": "45_cold",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "similar",
+      "run_id": "45_similar",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "matched",
+      "run_id": "45_matched",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "swap",
+      "run_id": "45_swap",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    }
+  ],
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "universal_v8.py": "1b7b07df755378ef3933ee63989438d357692a42e6cb88d6b339feb1151defad",
+    "worker_v19.py": "e41a1afa06759700729d105bc96809d1557fff3a859874cd988705d7d477ef25",
+    "universal_v19.py": "0f6cf7ef3ebd0a6811decc1678cee9585b914080760ce862cc82555bb4a5a9fa"
+  },
+  "id": "e2813e99a3d9b2a7",
+  "plan_id": "e2813e99a3d9b2a7"
+}

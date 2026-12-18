@@ -1,0 +1,7 @@
+{
+  "source": "flux_v3.py",
+  "models": ["flux_self", "flux_short", "flux_wide"],
+  "base": "bce_dice",
+  "physics": "arrival",
+  "aug": "d4"
+}

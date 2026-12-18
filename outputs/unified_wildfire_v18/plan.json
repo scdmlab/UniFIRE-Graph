@@ -1,0 +1,231 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "reference": "364a5abc868afca6",
+  "initial": {
+    "42": {
+      "path": "/workspace/study-v8/364a5abc868afca6/runs/42_message/best.pt",
+      "run_id": "42_message",
+      "sha256": "63a6a215005bf13c31ce9a337966f417c0e33064b8031e9c7f51bb6aa26b3707",
+      "epoch": 38
+    },
+    "43": {
+      "path": "/workspace/study-v8/364a5abc868afca6/runs/43_message/best.pt",
+      "run_id": "43_message",
+      "sha256": "204ce606535feb7713292a68a3aafc926624e4e3ed3d9edc39c0012e5cfd9b60",
+      "epoch": 30
+    },
+    "45": {
+      "path": "/workspace/study-v8/364a5abc868afca6/runs/45_message/best.pt",
+      "run_id": "45_message",
+      "sha256": "56b53f238816e0f57c1f4c1030a0b5c6c308570fd38407c5a4093c7b16347e59",
+      "epoch": 38
+    }
+  },
+  "validate_every": 2,
+  "arms": [
+    "node",
+    "uniform",
+    "burn",
+    "update",
+    "absorb",
+    "both"
+  ],
+  "frozen_channels": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 12,
+  "lr": 0.0015,
+  "train": "V17 front feature residual, frozen V8 AF, BA and D1. Factorial 2x2. Keep distance plus the negative 1.5 times destination burned fraction score. Vary fixed vs forecast-updated occupancy and conserving vs absorbing messages. The absorption factor is the receiving patch's mean remaining support. Pixel-level forecast support before each step is initialized from current BA and multiplied only by complements of preceding frozen V8 increments. Reuse exactly the same inputs, loss, checkpoint rule and head in all arms.",
+  "hypothesis": "V17's useful spatial contrast is predicted BA, not extra terrain weights. Normalized propagation can continue redistributing activation through exhausted patches. Does absorbing messages or updating occupancy reduce repeated propagation and improve positive D2-D5 beyond the static BA penalty?",
+  "target": "Primary mechanistic contrasts on positive D2-D5 are absorb minus burn, update minus burn and their interaction, with node and uniform controls. Seek seed- and fire-consistent gains while checking the single zero-growth fire separately. Compare AF/BA/D1 invariance and paired six-length/ten-day results to V8 and V11. Prior frozen increments are scores, not calibrated hazards. All validation only.",
+  "version": 18,
+  "params": 329603,
+  "trainable": 1632,
+  "lanes": 6,
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "node",
+      "run_id": "42_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "uniform",
+      "run_id": "42_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "burn",
+      "run_id": "42_burn",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "update",
+      "run_id": "42_update",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "absorb",
+      "run_id": "42_absorb",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "both",
+      "run_id": "42_both",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "node",
+      "run_id": "43_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "uniform",
+      "run_id": "43_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "burn",
+      "run_id": "43_burn",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "update",
+      "run_id": "43_update",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "absorb",
+      "run_id": "43_absorb",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "both",
+      "run_id": "43_both",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "node",
+      "run_id": "45_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "uniform",
+      "run_id": "45_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "burn",
+      "run_id": "45_burn",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "update",
+      "run_id": "45_update",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "absorb",
+      "run_id": "45_absorb",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "both",
+      "run_id": "45_both",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    }
+  ],
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "universal_v8.py": "1b7b07df755378ef3933ee63989438d357692a42e6cb88d6b339feb1151defad",
+    "worker_v18.py": "6d14847f69278fefcccee38820e5c0c822f69f373d26f471f019f43ad993e162",
+    "universal_v18.py": "bedabb194653472b1f5b3b6ef81eff02e01a228eb182e6176606251c59d1168b"
+  },
+  "id": "37704b4b2b1199de",
+  "plan_id": "37704b4b2b1199de"
+}

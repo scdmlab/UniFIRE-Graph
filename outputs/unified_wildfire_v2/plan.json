@@ -1,0 +1,785 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "main_holdout.py": "120253fc58997b59a394717aa19cf52901f7dcc184d44083fea509aa0dece863",
+    "holdout_grid_areas.json": "55f2cbf0b685c6afecffc865d872e1ab561ff42f1d60765aaee567f5ca7157a8",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852"
+  },
+  "rows": [
+    {
+      "run_id": "42_v2_rollout_bce_dice_none_raw",
+      "kind": "v2_rollout",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_rollout_bce_dice_none_raw",
+      "kind": "v2_rollout",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_rollout_bce_dice_none_raw",
+      "kind": "v2_rollout",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_coupled_bce_dice_none_raw",
+      "kind": "v2_coupled",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_coupled_bce_dice_none_raw",
+      "kind": "v2_coupled",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_coupled_bce_dice_none_raw",
+      "kind": "v2_coupled",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_graph_bce_dice_none_raw",
+      "kind": "v2_graph",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_graph_bce_dice_none_raw",
+      "kind": "v2_graph",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_graph_bce_dice_none_raw",
+      "kind": "v2_graph",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_plain_bce_dice_none_raw",
+      "kind": "v2_plain",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_plain_bce_dice_none_raw",
+      "kind": "v2_plain",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_plain_bce_dice_none_raw",
+      "kind": "v2_plain",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_rollout_bce_dice_arrival_raw",
+      "kind": "v2_rollout",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_rollout_bce_dice_arrival_raw",
+      "kind": "v2_rollout",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_rollout_bce_dice_arrival_raw",
+      "kind": "v2_rollout",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_coupled_bce_dice_arrival_raw",
+      "kind": "v2_coupled",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_coupled_bce_dice_arrival_raw",
+      "kind": "v2_coupled",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_coupled_bce_dice_arrival_raw",
+      "kind": "v2_coupled",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_graph_bce_dice_arrival_raw",
+      "kind": "v2_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_graph_bce_dice_arrival_raw",
+      "kind": "v2_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_graph_bce_dice_arrival_raw",
+      "kind": "v2_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_plain_bce_dice_arrival_raw",
+      "kind": "v2_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_plain_bce_dice_arrival_raw",
+      "kind": "v2_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_plain_bce_dice_arrival_raw",
+      "kind": "v2_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_graph_bce_dice_arrival_raw",
+      "kind": "graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_graph_bce_dice_arrival_raw",
+      "kind": "graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_graph_bce_dice_arrival_raw",
+      "kind": "graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_rollout_macro_dice_none_raw",
+      "kind": "v2_rollout",
+      "base": "macro_dice",
+      "physics": "none",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_rollout_macro_dice_none_raw",
+      "kind": "v2_rollout",
+      "base": "macro_dice",
+      "physics": "none",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_rollout_macro_dice_none_raw",
+      "kind": "v2_rollout",
+      "base": "macro_dice",
+      "physics": "none",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_coupled_macro_dice_none_raw",
+      "kind": "v2_coupled",
+      "base": "macro_dice",
+      "physics": "none",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_coupled_macro_dice_none_raw",
+      "kind": "v2_coupled",
+      "base": "macro_dice",
+      "physics": "none",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_coupled_macro_dice_none_raw",
+      "kind": "v2_coupled",
+      "base": "macro_dice",
+      "physics": "none",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_graph_macro_dice_none_raw",
+      "kind": "v2_graph",
+      "base": "macro_dice",
+      "physics": "none",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_graph_macro_dice_none_raw",
+      "kind": "v2_graph",
+      "base": "macro_dice",
+      "physics": "none",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_graph_macro_dice_none_raw",
+      "kind": "v2_graph",
+      "base": "macro_dice",
+      "physics": "none",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_graph_macro_dice_none_raw",
+      "kind": "graph",
+      "base": "macro_dice",
+      "physics": "none",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_graph_macro_dice_none_raw",
+      "kind": "graph",
+      "base": "macro_dice",
+      "physics": "none",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_graph_macro_dice_none_raw",
+      "kind": "graph",
+      "base": "macro_dice",
+      "physics": "none",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_rollout_macro_dice_arrival_raw",
+      "kind": "v2_rollout",
+      "base": "macro_dice",
+      "physics": "arrival",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_rollout_macro_dice_arrival_raw",
+      "kind": "v2_rollout",
+      "base": "macro_dice",
+      "physics": "arrival",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_rollout_macro_dice_arrival_raw",
+      "kind": "v2_rollout",
+      "base": "macro_dice",
+      "physics": "arrival",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_coupled_macro_dice_arrival_raw",
+      "kind": "v2_coupled",
+      "base": "macro_dice",
+      "physics": "arrival",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_coupled_macro_dice_arrival_raw",
+      "kind": "v2_coupled",
+      "base": "macro_dice",
+      "physics": "arrival",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_coupled_macro_dice_arrival_raw",
+      "kind": "v2_coupled",
+      "base": "macro_dice",
+      "physics": "arrival",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_graph_macro_dice_arrival_raw",
+      "kind": "v2_graph",
+      "base": "macro_dice",
+      "physics": "arrival",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_graph_macro_dice_arrival_raw",
+      "kind": "v2_graph",
+      "base": "macro_dice",
+      "physics": "arrival",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_graph_macro_dice_arrival_raw",
+      "kind": "v2_graph",
+      "base": "macro_dice",
+      "physics": "arrival",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_graph_macro_dice_arrival_raw",
+      "kind": "graph",
+      "base": "macro_dice",
+      "physics": "arrival",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_graph_macro_dice_arrival_raw",
+      "kind": "graph",
+      "base": "macro_dice",
+      "physics": "arrival",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_graph_macro_dice_arrival_raw",
+      "kind": "graph",
+      "base": "macro_dice",
+      "physics": "arrival",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_rollout_late_tversky_none_raw",
+      "kind": "v2_rollout",
+      "base": "late_tversky",
+      "physics": "none",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_rollout_late_tversky_none_raw",
+      "kind": "v2_rollout",
+      "base": "late_tversky",
+      "physics": "none",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_rollout_late_tversky_none_raw",
+      "kind": "v2_rollout",
+      "base": "late_tversky",
+      "physics": "none",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_coupled_late_tversky_none_raw",
+      "kind": "v2_coupled",
+      "base": "late_tversky",
+      "physics": "none",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_coupled_late_tversky_none_raw",
+      "kind": "v2_coupled",
+      "base": "late_tversky",
+      "physics": "none",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_coupled_late_tversky_none_raw",
+      "kind": "v2_coupled",
+      "base": "late_tversky",
+      "physics": "none",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_graph_late_tversky_none_raw",
+      "kind": "v2_graph",
+      "base": "late_tversky",
+      "physics": "none",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_graph_late_tversky_none_raw",
+      "kind": "v2_graph",
+      "base": "late_tversky",
+      "physics": "none",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_graph_late_tversky_none_raw",
+      "kind": "v2_graph",
+      "base": "late_tversky",
+      "physics": "none",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_rollout_late_tversky_arrival_raw",
+      "kind": "v2_rollout",
+      "base": "late_tversky",
+      "physics": "arrival",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_rollout_late_tversky_arrival_raw",
+      "kind": "v2_rollout",
+      "base": "late_tversky",
+      "physics": "arrival",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_rollout_late_tversky_arrival_raw",
+      "kind": "v2_rollout",
+      "base": "late_tversky",
+      "physics": "arrival",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_coupled_late_tversky_arrival_raw",
+      "kind": "v2_coupled",
+      "base": "late_tversky",
+      "physics": "arrival",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_coupled_late_tversky_arrival_raw",
+      "kind": "v2_coupled",
+      "base": "late_tversky",
+      "physics": "arrival",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_coupled_late_tversky_arrival_raw",
+      "kind": "v2_coupled",
+      "base": "late_tversky",
+      "physics": "arrival",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_graph_late_tversky_arrival_raw",
+      "kind": "v2_graph",
+      "base": "late_tversky",
+      "physics": "arrival",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_graph_late_tversky_arrival_raw",
+      "kind": "v2_graph",
+      "base": "late_tversky",
+      "physics": "arrival",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_graph_late_tversky_arrival_raw",
+      "kind": "v2_graph",
+      "base": "late_tversky",
+      "physics": "arrival",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_rollout_bce_dice_both_raw",
+      "kind": "v2_rollout",
+      "base": "bce_dice",
+      "physics": "both",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_rollout_bce_dice_both_raw",
+      "kind": "v2_rollout",
+      "base": "bce_dice",
+      "physics": "both",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_rollout_bce_dice_both_raw",
+      "kind": "v2_rollout",
+      "base": "bce_dice",
+      "physics": "both",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_coupled_bce_dice_both_raw",
+      "kind": "v2_coupled",
+      "base": "bce_dice",
+      "physics": "both",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_coupled_bce_dice_both_raw",
+      "kind": "v2_coupled",
+      "base": "bce_dice",
+      "physics": "both",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_coupled_bce_dice_both_raw",
+      "kind": "v2_coupled",
+      "base": "bce_dice",
+      "physics": "both",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_graph_bce_dice_both_raw",
+      "kind": "v2_graph",
+      "base": "bce_dice",
+      "physics": "both",
+      "seed": 42,
+      "aug": "raw"
+    },
+    {
+      "run_id": "43_v2_graph_bce_dice_both_raw",
+      "kind": "v2_graph",
+      "base": "bce_dice",
+      "physics": "both",
+      "seed": 43,
+      "aug": "raw"
+    },
+    {
+      "run_id": "45_v2_graph_bce_dice_both_raw",
+      "kind": "v2_graph",
+      "base": "bce_dice",
+      "physics": "both",
+      "seed": 45,
+      "aug": "raw"
+    },
+    {
+      "run_id": "42_v2_rollout_bce_dice_none_d4",
+      "kind": "v2_rollout",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 42,
+      "aug": "d4"
+    },
+    {
+      "run_id": "43_v2_rollout_bce_dice_none_d4",
+      "kind": "v2_rollout",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 43,
+      "aug": "d4"
+    },
+    {
+      "run_id": "45_v2_rollout_bce_dice_none_d4",
+      "kind": "v2_rollout",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 45,
+      "aug": "d4"
+    },
+    {
+      "run_id": "42_v2_coupled_bce_dice_none_d4",
+      "kind": "v2_coupled",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 42,
+      "aug": "d4"
+    },
+    {
+      "run_id": "43_v2_coupled_bce_dice_none_d4",
+      "kind": "v2_coupled",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 43,
+      "aug": "d4"
+    },
+    {
+      "run_id": "45_v2_coupled_bce_dice_none_d4",
+      "kind": "v2_coupled",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 45,
+      "aug": "d4"
+    },
+    {
+      "run_id": "42_v2_graph_bce_dice_none_d4",
+      "kind": "v2_graph",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 42,
+      "aug": "d4"
+    },
+    {
+      "run_id": "43_v2_graph_bce_dice_none_d4",
+      "kind": "v2_graph",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 43,
+      "aug": "d4"
+    },
+    {
+      "run_id": "45_v2_graph_bce_dice_none_d4",
+      "kind": "v2_graph",
+      "base": "bce_dice",
+      "physics": "none",
+      "seed": 45,
+      "aug": "d4"
+    },
+    {
+      "run_id": "42_v2_rollout_bce_dice_arrival_d4",
+      "kind": "v2_rollout",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 42,
+      "aug": "d4"
+    },
+    {
+      "run_id": "43_v2_rollout_bce_dice_arrival_d4",
+      "kind": "v2_rollout",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 43,
+      "aug": "d4"
+    },
+    {
+      "run_id": "45_v2_rollout_bce_dice_arrival_d4",
+      "kind": "v2_rollout",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 45,
+      "aug": "d4"
+    },
+    {
+      "run_id": "42_v2_coupled_bce_dice_arrival_d4",
+      "kind": "v2_coupled",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 42,
+      "aug": "d4"
+    },
+    {
+      "run_id": "43_v2_coupled_bce_dice_arrival_d4",
+      "kind": "v2_coupled",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 43,
+      "aug": "d4"
+    },
+    {
+      "run_id": "45_v2_coupled_bce_dice_arrival_d4",
+      "kind": "v2_coupled",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 45,
+      "aug": "d4"
+    },
+    {
+      "run_id": "42_v2_graph_bce_dice_arrival_d4",
+      "kind": "v2_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 42,
+      "aug": "d4"
+    },
+    {
+      "run_id": "43_v2_graph_bce_dice_arrival_d4",
+      "kind": "v2_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 43,
+      "aug": "d4"
+    },
+    {
+      "run_id": "45_v2_graph_bce_dice_arrival_d4",
+      "kind": "v2_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "seed": 45,
+      "aug": "d4"
+    }
+  ],
+  "selection": "Maximize mean validation three-task IoU across seeds per architecture. Primary = top validation recipe of v2_graph, v2_coupled, v2_rollout. Include matched none/arrival and, if available, both, matched V2 heads and new self-only control with bce_dice raw, and best augmented variant. Tie-break lexicographically. Fixed threshold 0.5.",
+  "plan_id": "2f79f115b2d4edba"
+}

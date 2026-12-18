@@ -1,0 +1,37 @@
+{
+  "id": "d59248279e525f23",
+  "kind": "range",
+  "ranking": [
+    "range",
+    "fused",
+    "scar"
+  ],
+  "run_ids": [
+    "42_extend",
+    "42_align",
+    "42_local",
+    "42_range",
+    "43_extend",
+    "43_align",
+    "43_local",
+    "43_range",
+    "45_extend",
+    "45_align",
+    "45_local",
+    "45_range"
+  ],
+  "checkpoints": {
+    "42_extend": "439d0e92068bee86d5fe1ca4261dff593397b70d57d447452c4767202cd03960",
+    "42_align": "f7899fad5b0579eeb99f1a9ff6f84ed161f042dc8d1fa4d268df5a1ab980e76e",
+    "42_local": "101246a74c96d7d1d7d7e005fb5ec157ab7dff5d9d6215cb8053dac61fb9138a",
+    "42_range": "9c1d6af8c5660cb5eb01e8e9fee82995febc8239a7afd550af1addda11ce3d64",
+    "43_extend": "9cb5004c02baa87d8fd82c69fb00cf89530579e5c041c71259cd1abf35436ee6",
+    "43_align": "29adc4fb9dfa946223988d922c28208fe58d83fb714113c9fa2c70197044386a",
+    "43_local": "1bd993d0112d19ede316efa8e59895a010f2dcd4607e50ed1cb0bddc29e7835b",
+    "43_range": "982a7898122a4260bffd5008e72209850243674d433d68682e703b3e46e562a4",
+    "45_extend": "0fe22496772c6b2d7166243908f98b63971b36a7267ec42d98efc21f07df2f4d",
+    "45_align": "ce7ade83ce48896ecddbf25402db84027b7e494c383e5f0c8b2915bbdddb268e",
+    "45_local": "389c1cf0289ffcd9f463901aee28160132dd05cf7000e3b2a3bb2cf5356c29f0",
+    "45_range": "614f2a05b465269865b64d1c0faeec4049e0ed5caaa8212d70ba6c350918adac"
+  }
+}

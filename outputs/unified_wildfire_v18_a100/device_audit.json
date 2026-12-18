@@ -1,0 +1,17 @@
+{
+  "protocol": "37704b4b2b1199de",
+  "original": "unified_wildfire_v18",
+  "rerun_ids": [
+    "42_absorb",
+    "42_both",
+    "43_absorb",
+    "45_burn"
+  ],
+  "frozen_triplets_different": [
+    89,
+    117,
+    83
+  ],
+  "retained_runs": 14,
+  "criterion": "Every 3090 run is replaced in full, before ranking."
+}

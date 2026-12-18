@@ -1,0 +1,13 @@
+{
+  "id": "7ca415e1b5127cec",
+  "ids": [
+    "42_asym_self_bce_dice_arrival_d4",
+    "42_asym_time_bce_dice_arrival_d4",
+    "43_asym_self_bce_dice_arrival_d4",
+    "43_asym_time_bce_dice_arrival_d4",
+    "45_asym_self_bce_dice_arrival_d4",
+    "45_asym_time_bce_dice_arrival_d4"
+  ],
+  "model": "asym_time",
+  "met": false
+}

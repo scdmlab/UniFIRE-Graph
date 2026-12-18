@@ -1,0 +1,20 @@
+{
+  "id": "364a5abc868afca6",
+  "kind": "message",
+  "run_ids": [
+    "42_point",
+    "42_message",
+    "43_point",
+    "43_message",
+    "45_point",
+    "45_message"
+  ],
+  "checkpoints": {
+    "42_point": "82675a9a9b63a3f2e1929d3cb5f91cab01496d3a465cc46e328581ac3cedbce1",
+    "42_message": "63a6a215005bf13c31ce9a337966f417c0e33064b8031e9c7f51bb6aa26b3707",
+    "43_point": "44bbb0ba7ca5901b97f387a4e491b368c505bdd0159039dfabb942eed2778148",
+    "43_message": "204ce606535feb7713292a68a3aafc926624e4e3ed3d9edc39c0012e5cfd9b60",
+    "45_point": "e35eb188a9dc55f1ef2f299a1c09b0ce20149e30e9070a7d26c039372d079114",
+    "45_message": "56b53f238816e0f57c1f4c1030a0b5c6c308570fd38407c5a4093c7b16347e59"
+  }
+}

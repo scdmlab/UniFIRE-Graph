@@ -1,0 +1,96 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "lr": 0.0006,
+  "validate_every": 2,
+  "epochs": 40,
+  "reference": "e808e98cf344cbd2",
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_point"
+    },
+    {
+      "seed": 42,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_message"
+    },
+    {
+      "seed": 43,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_point"
+    },
+    {
+      "seed": 43,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_message"
+    },
+    {
+      "seed": 45,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_point"
+    },
+    {
+      "seed": 45,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_message"
+    }
+  ],
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "worker_v8.py": "28e52713f7b25821173caf806ba9a9ec7c74c1915e4d6286b974d29fb0644e6e",
+    "universal_v8.py": "1b7b07df755378ef3933ee63989438d357692a42e6cb88d6b339feb1151defad"
+  },
+  "train": "Train from scratch with identical V6 initialization and schedule. Add a learned daily feature branch at 1/4 scale. The point arm retains V6 Space, with no additional cross-node messages.",
+  "target": "Only test if the message arm exceeds V6 Space on ten days, the six-window mean and at least four durations and exceeds the point arm on six-window mean. One validation checkpoint per seed maximizing 0.75 * mean + 0.25 * 10-day. No test-based reselection.",
+  "id": "364a5abc868afca6",
+  "plan_id": "364a5abc868afca6"
+}

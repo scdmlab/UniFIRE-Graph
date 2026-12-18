@@ -1,0 +1,7 @@
+{
+  "source": "advance_v3.py",
+  "models": ["advance_self", "advance_near", "advance_far"],
+  "base": "bce_dice",
+  "physics": "arrival",
+  "aug": "d4"
+}

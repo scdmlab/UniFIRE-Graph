@@ -1,0 +1,160 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "tang-ts3d-3ecf5e0aa7-7-gpu",
+    "labels": {
+      "scdmlab/member": "tang",
+      "app.kubernetes.io/part-of": "tang-wildfire-ts3d",
+      "study": "3ecf5e0aa7b3fe5c",
+      "phase": "paired",
+      "lane": "7",
+      "pool": "general"
+    },
+    "namespace": "scdmlab"
+  },
+  "spec": {
+    "backoffLimit": 1,
+    "template": {
+      "metadata": {
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-ts3d",
+          "study": "3ecf5e0aa7b3fe5c",
+          "phase": "paired",
+          "lane": "7",
+          "pool": "general"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "training",
+            "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime",
+            "command": [
+              "python",
+              "-u",
+              "-B",
+              "/study/worker_ts3d.py"
+            ],
+            "env": [
+              {
+                "name": "NODE_NAME",
+                "valueFrom": {
+                  "fieldRef": {
+                    "fieldPath": "spec.nodeName"
+                  }
+                }
+              },
+              {
+                "name": "OMP_NUM_THREADS",
+                "value": "1"
+              },
+              {
+                "name": "LANE",
+                "value": "7"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "nvidia.com/gpu": "1",
+                "memory": "12Gi",
+                "ephemeral-storage": "2Gi",
+                "cpu": "1"
+              },
+              "requests": {
+                "nvidia.com/gpu": "1",
+                "memory": "12Gi",
+                "ephemeral-storage": "2Gi",
+                "cpu": "1"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "project",
+                "mountPath": "/workspace"
+              },
+              {
+                "name": "code",
+                "mountPath": "/study",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "project",
+            "persistentVolumeClaim": {
+              "claimName": "tang-unified-wildfire-v1"
+            }
+          },
+          {
+            "name": "code",
+            "configMap": {
+              "name": "tang-ts3d-3ecf5e0aa7"
+            }
+          }
+        ],
+        "affinity": {
+          "nodeAffinity": {
+            "requiredDuringSchedulingIgnoredDuringExecution": {
+              "nodeSelectorTerms": [
+                {
+                  "matchExpressions": [
+                    {
+                      "key": "nvidia.com/gpu.product",
+                      "operator": "In",
+                      "values": [
+                        "NVIDIA-A10",
+                        "NVIDIA-GeForce-RTX-3090",
+                        "NVIDIA-GeForce-RTX-4090",
+                        "NVIDIA-L4",
+                        "NVIDIA-L40",
+                        "NVIDIA-L40S",
+                        "NVIDIA-RTX-A5000",
+                        "NVIDIA-RTX-5000-Ada-Generation",
+                        "NVIDIA-RTX-A6000",
+                        "NVIDIA-A40"
+                      ]
+                    },
+                    {
+                      "key": "kubernetes.io/hostname",
+                      "operator": "NotIn",
+                      "values": [
+                        "gp-engine.hpc.okstate.edu",
+                        "ren-gp-argo-01.madren.org"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "preferredDuringSchedulingIgnoredDuringExecution": [
+              {
+                "weight": 95,
+                "preference": {
+                  "matchExpressions": [
+                    {
+                      "key": "nvidia.com/gpu.product",
+                      "operator": "In",
+                      "values": [
+                        "NVIDIA-GeForce-RTX-4090",
+                        "NVIDIA-L40S",
+                        "NVIDIA-L40"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "ttlSecondsAfterFinished": 43200,
+    "activeDeadlineSeconds": 43200
+  }
+}

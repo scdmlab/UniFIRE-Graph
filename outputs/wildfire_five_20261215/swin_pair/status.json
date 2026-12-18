@@ -1,0 +1,50 @@
+{
+  "id": "d353c3d8833d329e",
+  "at": "2026-12-16T04:02:14.419885+00:00",
+  "local": false,
+  "complete": true,
+  "fits": 120,
+  "target": 120,
+  "new": 0,
+  "received": 720,
+  "expected": 720,
+  "systems": 2,
+  "oof": 2,
+  "val": 2,
+  "awaiting": [],
+  "counts": {
+    "Succeeded": 2
+  },
+  "devices": {},
+  "seconds": 77208.87,
+  "gpu_fits": {
+    "NVIDIA A100-PCIE-40GB": 56,
+    "NVIDIA A100-SXM4-80GB": 64
+  },
+  "pods": [
+    {
+      "pod": "tang-wf-swinpair-20261215-d353c3d883-5-zl5b2",
+      "lane": "5",
+      "phase": "Succeeded",
+      "reason": "",
+      "last": "FINISHED 5 skipped []",
+      "errors": [],
+      "done": 56,
+      "pool": "a100",
+      "assigned": true,
+      "gpu": "GPU NVIDIA A100-PCIE-40GB 2.6.0+cu124 d353c3d8833d329e"
+    },
+    {
+      "pod": "tang-wf-swinpair-20261215-d353c3d883-7-pv4tr",
+      "lane": "7",
+      "phase": "Succeeded",
+      "reason": "",
+      "last": "FINISHED 7 skipped []",
+      "errors": [],
+      "done": 64,
+      "pool": "a100",
+      "assigned": true,
+      "gpu": "GPU NVIDIA A100-SXM4-80GB 2.6.0+cu124 d353c3d8833d329e"
+    }
+  ]
+}

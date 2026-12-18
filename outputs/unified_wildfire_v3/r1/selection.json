@@ -1,0 +1,13 @@
+{
+  "id": "35479bd2ed913efd",
+  "ids": [
+    "42_prop_self_bce_dice_arrival_d4",
+    "42_prop_temporal_bce_dice_arrival_d4",
+    "43_prop_self_bce_dice_arrival_d4",
+    "43_prop_temporal_bce_dice_arrival_d4",
+    "45_prop_self_bce_dice_arrival_d4",
+    "45_prop_temporal_bce_dice_arrival_d4"
+  ],
+  "model": "prop_temporal",
+  "met": false
+}

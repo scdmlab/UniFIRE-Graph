@@ -1,0 +1,30 @@
+{
+  "seed": 1001,
+  "sha256": "876f9ae536d142b16cf1f139547ca16daff2ebcda82113cb43982fb19c423592",
+  "counts": {
+    "center": 327971,
+    "point": 327971,
+    "uniform": 327971,
+    "terrain": 327971,
+    "thermal": 327971,
+    "self_point": 327971,
+    "self_message": 327971,
+    "noarrival": 327971,
+    "stop_ba": 327971,
+    "af": 306261,
+    "ba": 306261,
+    "front": 327971
+  },
+  "separate": 940493,
+  "torch": "2.9.0+cu128",
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "checks": "PASS",
+  "device": "cpu"
+}

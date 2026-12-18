@@ -1,0 +1,269 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "epochs": 40,
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "lr": 0.0006,
+  "validate_every": 2,
+  "reference": "e808e98cf344cbd2",
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "baselines_review.py": "509befcba2913e35c8b9381a677a954727267a673b8d2426de82eba5c560ca9b",
+    "controls_review.py": "df56b29b6cb64ac444606fc5245942ce9339a25539f5e03ecb19f8bf184122e2",
+    "worker_review.py": "673fc5156b764ce205ee611148e4d62e40c0ac0bd5f344c33624c941d7f642b9"
+  },
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "swinunetr",
+      "run_id": "42_swinunetr",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "arrival"
+    },
+    {
+      "seed": 43,
+      "kind": "swinunetr",
+      "run_id": "43_swinunetr",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "arrival"
+    },
+    {
+      "seed": 45,
+      "kind": "swinunetr",
+      "run_id": "45_swinunetr",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "arrival"
+    },
+    {
+      "seed": 42,
+      "kind": "noarrival",
+      "run_id": "42_noarrival",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "none"
+    },
+    {
+      "seed": 43,
+      "kind": "noarrival",
+      "run_id": "43_noarrival",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "none"
+    },
+    {
+      "seed": 45,
+      "kind": "noarrival",
+      "run_id": "45_noarrival",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "none"
+    },
+    {
+      "seed": 42,
+      "kind": "convlstm",
+      "run_id": "42_convlstm",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "arrival"
+    },
+    {
+      "seed": 43,
+      "kind": "convlstm",
+      "run_id": "43_convlstm",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "arrival"
+    },
+    {
+      "seed": 45,
+      "kind": "convlstm",
+      "run_id": "45_convlstm",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "arrival"
+    },
+    {
+      "seed": 42,
+      "kind": "conv",
+      "run_id": "42_conv",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "arrival"
+    },
+    {
+      "seed": 43,
+      "kind": "conv",
+      "run_id": "43_conv",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "arrival"
+    },
+    {
+      "seed": 45,
+      "kind": "conv",
+      "run_id": "45_conv",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "arrival"
+    },
+    {
+      "seed": 42,
+      "kind": "pool",
+      "run_id": "42_pool",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "arrival"
+    },
+    {
+      "seed": 43,
+      "kind": "pool",
+      "run_id": "43_pool",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "arrival"
+    },
+    {
+      "seed": 45,
+      "kind": "pool",
+      "run_id": "45_pool",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "arrival"
+    },
+    {
+      "seed": 42,
+      "kind": "front",
+      "run_id": "42_front",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "none"
+    },
+    {
+      "seed": 43,
+      "kind": "front",
+      "run_id": "43_front",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "none"
+    },
+    {
+      "seed": 45,
+      "kind": "front",
+      "run_id": "45_front",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "none"
+    },
+    {
+      "seed": 42,
+      "kind": "unet",
+      "run_id": "42_unet",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "arrival"
+    },
+    {
+      "seed": 43,
+      "kind": "unet",
+      "run_id": "43_unet",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "arrival"
+    },
+    {
+      "seed": 45,
+      "kind": "unet",
+      "run_id": "45_unet",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "arrival"
+    },
+    {
+      "seed": 42,
+      "kind": "af",
+      "run_id": "42_af",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "none"
+    },
+    {
+      "seed": 43,
+      "kind": "af",
+      "run_id": "43_af",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "none"
+    },
+    {
+      "seed": 45,
+      "kind": "af",
+      "run_id": "45_af",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "none"
+    },
+    {
+      "seed": 42,
+      "kind": "ba",
+      "run_id": "42_ba",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "none"
+    },
+    {
+      "seed": 43,
+      "kind": "ba",
+      "run_id": "43_ba",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "none"
+    },
+    {
+      "seed": 45,
+      "kind": "ba",
+      "run_id": "45_ba",
+      "base": "bce_dice",
+      "aug": "d4",
+      "physics": "none"
+    }
+  ],
+  "target": "All 27 runs frozen before training. Report every run. Compare original V6 Space to noarrival, Pool, Conv, and three new variable-history baselines. Compare noarrival against three single-task models, each trained from scratch and selected using its own objective. No extra AF or BA labels for the independent FFPM task. Single-task records contain unused placeholders in other channels. Only use their supervised slices.",
+  "selection": "Best validation checkpoint per seed based on .75 mean plus .25 ten-day for composite or single task.",
+  "requirements": {
+    "monai": "1.5.1",
+    "einops": "0.8.1"
+  },
+  "id": "54a173fa5fa91499",
+  "plan_id": "54a173fa5fa91499"
+}

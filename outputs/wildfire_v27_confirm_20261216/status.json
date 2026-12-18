@@ -1,0 +1,17 @@
+{
+  "pods": {
+    "Succeeded": 9
+  },
+  "utc": "2026-12-16T09:00:27.881547+00:00",
+  "id": "e9bbe2498c52ebbe",
+  "received": 619,
+  "stages": {
+    "A": 24,
+    "B": 10,
+    "C": 480,
+    "diag": 30,
+    "E": 75
+  },
+  "complete": true,
+  "e2_rescored": 25
+}

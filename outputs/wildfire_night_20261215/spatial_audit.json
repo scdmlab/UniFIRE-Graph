@@ -1,0 +1,501 @@
+{
+  "calibration": {
+    "pixels_per_degree": 296.8794800348061,
+    "leave_one_out": [
+      296.80329193984323,
+      296.9503375935499
+    ],
+    "max_holdout_offset_error": 0.9139006354654384,
+    "inside_max": 249.04982216431821,
+    "outside_min": 265.3773860379397
+  },
+  "edges_sha256": "635d55132d7e436662783d856d05baf538a0ad73fafe2d18bfd11c928c0b9f46",
+  "links": [
+    {
+      "events": [
+        "20777134",
+        "20899673"
+      ],
+      "category": "patch",
+      "shared_dates": 35,
+      "offset": [
+        -152,
+        -129
+      ],
+      "height": 104,
+      "width": 127,
+      "elevation_r": 1.0,
+      "exact_static": 13208,
+      "slope_r": 0.9999999999999998
+    },
+    {
+      "events": [
+        "20777134",
+        "24461328"
+      ],
+      "category": "approx",
+      "shared_dates": 0,
+      "offset": [
+        -92,
+        -160
+      ],
+      "height": 164,
+      "width": 96,
+      "elevation_r": 0.9809114853511262,
+      "exact_static": 0,
+      "slope_r": 0.6681435666248945
+    },
+    {
+      "events": [
+        "20899673",
+        "24332608"
+      ],
+      "category": "approx",
+      "shared_dates": 0,
+      "offset": [
+        -189,
+        -63
+      ],
+      "height": 67,
+      "width": 193,
+      "elevation_r": 0.9866292675801218,
+      "exact_static": 0,
+      "slope_r": 0.5758587894527761
+    },
+    {
+      "events": [
+        "20899673",
+        "24461328"
+      ],
+      "category": "approx",
+      "shared_dates": 0,
+      "offset": [
+        60,
+        -31
+      ],
+      "height": 196,
+      "width": 225,
+      "elevation_r": 0.9867381111306747,
+      "exact_static": 0,
+      "slope_r": 0.617561331226854
+    },
+    {
+      "events": [
+        "20899813",
+        "24332763"
+      ],
+      "category": "approx",
+      "shared_dates": 0,
+      "offset": [
+        23,
+        -49
+      ],
+      "height": 233,
+      "width": 207,
+      "elevation_r": 0.9980770314646489,
+      "exact_static": 0,
+      "slope_r": 0.7721166192257731
+    },
+    {
+      "events": [
+        "21889779",
+        "21997828"
+      ],
+      "category": "patch",
+      "shared_dates": 14,
+      "offset": [
+        222,
+        6
+      ],
+      "height": 34,
+      "width": 250,
+      "elevation_r": 1.0,
+      "exact_static": 8500,
+      "slope_r": 1.0
+    },
+    {
+      "events": [
+        "21889943",
+        "21890524"
+      ],
+      "category": "patch",
+      "shared_dates": 33,
+      "offset": [
+        164,
+        -7
+      ],
+      "height": 92,
+      "width": 249,
+      "elevation_r": 0.9999999999999999,
+      "exact_static": 22908,
+      "slope_r": 0.9999999999999999
+    },
+    {
+      "events": [
+        "21890502",
+        "21890524"
+      ],
+      "category": "patch",
+      "shared_dates": 30,
+      "offset": [
+        -218,
+        193
+      ],
+      "height": 38,
+      "width": 63,
+      "elevation_r": 1.0,
+      "exact_static": 2394,
+      "slope_r": 1.0
+    },
+    {
+      "events": [
+        "21997828",
+        "24332704"
+      ],
+      "category": "patch",
+      "shared_dates": 0,
+      "offset": [
+        43,
+        -77
+      ],
+      "height": 213,
+      "width": 179,
+      "elevation_r": 0.9999999999999998,
+      "exact_static": 34731,
+      "slope_r": 1.0
+    },
+    {
+      "events": [
+        "21998313",
+        "22141596"
+      ],
+      "category": "patch",
+      "shared_dates": 0,
+      "offset": [
+        9,
+        72
+      ],
+      "height": 247,
+      "width": 184,
+      "elevation_r": 0.9999999999999998,
+      "exact_static": 45448,
+      "slope_r": 0.9999999999999999
+    },
+    {
+      "events": [
+        "21998313",
+        "24333000"
+      ],
+      "category": "patch",
+      "shared_dates": 0,
+      "offset": [
+        199,
+        -215
+      ],
+      "height": 57,
+      "width": 41,
+      "elevation_r": 1.0,
+      "exact_static": 2262,
+      "slope_r": 1.0
+    },
+    {
+      "events": [
+        "22938749",
+        "24103571"
+      ],
+      "category": "patch",
+      "shared_dates": 0,
+      "offset": [
+        78,
+        53
+      ],
+      "height": 178,
+      "width": 203,
+      "elevation_r": 0.9999999999999999,
+      "exact_static": 30364,
+      "slope_r": 1.0
+    },
+    {
+      "events": [
+        "23300669",
+        "24332622"
+      ],
+      "category": "patch",
+      "shared_dates": 0,
+      "offset": [
+        70,
+        38
+      ],
+      "height": 186,
+      "width": 218,
+      "elevation_r": 0.9999999999999999,
+      "exact_static": 36764,
+      "slope_r": 1.0
+    },
+    {
+      "events": [
+        "23300669",
+        "24332647"
+      ],
+      "category": "patch",
+      "shared_dates": 0,
+      "offset": [
+        -108,
+        179
+      ],
+      "height": 148,
+      "width": 77,
+      "elevation_r": 1.0,
+      "exact_static": 10839,
+      "slope_r": 0.9999999999999998
+    },
+    {
+      "events": [
+        "24332592",
+        "24332622"
+      ],
+      "category": "patch",
+      "shared_dates": 20,
+      "offset": [
+        -229,
+        191
+      ],
+      "height": 27,
+      "width": 65,
+      "elevation_r": 0.9999999999999999,
+      "exact_static": 1755,
+      "slope_r": 1.0
+    },
+    {
+      "events": [
+        "24332608",
+        "24461328"
+      ],
+      "category": "strip",
+      "shared_dates": 24,
+      "offset": [
+        249,
+        32
+      ],
+      "height": 7,
+      "width": 224,
+      "elevation_r": 0.9999999999999998,
+      "exact_static": 1568,
+      "slope_r": 1.0
+    },
+    {
+      "events": [
+        "24332622",
+        "24332647"
+      ],
+      "category": "patch",
+      "shared_dates": 20,
+      "offset": [
+        -178,
+        141
+      ],
+      "height": 78,
+      "width": 115,
+      "elevation_r": 1.0,
+      "exact_static": 8970,
+      "slope_r": 1.0
+    },
+    {
+      "events": [
+        "24332732",
+        "24332746"
+      ],
+      "category": "patch",
+      "shared_dates": 16,
+      "offset": [
+        -58,
+        236
+      ],
+      "height": 198,
+      "width": 20,
+      "elevation_r": 1.0,
+      "exact_static": 3960,
+      "slope_r": 0.9999999999999998
+    },
+    {
+      "events": [
+        "24332939",
+        "24462263"
+      ],
+      "category": "patch",
+      "shared_dates": 26,
+      "offset": [
+        91,
+        25
+      ],
+      "height": 165,
+      "width": 231,
+      "elevation_r": 0.9999999999999999,
+      "exact_static": 38115,
+      "slope_r": 1.0
+    },
+    {
+      "events": [
+        "24332939",
+        "24462488"
+      ],
+      "category": "patch",
+      "shared_dates": 26,
+      "offset": [
+        -194,
+        99
+      ],
+      "height": 62,
+      "width": 157,
+      "elevation_r": 1.0,
+      "exact_static": 9734,
+      "slope_r": 1.0
+    },
+    {
+      "events": [
+        "24333012",
+        "24462819"
+      ],
+      "category": "patch",
+      "shared_dates": 1,
+      "offset": [
+        137,
+        192
+      ],
+      "height": 119,
+      "width": 64,
+      "elevation_r": 1.0,
+      "exact_static": 7616,
+      "slope_r": 1.0
+    },
+    {
+      "events": [
+        "24333012",
+        "24462847"
+      ],
+      "category": "patch",
+      "shared_dates": 15,
+      "offset": [
+        25,
+        11
+      ],
+      "height": 231,
+      "width": 245,
+      "elevation_r": 1.0,
+      "exact_static": 56595,
+      "slope_r": 1.0
+    },
+    {
+      "events": [
+        "24461320",
+        "24461328"
+      ],
+      "category": "patch",
+      "shared_dates": 16,
+      "offset": [
+        -175,
+        238
+      ],
+      "height": 81,
+      "width": 18,
+      "elevation_r": 1.0,
+      "exact_static": 1458,
+      "slope_r": 0.9999999999999998
+    },
+    {
+      "events": [
+        "24461320",
+        "24462610"
+      ],
+      "category": "strip",
+      "shared_dates": 16,
+      "offset": [
+        248,
+        71
+      ],
+      "height": 8,
+      "width": 185,
+      "elevation_r": 1.0,
+      "exact_static": 1480,
+      "slope_r": 1.0
+    },
+    {
+      "events": [
+        "24462488",
+        "24462610"
+      ],
+      "category": "patch",
+      "shared_dates": 26,
+      "offset": [
+        -233,
+        136
+      ],
+      "height": 23,
+      "width": 120,
+      "elevation_r": 1.0,
+      "exact_static": 2760,
+      "slope_r": 1.0
+    },
+    {
+      "events": [
+        "24462819",
+        "24462847"
+      ],
+      "category": "patch",
+      "shared_dates": 21,
+      "offset": [
+        -112,
+        -181
+      ],
+      "height": 144,
+      "width": 75,
+      "elevation_r": 1.0,
+      "exact_static": 10800,
+      "slope_r": 1.0
+    }
+  ],
+  "strip_audit": [
+    {
+      "events": [
+        "24332608",
+        "24461328"
+      ],
+      "offset": [
+        249,
+        32
+      ],
+      "static_pixels": 1568,
+      "input_days": 19,
+      "same_day_pixels": 29792,
+      "same_cutoffs": 10,
+      "full_history_pixels": 15680,
+      "active_both": 0,
+      "burn_both": 0,
+      "front_both": 0,
+      "active_either": 0,
+      "burn_either": 0,
+      "front_either": 0
+    },
+    {
+      "events": [
+        "24461320",
+        "24462610"
+      ],
+      "offset": [
+        248,
+        71
+      ],
+      "static_pixels": 1480,
+      "input_days": 11,
+      "same_day_pixels": 16280,
+      "same_cutoffs": 2,
+      "full_history_pixels": 2960,
+      "active_both": 0,
+      "burn_both": 0,
+      "front_both": 0,
+      "active_either": 0,
+      "burn_either": 0,
+      "front_either": 0
+    }
+  ]
+}

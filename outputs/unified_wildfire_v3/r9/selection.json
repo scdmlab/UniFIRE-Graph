@@ -1,0 +1,13 @@
+{
+  "id": "1fd49dfb2881f017",
+  "ids": [
+    "42_lag_self_bce_dice_arrival_d4",
+    "42_lag_three_bce_dice_arrival_d4",
+    "43_lag_self_bce_dice_arrival_d4",
+    "43_lag_three_bce_dice_arrival_d4",
+    "45_lag_self_bce_dice_arrival_d4",
+    "45_lag_three_bce_dice_arrival_d4"
+  ],
+  "model": "lag_three",
+  "met": false
+}

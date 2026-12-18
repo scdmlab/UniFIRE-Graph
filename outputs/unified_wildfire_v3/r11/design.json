@@ -1,0 +1,7 @@
+{
+  "source": "guard_v3.py",
+  "models": ["guard_self", "guard_time", "guard_full"],
+  "base": "bce_dice",
+  "physics": "arrival",
+  "aug": "d4"
+}

@@ -1,0 +1,17 @@
+model,plan,status,failure,test_records,val_records,gpus,short_gpu
+v6.space,e808e98cf344cbd2,verified,,18,18,NVIDIA A100-PCIE-40GB / NVIDIA A100-SXM4-80GB,NVIDIA GeForce RTX 5070 Ti
+v6.self,e808e98cf344cbd2,verified,,18,18,NVIDIA A100-SXM4-80GB,NVIDIA GeForce RTX 5070 Ti
+v6.plain,e808e98cf344cbd2,verified,,18,18,NVIDIA A100-SXM4-80GB,NVIDIA GeForce RTX 5070 Ti
+v6_review.unet,54a173fa5fa91499,verified,,18,18,NVIDIA A100-SXM4-80GB,
+v6_review.convlstm,54a173fa5fa91499,verified,,18,18,NVIDIA A100-SXM4-80GB,
+v6_review.swinunetr,54a173fa5fa91499,verified,,18,18,NVIDIA A100-SXM4-80GB,
+v6_review.af,54a173fa5fa91499,verified,,18,18,NVIDIA A100-SXM4-80GB,
+v6_review.ba,54a173fa5fa91499,verified,,18,18,NVIDIA A100-SXM4-80GB,
+v6_review.front,54a173fa5fa91499,verified,,18,18,NVIDIA A100-SXM4-80GB,
+v6_review.noarrival,54a173fa5fa91499,verified,,18,18,NVIDIA A100-SXM4-80GB,
+v6_review.pool,54a173fa5fa91499,verified,,18,18,NVIDIA A100-SXM4-80GB,
+v6_review.conv,54a173fa5fa91499,verified,,18,18,NVIDIA A100-SXM4-80GB,
+ts3d.unet3d,3ecf5e0aa7b3fe5c,verified,,18,18,NVIDIA A100-SXM4-80GB,
+ts3d.attunet3d,3ecf5e0aa7b3fe5c,verified,,18,18,NVIDIA A100-SXM4-80GB,
+ts3d.unetr3d,3ecf5e0aa7b3fe5c,verified,,18,18,NVIDIA A100-SXM4-80GB,
+ts3d.swin3d,3ecf5e0aa7b3fe5c,verified,,18,18,NVIDIA A100-PCIE-40GB / NVIDIA A100-SXM4-80GB,

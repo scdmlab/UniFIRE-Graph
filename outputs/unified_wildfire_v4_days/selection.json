@@ -1,0 +1,79 @@
+{
+  "id": "8473f2608914ba43",
+  "eight_id": "31f0398d9adb1b4d",
+  "complete": true,
+  "rule": "Lock all tests. Use validation only for ranking. First prefer passing candidates, then highest absolute 3-task validation IoU, positive-only gain and name.",
+  "selection": {
+    "days": 10,
+    "rank": 1,
+    "arm": "task_pair",
+    "passed": false,
+    "iou": 0.4522889663929981,
+    "delta": 0.007181957624356937,
+    "delta_positive": -0.0026201305598645857,
+    "delta_plain": 0.006412762788549782,
+    "overall_rank": 1
+  },
+  "per_window": {
+    "10": {
+      "days": 10,
+      "rank": 1,
+      "arm": "task_pair",
+      "passed": false,
+      "iou": 0.4522889663929981,
+      "delta": 0.007181957624356937,
+      "delta_positive": -0.0026201305598645857,
+      "delta_plain": 0.006412762788549782
+    },
+    "8": {
+      "days": 8,
+      "rank": 1,
+      "arm": "match_lag",
+      "passed": false,
+      "iou": 0.4491656963566241,
+      "delta": 0.0038460624288034033,
+      "delta_positive": -0.0027352898400700297,
+      "delta_plain": 0.005699521157488518
+    },
+    "5": {
+      "days": 5,
+      "rank": 1,
+      "arm": "task_pair",
+      "passed": false,
+      "iou": 0.4403252274422252,
+      "delta": 0.0013966021636825986,
+      "delta_positive": 0.00130310920945938,
+      "delta_plain": 0.0005029028905915088
+    },
+    "3": {
+      "days": 3,
+      "rank": 1,
+      "arm": "task_pair",
+      "passed": false,
+      "iou": 0.43728205834591616,
+      "delta": 0.00464746014196236,
+      "delta_positive": 0.004565959604856542,
+      "delta_plain": 0.0007182856279169734
+    },
+    "2": {
+      "days": 2,
+      "rank": 1,
+      "arm": "match_flow",
+      "passed": false,
+      "iou": 0.4228382617427754,
+      "delta": 0.0024144973374691857,
+      "delta_positive": 0.0024779152751546168,
+      "delta_plain": 0.0011379818129400245
+    },
+    "1": {
+      "days": 1,
+      "rank": 1,
+      "arm": "tele_far",
+      "passed": false,
+      "iou": 0.4167351857478762,
+      "delta": 0.0016416959237592263,
+      "delta_positive": 0.0015100529600340087,
+      "delta_plain": 0.006658358569352674
+    }
+  }
+}

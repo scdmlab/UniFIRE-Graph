@@ -1,0 +1,406 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "epochs": 40,
+  "lr": 0.0006,
+  "validate_every": 2,
+  "version": 21,
+  "arms": [
+    "point",
+    "message"
+  ],
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f0_42_point",
+      "fold": 0
+    },
+    {
+      "seed": 42,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f0_42_message",
+      "fold": 0
+    },
+    {
+      "seed": 43,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f0_43_point",
+      "fold": 0
+    },
+    {
+      "seed": 43,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f0_43_message",
+      "fold": 0
+    },
+    {
+      "seed": 45,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f0_45_point",
+      "fold": 0
+    },
+    {
+      "seed": 45,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f0_45_message",
+      "fold": 0
+    },
+    {
+      "seed": 42,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f1_42_point",
+      "fold": 1
+    },
+    {
+      "seed": 42,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f1_42_message",
+      "fold": 1
+    },
+    {
+      "seed": 43,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f1_43_point",
+      "fold": 1
+    },
+    {
+      "seed": 43,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f1_43_message",
+      "fold": 1
+    },
+    {
+      "seed": 45,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f1_45_point",
+      "fold": 1
+    },
+    {
+      "seed": 45,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f1_45_message",
+      "fold": 1
+    },
+    {
+      "seed": 42,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f2_42_point",
+      "fold": 2
+    },
+    {
+      "seed": 42,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f2_42_message",
+      "fold": 2
+    },
+    {
+      "seed": 43,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f2_43_point",
+      "fold": 2
+    },
+    {
+      "seed": 43,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f2_43_message",
+      "fold": 2
+    },
+    {
+      "seed": 45,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f2_45_point",
+      "fold": 2
+    },
+    {
+      "seed": 45,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f2_45_message",
+      "fold": 2
+    },
+    {
+      "seed": 42,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f3_42_point",
+      "fold": 3
+    },
+    {
+      "seed": 42,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f3_42_message",
+      "fold": 3
+    },
+    {
+      "seed": 43,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f3_43_point",
+      "fold": 3
+    },
+    {
+      "seed": 43,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f3_43_message",
+      "fold": 3
+    },
+    {
+      "seed": 45,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f3_45_point",
+      "fold": 3
+    },
+    {
+      "seed": 45,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f3_45_message",
+      "fold": 3
+    },
+    {
+      "seed": 42,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f4_42_point",
+      "fold": 4
+    },
+    {
+      "seed": 42,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f4_42_message",
+      "fold": 4
+    },
+    {
+      "seed": 43,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f4_43_point",
+      "fold": 4
+    },
+    {
+      "seed": 43,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f4_43_message",
+      "fold": 4
+    },
+    {
+      "seed": 45,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f4_45_point",
+      "fold": 4
+    },
+    {
+      "seed": 45,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f4_45_message",
+      "fold": 4
+    }
+  ],
+  "lanes": 6,
+  "folds": [
+    [
+      "24332622",
+      "24332732",
+      "24332763",
+      "24332956",
+      "24333000",
+      "24462610",
+      "24462753",
+      "24462788"
+    ],
+    [
+      "20777134",
+      "21889763",
+      "24103557",
+      "24332592",
+      "24332608",
+      "24333039",
+      "24461771",
+      "24462335"
+    ],
+    [
+      "20899813",
+      "21890003",
+      "21998313",
+      "22938749",
+      "23300669",
+      "24103611",
+      "24332647",
+      "24333012"
+    ],
+    [
+      "21889779",
+      "21890160",
+      "21890524",
+      "21997828",
+      "24103571",
+      "24332746",
+      "24333033",
+      "24462488"
+    ],
+    [
+      "20778186",
+      "21748801",
+      "21751303",
+      "21889943",
+      "24461320",
+      "24462263",
+      "24462819",
+      "24462847"
+    ]
+  ],
+  "ordered_groups": [
+    {
+      "fit": "7a57ce216b52ce291970c2609a3ba1d45b17abdbed273ee14be9f541f18be926",
+      "val": "f141db1142deef90e8b1ce55c686bbd988bf22165f4a370904b646eef4fd4257",
+      "oof": "f88891383b29559370a89a567c92e95810bcdc95b5d3c226f3ac9766f9701f28"
+    },
+    {
+      "fit": "55efb874b49fdb275539326268f321046f0ab9e2f585efa978e3925ba5356907",
+      "val": "f141db1142deef90e8b1ce55c686bbd988bf22165f4a370904b646eef4fd4257",
+      "oof": "742211125f62f50cdc55b79266997c5d817175ededeeb5cc680378da97a6d87e"
+    },
+    {
+      "fit": "b82f7fc28bf4c5201009becc02faa93219dd6bd0dc18d3e02fd9a9792d5c8fbc",
+      "val": "f141db1142deef90e8b1ce55c686bbd988bf22165f4a370904b646eef4fd4257",
+      "oof": "311328fd34dd251e9ee5035ee24bdccc38f0ffd32fd778a71750679e16ae9a34"
+    },
+    {
+      "fit": "7722f02bdb306cecc7346464fca5677447b56a69a0628d4389a33d99ad59be90",
+      "val": "f141db1142deef90e8b1ce55c686bbd988bf22165f4a370904b646eef4fd4257",
+      "oof": "363f687cf845ece4fb06616f2556b02ca51c69ae3dbbb0ceb7f0de7ff6ed178f"
+    },
+    {
+      "fit": "a1b82df3286e852fc5ea6196b85b3fad3d468690aef4ebba46c789003a428dfd",
+      "val": "f141db1142deef90e8b1ce55c686bbd988bf22165f4a370904b646eef4fd4257",
+      "oof": "8861eeb34a92a57ccaa0aba18556f60911315d0c387f516f92ecbf0aae51a21e"
+    }
+  ],
+  "implementation": "364a5abc868afca6",
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "universal_v8.py": "1b7b07df755378ef3933ee63989438d357692a42e6cb88d6b339feb1151defad",
+    "fold_train.py": "22f6d7b23f05215a84166cc4b31d3f7a8b86801588057075b5b26c799fded4d1",
+    "worker_v21.py": "846c7762de7eb774deb53b46225a8b139276535e8b6b65088a258726c3f9c3af",
+    "folds_overnight.py": "7f8b70c9449e51c48b95ec858231551288a0afc5547d30d90ff159ae73b157c1"
+  },
+  "train": "Five fresh event folds on the original training pool. In each fold, fit on 32 fires, select on the same original seven validation fires and only then evaluate the eight held training fires. No original model weights. One checkpoint across six durations. Separate raw val and oof records.",
+  "hypothesis": "V8 message beat point at all six validation durations and five of seven fires. Does the additional directed patch exchange help away from those seven repeatedly used development fires? Both arms retain V6 Space. This is a robustness check for an existing contrast, not a new search for coefficients.",
+  "target": "Compare mean per-fire out-of-fold composite message minus point on the 40 original training fires. Inspect ten days and all histories, seeds, folds, individual tasks, positive-only growth and pooled sensitivity. Report all outcomes. Do not use outer scores to tune or rank further variants. Not an independent test.",
+  "plan_id": "33fbbfbead008989",
+  "id": "33fbbfbead008989"
+}

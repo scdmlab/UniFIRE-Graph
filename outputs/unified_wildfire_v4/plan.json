@@ -1,0 +1,389 @@
+{
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "worker_v4.py": "4bff9cd87fbf706e18a2b27e782f528a00c3d2b6d3c453554a2aa8be547a8eb1",
+    "edge_v4.py": "854c58ad5a1d997b62ed80d1be1ed5becf3fd17831fd623eb17bfe6a01ee1066",
+    "telegraph_v4.py": "9380b3e79a18678cca01c80f78346bbe17a9d33a204e47258f345678a3ea30fa",
+    "tasknet_v4.py": "b6877938465d934a3e5195767590e1ce72500385232cf7422297646d6a17541b",
+    "matchgraph_v4.py": "d1e3ec832c2a4264ed4f8eecd646691537cb7d81a02de822b8dacf18c72f396e"
+  },
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "reference": "c8b9402d539b462f",
+  "groups": {
+    "edge": [
+      "smooth",
+      "detail"
+    ],
+    "tele": [
+      "self",
+      "near",
+      "far"
+    ],
+    "task": [
+      "self",
+      "pair",
+      "chain"
+    ],
+    "match": [
+      "self",
+      "lag",
+      "flow"
+    ]
+  },
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "win08_edge_smooth",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win08_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win08_edge_detail",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win08_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win08_edge_smooth",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win08_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win08_edge_detail",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win08_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win08_edge_smooth",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win08_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win08_edge_detail",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win08_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win08_tele_self",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win08_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win08_tele_near",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win08_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win08_tele_far",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win08_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win08_tele_self",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win08_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win08_tele_near",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win08_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win08_tele_far",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win08_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win08_tele_self",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win08_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win08_tele_near",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win08_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win08_tele_far",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win08_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win08_task_self",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win08_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win08_task_pair",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win08_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win08_task_chain",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win08_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win08_task_self",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win08_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win08_task_pair",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win08_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win08_task_chain",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win08_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win08_task_self",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win08_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win08_task_pair",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win08_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win08_task_chain",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win08_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win08_match_self",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win08_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win08_match_lag",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win08_match_lag_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win08_match_flow",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win08_match_flow_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win08_match_self",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win08_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win08_match_lag",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win08_match_lag_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win08_match_flow",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win08_match_flow_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win08_match_self",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win08_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win08_match_lag",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win08_match_lag_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win08_match_flow",
+      "days": 8,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win08_match_flow_bce_dice_arrival_raw"
+    }
+  ],
+  "test_ids": [
+    "42_win08_edge_smooth_bce_dice_arrival_raw",
+    "42_win08_edge_detail_bce_dice_arrival_raw",
+    "43_win08_edge_smooth_bce_dice_arrival_raw",
+    "43_win08_edge_detail_bce_dice_arrival_raw",
+    "45_win08_edge_smooth_bce_dice_arrival_raw",
+    "45_win08_edge_detail_bce_dice_arrival_raw",
+    "42_win08_tele_self_bce_dice_arrival_raw",
+    "42_win08_tele_near_bce_dice_arrival_raw",
+    "42_win08_tele_far_bce_dice_arrival_raw",
+    "43_win08_tele_self_bce_dice_arrival_raw",
+    "43_win08_tele_near_bce_dice_arrival_raw",
+    "43_win08_tele_far_bce_dice_arrival_raw",
+    "45_win08_tele_self_bce_dice_arrival_raw",
+    "45_win08_tele_near_bce_dice_arrival_raw",
+    "45_win08_tele_far_bce_dice_arrival_raw",
+    "42_win08_task_self_bce_dice_arrival_raw",
+    "42_win08_task_pair_bce_dice_arrival_raw",
+    "42_win08_task_chain_bce_dice_arrival_raw",
+    "43_win08_task_self_bce_dice_arrival_raw",
+    "43_win08_task_pair_bce_dice_arrival_raw",
+    "43_win08_task_chain_bce_dice_arrival_raw",
+    "45_win08_task_self_bce_dice_arrival_raw",
+    "45_win08_task_pair_bce_dice_arrival_raw",
+    "45_win08_task_chain_bce_dice_arrival_raw",
+    "42_win08_match_self_bce_dice_arrival_raw",
+    "42_win08_match_lag_bce_dice_arrival_raw",
+    "42_win08_match_flow_bce_dice_arrival_raw",
+    "43_win08_match_self_bce_dice_arrival_raw",
+    "43_win08_match_lag_bce_dice_arrival_raw",
+    "43_win08_match_flow_bce_dice_arrival_raw",
+    "45_win08_match_self_bce_dice_arrival_raw",
+    "45_win08_match_lag_bce_dice_arrival_raw",
+    "45_win08_match_flow_bce_dice_arrival_raw"
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "selection": "Lock all tests. Use validation only for ranking. First prefer passing candidates, then highest absolute 3-task validation IoU, positive-only gain and name.",
+  "control": "8-day Plain for edge. Matched self for others. All must also beat 8-day Plain.",
+  "target": {
+    "three_task_gain": 0.01,
+    "positive_seeds": 2,
+    "positive_truth_gain": 0.005,
+    "min_empty_zero_gain": 0,
+    "min_gain_over_plain": 0
+  },
+  "id": "31f0398d9adb1b4d",
+  "plan_id": "31f0398d9adb1b4d"
+}

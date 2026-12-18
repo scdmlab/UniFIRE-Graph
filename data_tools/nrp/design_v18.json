@@ -1,0 +1,9 @@
+{
+  "arms": ["node","uniform","burn","update","absorb","both"],
+  "frozen_channels": [0,1,2],
+  "epochs": 12,
+  "lr": 0.0015,
+  "train": "V17 front feature residual, frozen V8 AF, BA and D1. Factorial 2x2. Keep distance plus the negative 1.5 times destination burned fraction score. Vary fixed vs forecast-updated occupancy and conserving vs absorbing messages. The absorption factor is the receiving patch's mean remaining support. Pixel-level forecast support before each step is initialized from current BA and multiplied only by complements of preceding frozen V8 increments. Reuse exactly the same inputs, loss, checkpoint rule and head in all arms.",
+  "hypothesis": "V17's useful spatial contrast is predicted BA, not extra terrain weights. Normalized propagation can continue redistributing activation through exhausted patches. Does absorbing messages or updating occupancy reduce repeated propagation and improve positive D2-D5 beyond the static BA penalty?",
+  "target": "Primary mechanistic contrasts on positive D2-D5 are absorb minus burn, update minus burn and their interaction, with node and uniform controls. Seek seed- and fire-consistent gains while checking the single zero-growth fire separately. Compare AF/BA/D1 invariance and paired six-length/ten-day results to V8 and V11. Prior frozen increments are scores, not calibrated hazards. All validation only."
+}

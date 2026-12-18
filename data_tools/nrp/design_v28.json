@@ -1,0 +1,9 @@
+{
+  "arms": ["node", "uniform", "pool", "terminal", "path"],
+  "frozen_channels": [0,1,2],
+  "epochs": 12,
+  "lr": 0.0015,
+  "train": "V8 Message frozen. Train an identical zero-start feature residual for D2-D5. Two sources (predicted AF and BA) and three spatial radii (1,4,15 pixels). Same original training and validation fires, objectives, optimizer, schedules and thresholds. Compare node, valid-window mean, unconstrained max, endpoint-only capacity and widest path.",
+  "hypothesis": "Measured growth distances in training data increase with forecast lead. Can max-min aggregation along contiguous pixel paths distinguish destinations better than considering only endpoints or unrestricted pooling?",
+  "target": "Predeclared primary: path minus terminal on D2-D5 IoU over positive events. Secondary path versus pool, uniform, node, V8 and V11. Check empty FP, all leads, paired seed, history, event and pooled results. Protect AF, BA and D1 counts exactly. The path is an optional input feature, never a hard output mask."
+}

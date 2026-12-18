@@ -1,0 +1,354 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "tang-wf4d-8473f26089-brief",
+        "namespace": "scdmlab",
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-v4-days",
+          "study": "8473f2608914ba43",
+          "phase": "paired"
+        }
+      },
+      "immutable": true,
+      "data": {
+        "short_worker_v4.py": "\"\"\"Run one predeclared matched triple, then give the slot back to A100.\"\"\"\nimport os\nimport window_worker\nfrom worker_days_v4 import create\n\nif __name__==\"__main__\":\n    cfg,plan,manifest=window_worker.init()\n    assert plan[\"id\"]==\"8473f2608914ba43\"\n    seed={1:42,2:43}[int(os.environ[\"LANE\"])]\n    rows=[r for r in plan[\"rows\"] if r[\"seed\"]==seed and r[\"kind\"].startswith(\"win01_task_\")]\n    assert len(rows)==3 and all(r[\"run_id\"] in plan[\"test_ids\"] for r in rows)\n    window_worker.model_for=create\n    # Only the queue slice changes. Original protocol, seed, epochs, data,\n    # checkpoint paths, exclusive locks and both evaluations are unchanged.\n    window_worker.worker(cfg,dict(plan,rows=rows,test_ids=[r[\"run_id\"] for r in rows]),manifest)\n"
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "namespace": "scdmlab",
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-v4-days",
+          "study": "8473f2608914ba43",
+          "phase": "paired",
+          "lane": "1",
+          "pool": "brief"
+        },
+        "name": "tang-wf4d-8473f26089-brief-1"
+      },
+      "spec": {
+        "backoffLimit": 1,
+        "template": {
+          "metadata": {
+            "labels": {
+              "scdmlab/member": "tang",
+              "app.kubernetes.io/part-of": "tang-wildfire-v4-days",
+              "study": "8473f2608914ba43",
+              "phase": "paired",
+              "lane": "1",
+              "pool": "brief"
+            }
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "name": "training",
+                "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime",
+                "command": [
+                  "python",
+                  "-u",
+                  "-B",
+                  "/study/short_worker_v4.py"
+                ],
+                "env": [
+                  {
+                    "name": "NODE_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "fieldPath": "spec.nodeName"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OMP_NUM_THREADS",
+                    "value": "1"
+                  },
+                  {
+                    "name": "LANE",
+                    "value": "1"
+                  }
+                ],
+                "resources": {
+                  "limits": {
+                    "nvidia.com/gpu": "1",
+                    "memory": "7Gi",
+                    "ephemeral-storage": "1Gi",
+                    "cpu": "1"
+                  },
+                  "requests": {
+                    "nvidia.com/gpu": "1",
+                    "memory": "7Gi",
+                    "ephemeral-storage": "1Gi",
+                    "cpu": "1"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "project",
+                    "mountPath": "/workspace"
+                  },
+                  {
+                    "name": "code",
+                    "mountPath": "/study",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "project",
+                "persistentVolumeClaim": {
+                  "claimName": "tang-unified-wildfire-v1"
+                }
+              },
+              {
+                "name": "code",
+                "projected": {
+                  "sources": [
+                    {
+                      "configMap": {
+                        "name": "tang-wf4d-8473f26089"
+                      }
+                    },
+                    {
+                      "configMap": {
+                        "name": "tang-wf4d-8473f26089-brief"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "affinity": {
+              "nodeAffinity": {
+                "requiredDuringSchedulingIgnoredDuringExecution": {
+                  "nodeSelectorTerms": [
+                    {
+                      "matchExpressions": [
+                        {
+                          "key": "nvidia.com/gpu.product",
+                          "operator": "In",
+                          "values": [
+                            "NVIDIA-A10",
+                            "NVIDIA-GeForce-RTX-3090",
+                            "NVIDIA-GeForce-RTX-4090",
+                            "NVIDIA-L4",
+                            "NVIDIA-L40",
+                            "NVIDIA-L40S",
+                            "NVIDIA-RTX-A5000",
+                            "NVIDIA-RTX-5000-Ada-Generation",
+                            "NVIDIA-RTX-A6000",
+                            "NVIDIA-A40",
+                            "NVIDIA-RTX-4000-Ada-Generation"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "preferredDuringSchedulingIgnoredDuringExecution": [
+                  {
+                    "weight": 95,
+                    "preference": {
+                      "matchExpressions": [
+                        {
+                          "key": "nvidia.com/gpu.product",
+                          "operator": "In",
+                          "values": [
+                            "NVIDIA-GeForce-RTX-4090",
+                            "NVIDIA-L40S",
+                            "NVIDIA-L40"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "ttlSecondsAfterFinished": 43200,
+        "activeDeadlineSeconds": 2700,
+        "suspend": true
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "namespace": "scdmlab",
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-v4-days",
+          "study": "8473f2608914ba43",
+          "phase": "paired",
+          "lane": "2",
+          "pool": "brief"
+        },
+        "name": "tang-wf4d-8473f26089-brief-2"
+      },
+      "spec": {
+        "backoffLimit": 1,
+        "template": {
+          "metadata": {
+            "labels": {
+              "scdmlab/member": "tang",
+              "app.kubernetes.io/part-of": "tang-wildfire-v4-days",
+              "study": "8473f2608914ba43",
+              "phase": "paired",
+              "lane": "2",
+              "pool": "brief"
+            }
+          },
+          "spec": {
+            "restartPolicy": "Never",
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "name": "training",
+                "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime",
+                "command": [
+                  "python",
+                  "-u",
+                  "-B",
+                  "/study/short_worker_v4.py"
+                ],
+                "env": [
+                  {
+                    "name": "NODE_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "fieldPath": "spec.nodeName"
+                      }
+                    }
+                  },
+                  {
+                    "name": "OMP_NUM_THREADS",
+                    "value": "1"
+                  },
+                  {
+                    "name": "LANE",
+                    "value": "2"
+                  }
+                ],
+                "resources": {
+                  "limits": {
+                    "nvidia.com/gpu": "1",
+                    "memory": "7Gi",
+                    "ephemeral-storage": "1Gi",
+                    "cpu": "1"
+                  },
+                  "requests": {
+                    "nvidia.com/gpu": "1",
+                    "memory": "7Gi",
+                    "ephemeral-storage": "1Gi",
+                    "cpu": "1"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "project",
+                    "mountPath": "/workspace"
+                  },
+                  {
+                    "name": "code",
+                    "mountPath": "/study",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "project",
+                "persistentVolumeClaim": {
+                  "claimName": "tang-unified-wildfire-v1"
+                }
+              },
+              {
+                "name": "code",
+                "projected": {
+                  "sources": [
+                    {
+                      "configMap": {
+                        "name": "tang-wf4d-8473f26089"
+                      }
+                    },
+                    {
+                      "configMap": {
+                        "name": "tang-wf4d-8473f26089-brief"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "affinity": {
+              "nodeAffinity": {
+                "requiredDuringSchedulingIgnoredDuringExecution": {
+                  "nodeSelectorTerms": [
+                    {
+                      "matchExpressions": [
+                        {
+                          "key": "nvidia.com/gpu.product",
+                          "operator": "In",
+                          "values": [
+                            "NVIDIA-A10",
+                            "NVIDIA-GeForce-RTX-3090",
+                            "NVIDIA-GeForce-RTX-4090",
+                            "NVIDIA-L4",
+                            "NVIDIA-L40",
+                            "NVIDIA-L40S",
+                            "NVIDIA-RTX-A5000",
+                            "NVIDIA-RTX-5000-Ada-Generation",
+                            "NVIDIA-RTX-A6000",
+                            "NVIDIA-A40",
+                            "NVIDIA-RTX-4000-Ada-Generation"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "preferredDuringSchedulingIgnoredDuringExecution": [
+                  {
+                    "weight": 95,
+                    "preference": {
+                      "matchExpressions": [
+                        {
+                          "key": "nvidia.com/gpu.product",
+                          "operator": "In",
+                          "values": [
+                            "NVIDIA-GeForce-RTX-4090",
+                            "NVIDIA-L40S",
+                            "NVIDIA-L40"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "ttlSecondsAfterFinished": 43200,
+        "activeDeadlineSeconds": 2700,
+        "suspend": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "epochs": 40,
+  "lr": 0.0006,
+  "validate_every": 2,
+  "version": 24,
+  "arms": [
+    "self",
+    "point",
+    "message"
+  ],
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "self",
+      "run_id": "42_self",
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4",
+      "run_id": "42_point"
+    },
+    {
+      "seed": 42,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4",
+      "run_id": "42_message"
+    },
+    {
+      "seed": 43,
+      "kind": "self",
+      "run_id": "43_self",
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4",
+      "run_id": "43_point"
+    },
+    {
+      "seed": 43,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4",
+      "run_id": "43_message"
+    },
+    {
+      "seed": 45,
+      "kind": "self",
+      "run_id": "45_self",
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "point",
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4",
+      "run_id": "45_point"
+    },
+    {
+      "seed": 45,
+      "kind": "message",
+      "base": "bce_dice",
+      "physics": "none",
+      "aug": "d4",
+      "run_id": "45_message"
+    }
+  ],
+  "lanes": 3,
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "universal_v8.py": "1b7b07df755378ef3933ee63989438d357692a42e6cb88d6b339feb1151defad",
+    "worker_v24.py": "f18cf19e7027a3c83afa7e8707f86ff39c0658b61727852908c5e0def0c4d4c2",
+    "universal_v24.py": "b88aab5aa01e4d5dca6e70444dcbe02caa498c6ca3a7bda55509ede7efda1566"
+  },
+  "references": {
+    "6": "e808e98cf344cbd2",
+    "8": "364a5abc868afca6",
+    "6_review": "54a173fa5fa91499"
+  },
+  "train": "From scratch, 40 epochs. Keep original code, training and development fires, temporal suffixes, three seeds, initialization, schedule, BCE-Dice, augmentation, threshold and checkpoint rule. Train only Self, Point and Message without arrival. Reuse the exact historical V6 review noarrival (Space) runs and all matched original arrival-on validation records.",
+  "hypothesis": "How much does the full arrival objective affect the V6 spatial and V8 early message models? Does the incremental graph contrast depend on that objective?",
+  "target": "Original seven development fires only. Primary contrasts are arrival-on minus off for V6 Space and V8 Message. Also report V6 Self and V8 Point, all within-family graph effects with and without arrival and their interactions. Check per-task, positive growth, empty FP, length, seed and event stability. The ablation bundles cumulative future BA supervision and consistency penalties. It is not a test of physical laws in isolation.",
+  "id": "71b90a978d49302e",
+  "plan_id": "71b90a978d49302e"
+}

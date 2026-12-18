@@ -1,0 +1,10 @@
+{
+  "arms": ["node", "uniform", "distance", "terrain", "burn", "static"],
+  "frozen_channels": [0,1,2],
+  "epochs": 12,
+  "lr": 0.0015,
+  "extra_files": ["universal_v15.py"],
+  "train": "Freeze V8 including D1, optimize the same V16 feature residual for D2-D5. Factorial 2x2 graph test of terrain and predicted BA penalties with a shared stationary distance kernel and outgoing normalization. Node and receiver-uniform are additional controls. Uniform versus distance is not a pure distance contrast.",
+  "hypothesis": "V16 static decreased D1 while improving positive D4-D5 and reducing empty FP. Does it retain its benefits after protecting D1, and do terrain and predicted BA add information beyond distance alone?",
+  "target": "Compare the full stationary graph to distance, terrain, burn, uniform and node on positive-only D2-D5 and zero-growth FP. Report factorial main effects, interaction, paired seeds, event sensitivity, 10-day and six-history composite vs V8 and V11. Require exact AF/BA/D1, no extra threshold tuning, and validation only."
+}

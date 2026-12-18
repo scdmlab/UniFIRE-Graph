@@ -1,0 +1,158 @@
+{
+  "id": "7b3bc38c6c45fdaf",
+  "at": "2026-12-16T04:02:11.497419+00:00",
+  "local": false,
+  "complete": true,
+  "fits": 3210,
+  "target": 3210,
+  "new": 3,
+  "received": 21420,
+  "expected": 21420,
+  "systems": 117,
+  "oof": 117,
+  "val": 117,
+  "awaiting": [],
+  "counts": {
+    "Succeeded": 11
+  },
+  "devices": {},
+  "seconds": 230476.32,
+  "gpu_fits": {
+    "NVIDIA A100-SXM4-80GB": 3107,
+    "NVIDIA GeForce RTX 3090": 103
+  },
+  "pods": [
+    {
+      "pod": "tang-wf-five-20261215-7b3bc38c6c-0-qdczr",
+      "lane": "0",
+      "phase": "Succeeded",
+      "reason": "",
+      "last": "FINISHED 0 skipped []",
+      "errors": [],
+      "done": 574,
+      "pool": "a100",
+      "assigned": true,
+      "gpu": "GPU NVIDIA A100-SXM4-80GB 2.6.0+cu124 7b3bc38c6c45fdaf"
+    },
+    {
+      "pod": "tang-wf-five-20261215-7b3bc38c6c-1-kqzw2",
+      "lane": "1",
+      "phase": "Succeeded",
+      "reason": "",
+      "last": "FINISHED 1 skipped []",
+      "errors": [],
+      "done": 528,
+      "pool": "a100",
+      "assigned": true,
+      "gpu": "GPU NVIDIA A100-SXM4-80GB 2.6.0+cu124 7b3bc38c6c45fdaf"
+    },
+    {
+      "pod": "tang-wf-five-20261215-7b3bc38c6c-2-cpq67",
+      "lane": "2",
+      "phase": "Succeeded",
+      "reason": "",
+      "last": "FINISHED 2 skipped []",
+      "errors": [],
+      "done": 507,
+      "pool": "a100",
+      "assigned": true,
+      "gpu": "GPU NVIDIA A100-SXM4-80GB 2.6.0+cu124 7b3bc38c6c45fdaf"
+    },
+    {
+      "pod": "tang-wf-five-20261215-7b3bc38c6c-3-flex-r78tz",
+      "lane": "3",
+      "phase": "Succeeded",
+      "reason": "",
+      "last": "FINISHED 3",
+      "errors": [],
+      "done": 41,
+      "pool": "flex",
+      "assigned": true,
+      "gpu": "GPU NVIDIA GeForce RTX 3090 2.6.0+cu124 7b3bc38c6c45fdaf"
+    },
+    {
+      "pod": "tang-wf-five-20261215-7b3bc38c6c-3-zcgtx",
+      "lane": "3",
+      "phase": "Succeeded",
+      "reason": "",
+      "last": "FINISHED 3 skipped []",
+      "errors": [],
+      "done": 431,
+      "pool": "a100",
+      "assigned": true,
+      "gpu": "GPU NVIDIA A100-SXM4-80GB 2.6.0+cu124 7b3bc38c6c45fdaf"
+    },
+    {
+      "pod": "tang-wf-five-20261215-7b3bc38c6c-4-flex-qc5jd",
+      "lane": "4",
+      "phase": "Succeeded",
+      "reason": "",
+      "last": "FINISHED 4",
+      "errors": [],
+      "done": 34,
+      "pool": "flex",
+      "assigned": true,
+      "gpu": "GPU NVIDIA GeForce RTX 3090 2.6.0+cu124 7b3bc38c6c45fdaf"
+    },
+    {
+      "pod": "tang-wf-five-20261215-7b3bc38c6c-4-pglc5",
+      "lane": "4",
+      "phase": "Succeeded",
+      "reason": "",
+      "last": "FINISHED 4 skipped []",
+      "errors": [],
+      "done": 636,
+      "pool": "a100",
+      "assigned": true,
+      "gpu": "GPU NVIDIA A100-SXM4-80GB 2.6.0+cu124 7b3bc38c6c45fdaf"
+    },
+    {
+      "pod": "tang-wf-five-20261215-7b3bc38c6c-5-flex-tpk7s",
+      "lane": "5",
+      "phase": "Succeeded",
+      "reason": "",
+      "last": "FINISHED 5",
+      "errors": [],
+      "done": 18,
+      "pool": "flex",
+      "assigned": true,
+      "gpu": "GPU NVIDIA GeForce RTX 3090 2.6.0+cu124 7b3bc38c6c45fdaf"
+    },
+    {
+      "pod": "tang-wf-five-20261215-7b3bc38c6c-5-wvn8k",
+      "lane": "5",
+      "phase": "Succeeded",
+      "reason": "",
+      "last": "FINISHED 5 skipped []",
+      "errors": [],
+      "done": 0,
+      "pool": "a100",
+      "assigned": true,
+      "gpu": "GPU NVIDIA A100-PCIE-40GB 2.6.0+cu124 7b3bc38c6c45fdaf"
+    },
+    {
+      "pod": "tang-wf-five-20261215-7b3bc38c6c-6-5wpw8",
+      "lane": "6",
+      "phase": "Succeeded",
+      "reason": "",
+      "last": "FINISHED 6 skipped []",
+      "errors": [],
+      "done": 431,
+      "pool": "a100",
+      "assigned": true,
+      "gpu": "GPU NVIDIA A100-SXM4-80GB 2.6.0+cu124 7b3bc38c6c45fdaf"
+    },
+    {
+      "pod": "tang-wf-five-20261215-7b3bc38c6c-7-flex-xckrd",
+      "lane": "7",
+      "phase": "Succeeded",
+      "reason": "",
+      "last": "FINISHED 7",
+      "errors": [],
+      "done": 10,
+      "pool": "flex",
+      "assigned": true,
+      "gpu": "GPU NVIDIA GeForce RTX 3090 2.6.0+cu124 7b3bc38c6c45fdaf"
+    }
+  ]
+}

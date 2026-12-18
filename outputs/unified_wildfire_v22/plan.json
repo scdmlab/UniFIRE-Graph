@@ -1,0 +1,782 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "epochs": 12,
+  "lr": 0.0015,
+  "validate_every": 2,
+  "params": 341652,
+  "trainable": 13681,
+  "frozen_channels": [
+    2
+  ],
+  "version": 22,
+  "arms": [
+    "node",
+    "uniform",
+    "fire",
+    "joint"
+  ],
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "node",
+      "fold": 0,
+      "run_id": "f0_42_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "uniform",
+      "fold": 0,
+      "run_id": "f0_42_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "fire",
+      "fold": 0,
+      "run_id": "f0_42_fire",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "joint",
+      "fold": 0,
+      "run_id": "f0_42_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "node",
+      "fold": 0,
+      "run_id": "f0_43_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "uniform",
+      "fold": 0,
+      "run_id": "f0_43_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "fire",
+      "fold": 0,
+      "run_id": "f0_43_fire",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "joint",
+      "fold": 0,
+      "run_id": "f0_43_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "node",
+      "fold": 0,
+      "run_id": "f0_45_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "uniform",
+      "fold": 0,
+      "run_id": "f0_45_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "fire",
+      "fold": 0,
+      "run_id": "f0_45_fire",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "joint",
+      "fold": 0,
+      "run_id": "f0_45_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "node",
+      "fold": 1,
+      "run_id": "f1_42_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "uniform",
+      "fold": 1,
+      "run_id": "f1_42_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "fire",
+      "fold": 1,
+      "run_id": "f1_42_fire",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "joint",
+      "fold": 1,
+      "run_id": "f1_42_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "node",
+      "fold": 1,
+      "run_id": "f1_43_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "uniform",
+      "fold": 1,
+      "run_id": "f1_43_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "fire",
+      "fold": 1,
+      "run_id": "f1_43_fire",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "joint",
+      "fold": 1,
+      "run_id": "f1_43_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "node",
+      "fold": 1,
+      "run_id": "f1_45_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "uniform",
+      "fold": 1,
+      "run_id": "f1_45_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "fire",
+      "fold": 1,
+      "run_id": "f1_45_fire",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "joint",
+      "fold": 1,
+      "run_id": "f1_45_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "node",
+      "fold": 2,
+      "run_id": "f2_42_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "uniform",
+      "fold": 2,
+      "run_id": "f2_42_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "fire",
+      "fold": 2,
+      "run_id": "f2_42_fire",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "joint",
+      "fold": 2,
+      "run_id": "f2_42_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "node",
+      "fold": 2,
+      "run_id": "f2_43_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "uniform",
+      "fold": 2,
+      "run_id": "f2_43_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "fire",
+      "fold": 2,
+      "run_id": "f2_43_fire",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "joint",
+      "fold": 2,
+      "run_id": "f2_43_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "node",
+      "fold": 2,
+      "run_id": "f2_45_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "uniform",
+      "fold": 2,
+      "run_id": "f2_45_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "fire",
+      "fold": 2,
+      "run_id": "f2_45_fire",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "joint",
+      "fold": 2,
+      "run_id": "f2_45_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "node",
+      "fold": 3,
+      "run_id": "f3_42_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "uniform",
+      "fold": 3,
+      "run_id": "f3_42_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "fire",
+      "fold": 3,
+      "run_id": "f3_42_fire",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "joint",
+      "fold": 3,
+      "run_id": "f3_42_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "node",
+      "fold": 3,
+      "run_id": "f3_43_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "uniform",
+      "fold": 3,
+      "run_id": "f3_43_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "fire",
+      "fold": 3,
+      "run_id": "f3_43_fire",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "joint",
+      "fold": 3,
+      "run_id": "f3_43_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "node",
+      "fold": 3,
+      "run_id": "f3_45_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "uniform",
+      "fold": 3,
+      "run_id": "f3_45_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "fire",
+      "fold": 3,
+      "run_id": "f3_45_fire",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "joint",
+      "fold": 3,
+      "run_id": "f3_45_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "node",
+      "fold": 4,
+      "run_id": "f4_42_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "uniform",
+      "fold": 4,
+      "run_id": "f4_42_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "fire",
+      "fold": 4,
+      "run_id": "f4_42_fire",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 42,
+      "kind": "joint",
+      "fold": 4,
+      "run_id": "f4_42_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "node",
+      "fold": 4,
+      "run_id": "f4_43_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "uniform",
+      "fold": 4,
+      "run_id": "f4_43_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "fire",
+      "fold": 4,
+      "run_id": "f4_43_fire",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 43,
+      "kind": "joint",
+      "fold": 4,
+      "run_id": "f4_43_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "node",
+      "fold": 4,
+      "run_id": "f4_45_node",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "uniform",
+      "fold": 4,
+      "run_id": "f4_45_uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "fire",
+      "fold": 4,
+      "run_id": "f4_45_fire",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    },
+    {
+      "seed": 45,
+      "kind": "joint",
+      "fold": 4,
+      "run_id": "f4_45_joint",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4"
+    }
+  ],
+  "lanes": 6,
+  "folds": [
+    [
+      "24332622",
+      "24332732",
+      "24332763",
+      "24332956",
+      "24333000",
+      "24462610",
+      "24462753",
+      "24462788"
+    ],
+    [
+      "20777134",
+      "21889763",
+      "24103557",
+      "24332592",
+      "24332608",
+      "24333039",
+      "24461771",
+      "24462335"
+    ],
+    [
+      "20899813",
+      "21890003",
+      "21998313",
+      "22938749",
+      "23300669",
+      "24103611",
+      "24332647",
+      "24333012"
+    ],
+    [
+      "21889779",
+      "21890160",
+      "21890524",
+      "21997828",
+      "24103571",
+      "24332746",
+      "24333033",
+      "24462488"
+    ],
+    [
+      "20778186",
+      "21748801",
+      "21751303",
+      "21889943",
+      "24461320",
+      "24462263",
+      "24462819",
+      "24462847"
+    ]
+  ],
+  "ordered_groups": [
+    {
+      "fit": "7a57ce216b52ce291970c2609a3ba1d45b17abdbed273ee14be9f541f18be926",
+      "val": "f141db1142deef90e8b1ce55c686bbd988bf22165f4a370904b646eef4fd4257",
+      "oof": "f88891383b29559370a89a567c92e95810bcdc95b5d3c226f3ac9766f9701f28"
+    },
+    {
+      "fit": "55efb874b49fdb275539326268f321046f0ab9e2f585efa978e3925ba5356907",
+      "val": "f141db1142deef90e8b1ce55c686bbd988bf22165f4a370904b646eef4fd4257",
+      "oof": "742211125f62f50cdc55b79266997c5d817175ededeeb5cc680378da97a6d87e"
+    },
+    {
+      "fit": "b82f7fc28bf4c5201009becc02faa93219dd6bd0dc18d3e02fd9a9792d5c8fbc",
+      "val": "f141db1142deef90e8b1ce55c686bbd988bf22165f4a370904b646eef4fd4257",
+      "oof": "311328fd34dd251e9ee5035ee24bdccc38f0ffd32fd778a71750679e16ae9a34"
+    },
+    {
+      "fit": "7722f02bdb306cecc7346464fca5677447b56a69a0628d4389a33d99ad59be90",
+      "val": "f141db1142deef90e8b1ce55c686bbd988bf22165f4a370904b646eef4fd4257",
+      "oof": "363f687cf845ece4fb06616f2556b02ca51c69ae3dbbb0ceb7f0de7ff6ed178f"
+    },
+    {
+      "fit": "a1b82df3286e852fc5ea6196b85b3fad3d468690aef4ebba46c789003a428dfd",
+      "val": "f141db1142deef90e8b1ce55c686bbd988bf22165f4a370904b646eef4fd4257",
+      "oof": "8861eeb34a92a57ccaa0aba18556f60911315d0c387f516f92ecbf0aae51a21e"
+    }
+  ],
+  "reference": "33fbbfbead008989",
+  "initial": {
+    "f0_42_message": {
+      "path": "/workspace/study-v21/33fbbfbead008989/runs/f0_42_message/best.pt",
+      "run_id": "f0_42_message",
+      "epoch": 34,
+      "sha256": "91556331bbb834df61a53a580daae9b37d15d54e6726af35748a3dfc06cef129"
+    },
+    "f0_43_message": {
+      "path": "/workspace/study-v21/33fbbfbead008989/runs/f0_43_message/best.pt",
+      "run_id": "f0_43_message",
+      "epoch": 32,
+      "sha256": "474b5bb118aa1899da288f4e99058ce516ff34872b66b3c6553b851a59da1503"
+    },
+    "f0_45_message": {
+      "path": "/workspace/study-v21/33fbbfbead008989/runs/f0_45_message/best.pt",
+      "run_id": "f0_45_message",
+      "epoch": 36,
+      "sha256": "0c31b043958e362d7a0843e4893588e6dedab552d0b09f4042a96d4cff23cd82"
+    },
+    "f1_42_message": {
+      "path": "/workspace/study-v21/33fbbfbead008989/runs/f1_42_message/best.pt",
+      "run_id": "f1_42_message",
+      "epoch": 38,
+      "sha256": "71d9ce493e26fd9b10e5618750c35707d704d326b1861248e7acda47f3f18764"
+    },
+    "f1_43_message": {
+      "path": "/workspace/study-v21/33fbbfbead008989/runs/f1_43_message/best.pt",
+      "run_id": "f1_43_message",
+      "epoch": 34,
+      "sha256": "9d3007b5a6030f37da5be2953633b8dd71328e8d9d6eaf0eb46390f50e87db90"
+    },
+    "f1_45_message": {
+      "path": "/workspace/study-v21/33fbbfbead008989/runs/f1_45_message/best.pt",
+      "run_id": "f1_45_message",
+      "epoch": 40,
+      "sha256": "53a5fa2db4ce1acc120a1b594ac65fe58f207bb805495a198e890e61ca09be19"
+    },
+    "f2_42_message": {
+      "path": "/workspace/study-v21/33fbbfbead008989/runs/f2_42_message/best.pt",
+      "run_id": "f2_42_message",
+      "epoch": 26,
+      "sha256": "b334a5a1f0bab98d4f79e6b76b40fffe8770f42351d5dc3949bf621cd703b561"
+    },
+    "f2_43_message": {
+      "path": "/workspace/study-v21/33fbbfbead008989/runs/f2_43_message/best.pt",
+      "run_id": "f2_43_message",
+      "epoch": 34,
+      "sha256": "366fa502f460f9ca2738442e9ad737ca3ac2e3a07bd799872593200b988e198a"
+    },
+    "f2_45_message": {
+      "path": "/workspace/study-v21/33fbbfbead008989/runs/f2_45_message/best.pt",
+      "run_id": "f2_45_message",
+      "epoch": 30,
+      "sha256": "1ac6c9a64c6a4053eb726a9a8b7bae670267c3dc2b011360cf4da051f316d811"
+    },
+    "f3_42_message": {
+      "path": "/workspace/study-v21/33fbbfbead008989/runs/f3_42_message/best.pt",
+      "run_id": "f3_42_message",
+      "epoch": 36,
+      "sha256": "e0ffa2ad10d30e4da8bc9d616fd37076b16451210ab6529680e614a3fe973b71"
+    },
+    "f3_43_message": {
+      "path": "/workspace/study-v21/33fbbfbead008989/runs/f3_43_message/best.pt",
+      "run_id": "f3_43_message",
+      "epoch": 36,
+      "sha256": "e374200e72557ecbf78d0021bc7cdb21e0eb298189bccaba32cab57085143090"
+    },
+    "f3_45_message": {
+      "path": "/workspace/study-v21/33fbbfbead008989/runs/f3_45_message/best.pt",
+      "run_id": "f3_45_message",
+      "epoch": 32,
+      "sha256": "80bbc568043b35bb58d171cfc4a247c944e280e7e6b3554898c6e7e59e8e4046"
+    },
+    "f4_42_message": {
+      "path": "/workspace/study-v21/33fbbfbead008989/runs/f4_42_message/best.pt",
+      "run_id": "f4_42_message",
+      "epoch": 36,
+      "sha256": "7c73c9b618e330d39ff0d15a30ce4fa63b7de4078f1ec298b52e39abd3dd928b"
+    },
+    "f4_43_message": {
+      "path": "/workspace/study-v21/33fbbfbead008989/runs/f4_43_message/best.pt",
+      "run_id": "f4_43_message",
+      "epoch": 40,
+      "sha256": "c26ca5442623caa1497ca5ad963002b9eb0a228ba1a5bdf9a186fb65f8f97048"
+    },
+    "f4_45_message": {
+      "path": "/workspace/study-v21/33fbbfbead008989/runs/f4_45_message/best.pt",
+      "run_id": "f4_45_message",
+      "epoch": 38,
+      "sha256": "7b5aa161695936e86f384e393794d368962de71ddb24f19076de771527e628cf"
+    }
+  },
+  "implementation": "f7f4ae7d661dfa80",
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "universal_v8.py": "1b7b07df755378ef3933ee63989438d357692a42e6cb88d6b339feb1151defad",
+    "universal_v20.py": "1a7debb05dd9004b7db4117ae66c45f2c5fd19a52cb36607ca9cbc97b8e23d75",
+    "universal_v12.py": "b5543ef9c585a2c99919844d6a0958b795ff01830f3d47ab25a7c79a3a795e92",
+    "universal_v14.py": "f8ca8f03502fb237a84eb6ae438b3049b593409819e8dbde511e2a35bdea939e",
+    "universal_v15.py": "1aec7d99cdd55898f13c7c33c049555bd431d2003e26ada3f7437475aab3ceb3",
+    "universal_v17.py": "2c07826fdeb9ad549a2dfdb90acc823a512c5604551a1447030d1f6d41cfc5d3",
+    "universal_v19.py": "0f6cf7ef3ebd0a6811decc1678cee9585b914080760ce862cc82555bb4a5a9fa",
+    "fold_train.py": "8f2fb6d519588a6164277ac7d63b476c676d443c4ad6c8794f7016bd0941abe1",
+    "worker_v22.py": "846c7762de7eb774deb53b46225a8b139276535e8b6b65088a258726c3f9c3af",
+    "folds_overnight.py": "7f8b70c9449e51c48b95ec858231551288a0afc5547d30d90ff159ae73b157c1"
+  },
+  "train": "V20 residuals on the exact V21 Message checkpoint for each fold and seed. Train on 32 fires and select on the original seven development fires. One checkpoint for all tasks and durations. Keep D1 and one-day BA fixed.",
+  "hypothesis": "Does V20 graph aggregation improve the same-parameter local correction on training events excluded from both backbone and residual fitting?",
+  "target": "Primary paired comparison joint minus node on all 40 held-fold fires. Also joint minus uniform, fire minus node, joint minus fire and joint minus the matched V21 Message. No tuning on held folds.",
+  "id": "ddf4933bb6cc1f64",
+  "plan_id": "ddf4933bb6cc1f64"
+}

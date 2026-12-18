@@ -1,0 +1,13 @@
+{
+  "id": "84c4e088b7e79724",
+  "ids": [
+    "42_directed_self_bce_dice_arrival_d4",
+    "42_directed_space_bce_dice_arrival_d4",
+    "43_directed_self_bce_dice_arrival_d4",
+    "43_directed_space_bce_dice_arrival_d4",
+    "45_directed_self_bce_dice_arrival_d4",
+    "45_directed_space_bce_dice_arrival_d4"
+  ],
+  "model": "directed_space",
+  "met": false
+}

@@ -1,0 +1,803 @@
+{
+  "source": "D:/ts-satfire",
+  "notebook": "data_tools/colab/unified_wildfire_a100.ipynb",
+  "notebook_sha256": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+  "excluded_manifest": "outputs/nrp_unified_wildfire_v1/input/manifest.json",
+  "excluded_manifest_sha256": "5bc90375055df8e4c1b40b9532c5b9c9330f8bd4dbeab30cca28dada3bd76253",
+  "excluded_event_ids": [
+    "20777134",
+    "20778186",
+    "20899673",
+    "20899813",
+    "21748801",
+    "21751303",
+    "21889763",
+    "21889779",
+    "21889943",
+    "21890003",
+    "21890160",
+    "21890502",
+    "21890524",
+    "21997828",
+    "21998313",
+    "22141596",
+    "22938749",
+    "23300669",
+    "24103557",
+    "24103571",
+    "24103611",
+    "24332592",
+    "24332608",
+    "24332622",
+    "24332647",
+    "24332704",
+    "24332732",
+    "24332746",
+    "24332763",
+    "24332764",
+    "24332939",
+    "24332956",
+    "24333000",
+    "24333012",
+    "24333033",
+    "24333039",
+    "24461320",
+    "24461328",
+    "24461771",
+    "24462263",
+    "24462335",
+    "24462488",
+    "24462610",
+    "24462753",
+    "24462788",
+    "24462819",
+    "24462847",
+    "US_2021_CA3568711855020210818",
+    "US_2021_CA3604711863120210910",
+    "US_2021_CA3627811855020210815",
+    "US_2021_CA3658211879520210912",
+    "US_2021_ID4453211532920210810",
+    "US_2021_ID4558511544420210705",
+    "US_2021_ID4762711608320210708",
+    "US_2021_MT4568311385420210708",
+    "US_2021_MT4579011310120210708",
+    "US_2021_WA4828511853120210713",
+    "US_2021_WA4877811903420210803",
+    "US_2021_WA4879111827120210805"
+  ],
+  "candidates": 119,
+  "T": 5,
+  "K": 5,
+  "SIZE": 256,
+  "eligible_events": 34,
+  "windows": 74,
+  "records": {
+    "20562846": {
+      "packed": false,
+      "anchors": []
+    },
+    "20568194": {
+      "packed": true,
+      "anchors": []
+    },
+    "20700973": {
+      "packed": false,
+      "anchors": []
+    },
+    "20701026": {
+      "packed": true,
+      "anchors": []
+    },
+    "20702159": {
+      "packed": true,
+      "anchors": []
+    },
+    "20777152": {
+      "packed": true,
+      "anchors": []
+    },
+    "20777181": {
+      "packed": true,
+      "anchors": []
+    },
+    "20777195": {
+      "packed": true,
+      "anchors": []
+    },
+    "20777203": {
+      "packed": false,
+      "anchors": []
+    },
+    "20777397": {
+      "packed": true,
+      "anchors": []
+    },
+    "20777452": {
+      "packed": false,
+      "anchors": []
+    },
+    "20777459": {
+      "packed": false,
+      "anchors": []
+    },
+    "20777482": {
+      "packed": false,
+      "anchors": []
+    },
+    "20777487": {
+      "packed": false,
+      "anchors": []
+    },
+    "20777508": {
+      "packed": false,
+      "anchors": []
+    },
+    "20777521": {
+      "packed": false,
+      "anchors": []
+    },
+    "20778140": {
+      "packed": true,
+      "anchors": []
+    },
+    "20778153": {
+      "packed": true,
+      "anchors": []
+    },
+    "20778225": {
+      "packed": false,
+      "anchors": []
+    },
+    "20899721": {
+      "packed": true,
+      "anchors": [
+        7,
+        8
+      ],
+      "cutoff_dates": [
+        "2017-08-19",
+        "2017-08-20"
+      ]
+    },
+    "20899766": {
+      "packed": true,
+      "anchors": []
+    },
+    "20899892": {
+      "packed": true,
+      "anchors": []
+    },
+    "20899967": {
+      "packed": true,
+      "anchors": []
+    },
+    "20900040": {
+      "packed": false,
+      "anchors": []
+    },
+    "20900085": {
+      "packed": true,
+      "anchors": []
+    },
+    "20900124": {
+      "packed": true,
+      "anchors": []
+    },
+    "20900131": {
+      "packed": true,
+      "anchors": []
+    },
+    "20901111": {
+      "packed": false,
+      "anchors": []
+    },
+    "20901127": {
+      "packed": false,
+      "anchors": []
+    },
+    "21038333": {
+      "packed": true,
+      "anchors": []
+    },
+    "21158900": {
+      "packed": true,
+      "anchors": []
+    },
+    "21158932": {
+      "packed": true,
+      "anchors": []
+    },
+    "21158939": {
+      "packed": true,
+      "anchors": []
+    },
+    "21158940": {
+      "packed": true,
+      "anchors": []
+    },
+    "21693566": {
+      "packed": true,
+      "anchors": []
+    },
+    "21751305": {
+      "packed": false,
+      "anchors": []
+    },
+    "21751309": {
+      "packed": true,
+      "anchors": []
+    },
+    "21804582": {
+      "packed": true,
+      "anchors": []
+    },
+    "21804884": {
+      "packed": true,
+      "anchors": [
+        4
+      ],
+      "cutoff_dates": [
+        "2018-06-24"
+      ]
+    },
+    "21804985": {
+      "packed": true,
+      "anchors": []
+    },
+    "21889717": {
+      "packed": false,
+      "anchors": []
+    },
+    "21889750": {
+      "packed": false,
+      "anchors": []
+    },
+    "21889953": {
+      "packed": false,
+      "anchors": []
+    },
+    "21889992": {
+      "packed": false,
+      "anchors": []
+    },
+    "21889994": {
+      "packed": true,
+      "anchors": [
+        4,
+        5
+      ],
+      "cutoff_dates": [
+        "2018-07-30",
+        "2018-07-31"
+      ]
+    },
+    "21890009": {
+      "packed": true,
+      "anchors": [
+        8
+      ],
+      "cutoff_dates": [
+        "2018-07-30"
+      ]
+    },
+    "21890013": {
+      "packed": true,
+      "anchors": [
+        4,
+        5,
+        6
+      ],
+      "cutoff_dates": [
+        "2018-07-28",
+        "2018-07-29",
+        "2018-07-30"
+      ]
+    },
+    "21890024": {
+      "packed": true,
+      "anchors": [
+        4,
+        5
+      ],
+      "cutoff_dates": [
+        "2018-07-29",
+        "2018-07-30"
+      ]
+    },
+    "21890056": {
+      "packed": false,
+      "anchors": []
+    },
+    "21890072": {
+      "packed": true,
+      "anchors": []
+    },
+    "21997770": {
+      "packed": true,
+      "anchors": []
+    },
+    "21998023": {
+      "packed": false,
+      "anchors": []
+    },
+    "21998095": {
+      "packed": true,
+      "anchors": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "cutoff_dates": [
+        "2018-08-19",
+        "2018-08-20",
+        "2018-08-21",
+        "2018-08-22"
+      ]
+    },
+    "21998230": {
+      "packed": true,
+      "anchors": []
+    },
+    "21998264": {
+      "packed": true,
+      "anchors": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "cutoff_dates": [
+        "2018-08-18",
+        "2018-08-19",
+        "2018-08-20",
+        "2018-08-21"
+      ]
+    },
+    "21998287": {
+      "packed": false,
+      "anchors": []
+    },
+    "21999381": {
+      "packed": true,
+      "anchors": [
+        5,
+        6
+      ],
+      "cutoff_dates": [
+        "2018-08-28",
+        "2018-08-29"
+      ]
+    },
+    "22141509": {
+      "packed": true,
+      "anchors": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cutoff_dates": [
+        "2018-09-18",
+        "2018-09-19",
+        "2018-09-20",
+        "2018-09-21",
+        "2018-09-22"
+      ]
+    },
+    "22343661": {
+      "packed": true,
+      "anchors": []
+    },
+    "22343688": {
+      "packed": true,
+      "anchors": [
+        4
+      ],
+      "cutoff_dates": [
+        "2018-11-11"
+      ]
+    },
+    "22712904": {
+      "packed": true,
+      "anchors": []
+    },
+    "22712973": {
+      "packed": true,
+      "anchors": []
+    },
+    "23036806": {
+      "packed": false,
+      "anchors": []
+    },
+    "23036871": {
+      "packed": false,
+      "anchors": []
+    },
+    "23159836": {
+      "packed": false,
+      "anchors": []
+    },
+    "23160475": {
+      "packed": true,
+      "anchors": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "cutoff_dates": [
+        "2019-08-07",
+        "2019-08-08",
+        "2019-08-09",
+        "2019-08-10"
+      ]
+    },
+    "23410594": {
+      "packed": true,
+      "anchors": [
+        4
+      ],
+      "cutoff_dates": [
+        "2019-10-26"
+      ]
+    },
+    "23860939": {
+      "packed": true,
+      "anchors": []
+    },
+    "24103581": {
+      "packed": false,
+      "anchors": []
+    },
+    "24104631": {
+      "packed": true,
+      "anchors": [
+        4,
+        5
+      ],
+      "cutoff_dates": [
+        "2020-06-29",
+        "2020-06-30"
+      ]
+    },
+    "24191347": {
+      "packed": true,
+      "anchors": [
+        4,
+        5,
+        6
+      ],
+      "cutoff_dates": [
+        "2020-07-25",
+        "2020-07-26",
+        "2020-07-27"
+      ]
+    },
+    "24191376": {
+      "packed": true,
+      "anchors": [
+        4
+      ],
+      "cutoff_dates": [
+        "2020-07-07"
+      ]
+    },
+    "24191393": {
+      "packed": false,
+      "anchors": []
+    },
+    "24191418": {
+      "packed": true,
+      "anchors": [
+        4,
+        5,
+        6
+      ],
+      "cutoff_dates": [
+        "2020-08-04",
+        "2020-08-05",
+        "2020-08-06"
+      ]
+    },
+    "24191427": {
+      "packed": true,
+      "anchors": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "cutoff_dates": [
+        "2020-07-16",
+        "2020-07-17",
+        "2020-07-18",
+        "2020-07-19"
+      ]
+    },
+    "24332676": {
+      "packed": false,
+      "anchors": []
+    },
+    "24332702": {
+      "packed": true,
+      "anchors": [
+        4,
+        5
+      ],
+      "cutoff_dates": [
+        "2020-08-20",
+        "2020-08-21"
+      ]
+    },
+    "24332760": {
+      "packed": true,
+      "anchors": [
+        4
+      ],
+      "cutoff_dates": [
+        "2020-08-21"
+      ]
+    },
+    "24332783": {
+      "packed": false,
+      "anchors": []
+    },
+    "24332787": {
+      "packed": true,
+      "anchors": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "cutoff_dates": [
+        "2020-08-15",
+        "2020-08-16",
+        "2020-08-17",
+        "2020-08-18"
+      ]
+    },
+    "24332801": {
+      "packed": true,
+      "anchors": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "cutoff_dates": [
+        "2020-08-21",
+        "2020-08-22",
+        "2020-08-23",
+        "2020-08-24"
+      ]
+    },
+    "24332880": {
+      "packed": true,
+      "anchors": [
+        4,
+        6,
+        7
+      ],
+      "cutoff_dates": [
+        "2020-08-30",
+        "2020-09-01",
+        "2020-09-02"
+      ]
+    },
+    "24333270": {
+      "packed": true,
+      "anchors": []
+    },
+    "24333277": {
+      "packed": false,
+      "anchors": []
+    },
+    "24333279": {
+      "packed": true,
+      "anchors": []
+    },
+    "24461421": {
+      "packed": false,
+      "anchors": []
+    },
+    "24461607": {
+      "packed": true,
+      "anchors": [
+        4,
+        5
+      ],
+      "cutoff_dates": [
+        "2020-09-30",
+        "2020-10-01"
+      ]
+    },
+    "24461899": {
+      "packed": true,
+      "anchors": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "cutoff_dates": [
+        "2020-09-06",
+        "2020-09-07",
+        "2020-09-08",
+        "2020-09-09"
+      ]
+    },
+    "24461996": {
+      "packed": false,
+      "anchors": []
+    },
+    "24463187": {
+      "packed": false,
+      "anchors": []
+    },
+    "US_2021_AZ3345510938920210616": {
+      "packed": true,
+      "anchors": [
+        4
+      ],
+      "cutoff_dates": [
+        "2021-06-20"
+      ]
+    },
+    "US_2021_AZ3368910927620210616": {
+      "packed": true,
+      "anchors": [
+        4
+      ],
+      "cutoff_dates": [
+        "2021-06-20"
+      ]
+    },
+    "US_2021_CA3451712013120211011": {
+      "packed": true,
+      "anchors": [
+        6
+      ],
+      "cutoff_dates": [
+        "2021-10-11"
+      ]
+    },
+    "US_2021_CA4086312235520210630": {
+      "packed": true,
+      "anchors": [
+        4
+      ],
+      "cutoff_dates": [
+        "2021-07-03"
+      ]
+    },
+    "US_2021_FL2521008104520210308": {
+      "packed": true,
+      "anchors": []
+    },
+    "US_2021_ID4663811466720210707": {
+      "packed": true,
+      "anchors": []
+    },
+    "US_2021_MT4714310953420211004": {
+      "packed": true,
+      "anchors": []
+    },
+    "US_2021_NM3323810847220210520": {
+      "packed": true,
+      "anchors": []
+    },
+    "US_2021_NM3340210587120210426": {
+      "packed": true,
+      "anchors": []
+    },
+    "US_2021_NM3344410803520210514": {
+      "packed": true,
+      "anchors": []
+    },
+    "US_2021_NM3676810505920211120": {
+      "packed": true,
+      "anchors": []
+    },
+    "US_2021_WA4856812048820210708": {
+      "packed": true,
+      "anchors": []
+    },
+    "blue_ridge_fire": {
+      "packed": true,
+      "anchors": [
+        4
+      ],
+      "cutoff_dates": [
+        "2020-10-30"
+      ]
+    },
+    "calfcanyon_fire": {
+      "packed": true,
+      "anchors": []
+    },
+    "camp_fire": {
+      "packed": true,
+      "anchors": [
+        4
+      ],
+      "cutoff_dates": [
+        "2018-11-12"
+      ]
+    },
+    "carr_fire": {
+      "packed": true,
+      "anchors": [
+        4
+      ],
+      "cutoff_dates": [
+        "2018-07-27"
+      ]
+    },
+    "chuckegg_creek_fire": {
+      "packed": true,
+      "anchors": []
+    },
+    "creek_fire": {
+      "packed": true,
+      "anchors": [
+        4
+      ],
+      "cutoff_dates": [
+        "2020-09-09"
+      ]
+    },
+    "dixie_fire": {
+      "packed": true,
+      "anchors": [
+        4
+      ],
+      "cutoff_dates": [
+        "2021-07-18"
+      ]
+    },
+    "double_creek_fire": {
+      "packed": true,
+      "anchors": []
+    },
+    "eagle_bluff_fire": {
+      "packed": true,
+      "anchors": []
+    },
+    "elephant_hill_fire": {
+      "packed": true,
+      "anchors": []
+    },
+    "lytton_fire": {
+      "packed": true,
+      "anchors": []
+    },
+    "mosquito_fire": {
+      "packed": true,
+      "anchors": []
+    },
+    "sparks_lake_fire": {
+      "packed": true,
+      "anchors": []
+    },
+    "swedish_fire": {
+      "packed": true,
+      "anchors": []
+    },
+    "sydney_fire": {
+      "packed": true,
+      "anchors": []
+    },
+    "thomas_fire": {
+      "packed": true,
+      "anchors": []
+    },
+    "tubbs_fire": {
+      "packed": true,
+      "anchors": []
+    }
+  },
+  "scope": "All eligible unseen event IDs. Event ID exclusion alone does not rule out spatial or temporal overlap."
+}

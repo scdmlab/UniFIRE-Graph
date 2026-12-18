@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>__TITLE__ · TS-SatFire</title>
+<style>
+:root{--ink:#173337;--sub:#546c73;--line:#d6e2e1;--green:#066854;--tint:#ecf7f3;--gold:#93540c}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f6;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1600px;padding:20px clamp(12px,2.5vw,40px);margin:auto}
+header,.controls,.heading,.toggle,.barhead,summary,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.barhead,footer{justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font-size:23px;letter-spacing:.03em}
+h2{font-size:16px}
+small,footer,.hint,.meta{font-size:12px;color:var(--sub)}
+.meta{text-align:right}
+.meta b{color:var(--green)}
+.heading:before{content:"";width:5px;height:24px;border-radius:3px;background:#cf6a27}
+.brand{color:var(--green);font-weight:650}
+header a{color:var(--green);font-size:13px;text-underline-offset:3px}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;margin-top:14px;overflow:hidden}
+#progress{display:grid;grid-template-columns:repeat(4,1fr);padding:15px 0}
+#progress>div{padding:0 20px}
+#progress>div+div{border-left:1px solid var(--line)}
+.barhead{font-size:13px;gap:5px}
+.barhead span{color:var(--sub)}
+.barhead b{font-size:15px}
+progress{width:100%;height:6px;display:block;margin:9px 0 5px;appearance:none;border:none;border-radius:4px;overflow:hidden;background:#e8eeef;accent-color:var(--green)}
+progress::-webkit-progress-bar{background:#e8eeef}
+progress::-webkit-progress-value{background:#0d8271}
+progress::-moz-progress-bar{background:#0d8271}
+.toolbar{padding:13px 16px 10px}
+.toggle{gap:2px;background:#eef3f3;border-radius:8px;padding:3px}
+button,input,select{font:inherit;color:inherit;border:1px solid #c9d8d9;border-radius:7px;background:white;padding:6px 10px;min-height:34px}
+select,button,summary{cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}
+button{font-weight:600;font-size:13px}
+.toggle button{border:0;background:none;color:var(--sub);min-height:30px;padding:5px 12px}
+.toggle button[aria-pressed=true]{background:var(--green);color:white}
+:focus-visible{outline:3px solid #de8d36;outline-offset:2px}
+#scope{margin-left:auto}
+summary{padding:12px 16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"展开 ＋";font-size:12px;color:var(--green);font-weight:600;margin-left:auto}
+details[open] summary:after{content:"收起 －"}
+.badge{color:var(--green);background:var(--tint);padding:2px 7px;font-size:12px;border-radius:5px;font-weight:600;white-space:nowrap}
+.note{font-size:12px;color:var(--sub);padding:0 16px 12px}
+.note p+p{margin-top:5px}
+#pairs{border-block:1px solid var(--line);background:#fbfdfc}
+#mainEffect{font-weight:650}
+.controls{padding:13px 16px;gap:10px}
+input{width:200px;flex:1;max-width:360px}
+label{font-size:13px;color:var(--sub);white-space:nowrap}
+label select{margin-left:5px;color:var(--ink)}
+#reset{color:var(--green)}
+.caption{padding:0 16px 10px;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--sub);font-size:12px}
+.scroll{overflow:auto;scrollbar-color:#b8cbcb #eff3f2;scrollbar-width:thin}
+#results{max-height:max(360px,calc(100vh - 385px));border-block:1px solid var(--line)}
+table{width:100%;border-spacing:0;white-space:nowrap;font-size:13px;text-align:right}
+#scores{min-width:1120px}
+th,td{padding:10px 9px;border-bottom:1px solid #e4ebec}
+tr:last-child td,tr:last-child th[scope=row]{border-bottom:0}
+th{font-weight:600}
+th:first-child,td:first-child{text-align:left;padding-left:16px}
+th:last-child,td:last-child{padding-right:16px}
+thead th{background:#eaf0f1;color:#39565d;position:sticky;top:0;z-index:2}
+thead th:first-child,tbody th{position:sticky;left:0;box-shadow:1px 0 #e3e9ea}
+thead th:first-child{z-index:3}
+tbody th{background:white;z-index:1;font-family:Consolas,"Microsoft YaHei",monospace}
+tbody tr:nth-child(even),tbody tr:nth-child(even) th{background:#fafcfc}
+th.ba,td.ba{background:#e2f3ef;color:#085e50}
+td.ba{background:#f0faf7;font-weight:650}
+td.total{font-weight:650;border-left:1px solid var(--line)}
+tbody tr:hover td,tbody tr:hover th{background:#e6f2f4}
+td.na{font-weight:400;color:#8b9fa2}
+td small{margin-left:5px}
+td.pending{color:var(--sub)}
+td.partial{color:var(--gold)}
+td.complete{color:var(--green)}
+th .badge{margin-left:7px;font:11px "Microsoft YaHei",sans-serif;padding:2px 4px}
+#noResults{text-align:center;padding:24px;color:var(--sub)}
+#contrasts{min-width:840px}
+#contrasts th,#contrasts td{padding-block:7px}
+#contrasts td:nth-child(2){font-weight:650}
+footer{margin:12px 2px}
+@media(max-width:1050px){
+  #progress{grid-template-columns:repeat(2,1fr);row-gap:15px}
+  #progress>div:nth-child(3){border:0}
+  #scope{margin-left:0}
+  .meta{text-align:left}
+  #results{max-height:65vh}
+}
+@media(max-width:620px){
+  main{padding:12px 8px}
+  h1{font-size:19px}
+  #progress>div{padding:0 12px}
+  .controls,.toolbar,summary{padding-inline:10px;gap:8px}
+  .heading{gap:7px}
+  .toggle button{padding-inline:8px}
+  input{min-width:100%}
+  th:first-child{padding-left:8px}
+  tbody th{white-space:normal;overflow-wrap:anywhere;max-width:135px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="heading"><h1>__TITLE__</h1><span class="brand">TS-SatFire</span>__NAV__</div>
+    <div class="meta"><b id="phase"></b><div id="devices"></div><div id="stamp"></div></div>
+  </header>
+  <noscript>请启用浏览器的 JavaScript 以查看内嵌数据。此页面无需联网。</noscript>
+  <section id="progress" class="panel" aria-label="全计划完成率"></section>
+  <section class="panel">
+    <div class="toolbar heading">
+      <h2>评估方案</h2>
+      <div class="toggle" role="group" aria-label="切换评估方案">
+        <button id="oof" aria-pressed="true">空间折外 · 40 场</button>
+        <button id="val" aria-pressed="false">原七场 · 开发集</button>
+      </div>
+      <span id="scope" class="hint"></span>
+    </div>
+    <details id="pairs">
+      <summary><span class="badge" id="kind"></span><b id="pairName"></b><span id="mainEffect"></span><small id="primaryLabel"></small></summary>
+      <div class="note">配对差值按前者减后者计算，单位为百分点。误报率差为负表示误报减少。此处始终使用当前方案的全部种子与时长，不随下方筛选变化。</div>
+      <div class="scroll">
+        <table id="contrasts" aria-label="非空口径配对比较">
+          <thead><tr id="pairHeaders"><th>模型对照</th></tr></thead>
+          <tbody id="pairRows"></tbody>
+        </table>
+      </div>
+    </details>
+    <div class="controls">
+      <input type="search" id="query" aria-label="搜索模型" placeholder="搜索模型，如 Separate" autocomplete="off">
+      <label>历史<select id="day"><option value="all">六时长均值</option></select></label>
+      <label>种子<select id="seed"><option value="all">五种子均值</option></select></label>
+      <label>IoU 口径<select id="mode"><option value="nonempty">真值非空</option><option value="legacy">空并集计 1</option><option value="zero">空并集计 0</option></select></label>
+      <label>进度<select id="status"><option value="all">全部</option><option value="done">已完整</option><option value="wait">未完整</option></select></label>
+      <button id="reset">重置筛选</button>
+    </div>
+    <div class="caption"><b id="shown" role="status"></b><span>指标单位为 %，空组误报率越低越好。完整种子数与记录数按当前方案统计。</span><span>— 尚未收齐五个种子　·　无样本 分母为零</span></div>
+    <div class="scroll" id="results" tabindex="0" aria-label="结果表，可横向或纵向滚动">
+      <table id="scores" aria-label="各系统分任务得分">
+        <thead><tr>
+          <th>模型 / 系统</th><th>完整种子 · 记录</th><th id="baHead" title="过火面积制图">BA</th><th title="活动火检测">AF</th>
+          <th title="火锋演进，五个预测日等权">FFPM</th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th>
+          <th title="有误报的空组数 / 全部空组数">空组误报率 ↓</th><th id="totalHead">综合</th>
+        </tr></thead>
+        <tbody id="modelRows"></tbody>
+      </table>
+      <p id="noResults" hidden>未找到符合条件的模型。可重置筛选后再试。</p>
+    </div>
+    <details>
+      <summary><b>如何读表</b><small id="sources"></small></summary>
+      <div class="note">
+        <p>五个预定种子全部保留，按计划顺序列出模型。每个方案分别核查，只有固定末轮、所有评估折与六种历史长度都齐全时才显示分数。单个种子仅供查看。单日输入是同一截止日的最后一帧，不能代表起火第一天。</p>
+        <p>单条记录对应一个来源、一个折、一个种子与一个历史长度。__NOTE__Separate 合并 AF、BA、蔓延三个专项模型各自负责的通道，记录数是单模型的三倍。</p>
+        <p>每场先合并截止日的 TP、FP、FN，再计算 IoU。默认只对该通道有真值正例的火场等权平均。另两个口径都保留全部火场，仅改变空并集分值。D1 至 D5 表示未来第 1 至 5 天，五日等权得到 FFPM，AF、BA 与 FFPM 等权得到综合分。</p>
+        <p>误报按火场、预测日、历史长度、种子分组。真值没有新增，但预测有至少一个新增像素，即计为误报组。括号内为误报组数与空组总数。切换 IoU 口径不改变误报率。</p>
+        <p id="methods"></p>
+        <p id="hardware"></p>
+      </div>
+    </details>
+  </section>
+  <footer><span id="plan"></span><span>离线快照 · 同步生成新文件后刷新页面查看</span></footer>
+</main>
+<script id="snapshot" type="application/json">__SNAPSHOT__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("snapshot").textContent);
+const $ = id => document.getElementById(id);
+const {info,systems,swin} = data;
+const primary=swin?"nonempty_composite":"nonempty_ba";
+const measures=swin?["综合","BA"]:["BA","综合"];
+const pairFields=swin?[primary,"interval","nonempty_af","nonempty_ba","nonempty_ffpm","alarm_rate"]:
+                      [primary,"interval","nonempty_af","nonempty_ffpm","alarm_rate","nonempty_composite"];
+const count = n => n.toLocaleString("zh-CN");
+const idx = Object.fromEntries(data.fields.map((k,i)=>[k,i]));
+const normal = s => s.toLowerCase().replace(/[\s._-]+/g,"");
+const fmt = (n,d=3) => n == null ? "无样本" : n.toFixed(d);
+const delta = n => n == null ? "无样本" : (n >= .00005 ? "+" : "") + fmt(Math.abs(n)<.00005 ? 0 : n,4);
+const ci = m => m[1] == null || m[2] == null ? "无有效区间" : "["+fmt(m[1],4)+", "+fmt(m[2],4)+"]";
+let split = "oof";
+function add(parent,tag,value,cls=""){
+  const elem=document.createElement(tag);
+  elem.className=cls;
+  if(value!==null) elem.textContent=value;
+  parent.appendChild(elem);
+  return elem;
+}
+function bar(title,n,total,subtitle){
+  const block=add($("progress"),"div",null);
+  const head=add(block,"div",null,"barhead");
+  add(head,"span",title);
+  add(head,"b",count(n)+" / "+count(total));
+  const line=add(block,"progress",null);
+  line.setAttribute("aria-label",title);
+  line.max=total;
+  line.value=n;
+  const pct=n===total ? "100" : (Math.floor(n/total*10000)/100).toFixed(2);
+  add(block,"small",pct+"%　"+subtitle);
+}
+function setup(){
+  $("primaryLabel").textContent=(swin?"非空综合":"非空 BA")+" · 五种子与六时长均值";
+  $(swin?"totalHead":"baHead").className="ba";
+  const side=swin?["BA","FFPM","空组误报率"]:["FFPM","空组误报率",measures[1]];
+  for(const label of ["Δ "+measures[0],measures[0]+" 差的 95% 区间","Δ AF",...side.map(q=>"Δ "+q)])
+    add($("pairHeaders"),"th",label);
+  if(swin) $("pairs").open=true;
+  const phases={Running:"运行中",Pending:"排队中",Failed:"失败",Succeeded:"已完成",Unknown:"未知"};
+  const status=Object.entries(info.counts||{}).map(([k,v])=>(phases[k]||k)+" "+v);
+  $("phase").textContent=info.complete?"全部收齐":("尚未收齐"+(status.length?"　Pod · "+status.join(" / "):""));
+  $("devices").textContent=Object.entries(info.devices||{}).map(([k,n])=>k+" × "+n).join("　");
+  const devices=Object.entries(info.gpu_fits||{}).map(([k,n])=>k+" "+n+" 次").join("，");
+  $("hardware").textContent=(devices?"各型号完成的拟合数按末轮设备统计。"+devices+"。":"")+
+    (swin?"":"独立的二维实验可使用不同卡型，低精度计算可能存在设备差异。");
+  $("stamp").textContent="生成时间　"+new Date(info.at).toISOString().slice(0,19).replace("T"," ")+" UTC";
+  $("plan").textContent="计划 "+data.plan+"　·　固定末轮　·　种子 "+data.seeds.join(" / ");
+  bar("训练任务",info.fits,info.target,swin?"联合 1 组，专项 3 组":data.pretrain?"含预训练，校准复用权重":"校准复用权重");
+  bar("已核对记录",info.received,info.expected,data.sources+" 个记录来源");
+  bar("空间折外",info.oof,systems.length,"完整系统 · 5 折");
+  bar("原七场",info.val,systems.length,"完整系统 · 仅供开发核查");
+  $("sources").textContent=data.sources+" 个来源合为 "+systems.length+" 个系统"+(swin?"":"，含 "+data.calibrated.length+" 组校准");
+  $("methods").textContent="主比较为空间折外 "+data.mainPair.join(" 减 ")+" 的非空"+measures[0]+"，其余用作描述。配对区间基于 "+count(data.boot)+" 次重抽。空间折外按地理分量、分量内火场分层重抽，原七场按火场重抽，另交叉重抽种子。两侧共用抽样，去除分母为零的重抽后取第 2.5 和 97.5 百分位。两个方案均不能视为独立外部验证。";
+  for(const d of data.days) add($("day"),"option",d+" 天").value=d;
+  for(const s of data.seeds) add($("seed"),"option",s).value=s;
+}
+function compare(){
+  const oof=split==="oof";
+  for(const k of ["oof","val"]) $(k).setAttribute("aria-pressed",String(k===split));
+  $("scope").textContent=oof?"每折评估 8 场 · 24 个地理分量":"40 场训练，原七场评估 · 仅作开发核查";
+  $("pairs").hidden=!data.pairs.length;
+  $("pairRows").replaceChildren();
+  data.pairs.forEach(([a,b],i)=>{
+    const e=data.effects[split][i], effect=e[primary];
+    const name=data.external[b] && a===data.mainPair[0] ? "Unified Graph − Unified "+data.external[b] : a+" − "+b;
+    if(i===0){
+      $("kind").textContent=oof && a===data.mainPair[0] && b===data.mainPair[1]?"主比较":"描述性比较";
+      $("pairName").textContent=name;
+      $("mainEffect").textContent=!effect?"待双方收齐":effect[0]===null?"无样本":delta(effect[0])+" 个百分点 · 95% 区间 "+ci(effect);
+    }
+    const tr=add($("pairRows"),"tr",null);
+    add(tr,"th",name).scope="row";
+    for(const metric of pairFields){
+      const m=metric==="interval"?effect:e[metric];
+      const td=add(tr,"td",!m?"—":metric==="interval"?ci(m):delta(m[0]),m?"":"na");
+      if(m) td.title="95% 区间 "+ci(m)+"，有效重抽 "+count(m[3])+" 次";
+    }
+  });
+}
+function results(){
+  const q=normal($("query").value), mode=$("mode").value, status=$("status").value;
+  const slot=$("day").value+":"+$("seed").value;
+  const fields=["ba","af","ffpm","d1","d2","d3","d4","d5","alarm","composite"];
+  const rows=$("modelRows");
+  rows.replaceChildren();
+  let shown=0, done=0;
+  for(const model of systems){
+    const entry=data.tables[split][model], cal=data.calibrated.includes(model), sep=model===data.separate;
+    const unified=data.external[model] || (!swin && model===data.mainPair[0]?"Graph":"");
+    const extra=cal?"校准":sep?"专项 合成 "+data.specialistKeys.join(" "):unified?"Unified "+unified:"";
+    if(!normal(model+" "+extra).includes(q) || (status==="done"&&!entry.complete) || (status==="wait"&&entry.complete)) continue;
+    shown++;
+    if(entry.complete) done++;
+    const tr=add(rows,"tr",null);
+    const name=add(tr,"th",model);
+    name.scope="row";
+    if(unified) add(name,"small","Unified "+unified);
+    if(cal||sep){
+      add(name,"span",cal?"校准":"合成","badge");
+      name.title=cal?"复用 V9 Focus 第 16 轮权重":"合并三个专项模型的有效通道";
+    }
+    const state=entry.complete?"complete":entry.n?"partial":"pending";
+    const progress=add(tr,"td",entry.seeds+"/"+data.seeds.length,state);
+    add(progress,"small",entry.n+"/"+entry.total);
+    const scores=entry.scores[slot];
+    for(const k of fields){
+      const style=("nonempty_"+k===primary?"ba":"")+(k==="composite"?" total":"");
+      const key=k==="alarm"?"alarm_rate":mode+"_"+k;
+      const value=scores?scores[idx[key]]:null;
+      const cell=add(tr,"td",!scores?"—":fmt(value),style+(value===null?" na":""));
+      cell.title=!scores?"当前方案尚未收齐":value===null?"分母为零":String(value)+"%";
+      if(k==="alarm" && value!==null) add(cell,"small","("+scores[idx.alarm_groups]+"/"+scores[idx.empty_groups]+")");
+    }
+  }
+  $("shown").textContent="显示 "+shown+" / "+systems.length+" 个系统，已完整 "+done+" 个";
+  $("noResults").hidden=shown>0;
+  $("results").scrollTop=0;
+}
+function refresh(){compare();results()}
+for(const k of ["oof","val"]) $(k).onclick=()=>{split=k;refresh()};
+for(const k of ["day","seed","mode","status"]) $(k).onchange=results;
+$("query").oninput=results;
+$("reset").onclick=()=>{
+  $("query").value="";
+  for(const k of ["day","seed","mode","status"]) $(k).selectedIndex=0;
+  results();
+};
+setup();
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+﻿system,task,seed,model,loss,physics,source,epochs,best_epoch,validation_target,validation_score,run_id
+Unified Graph,joint,42,graph,bce_dice,none,nrp,40,12,All tasks,0.43905802704957964,joint/42_graph_bce_dice_none
+Unified Graph,joint,43,graph,bce_dice,none,nrp,40,29,All tasks,0.4541333330777791,joint/43_graph_bce_dice_none
+Unified Graph,joint,45,graph,bce_dice,none,nrp,40,22,All tasks,0.46600202729228596,joint/45_graph_bce_dice_none
+Separate Graph,af,42,graph,bce_dice,none,nrp,40,33,AF,0.660827498106358,af/42_graph_bce_dice_none
+Separate Graph,af,43,graph,bce_dice,none,nrp,40,24,AF,0.660289393759769,af/43_graph_bce_dice_none
+Separate Graph,af,45,graph,bce_dice,none,nrp,40,20,AF,0.6735954858047524,af/45_graph_bce_dice_none
+Separate Graph,ba,42,graph,bce_dice,none,nrp,40,16,BA,0.6184418137209368,ba/42_graph_bce_dice_none
+Separate Graph,ba,43,graph,bce_dice,none,nrp,40,16,BA,0.618050657761229,ba/43_graph_bce_dice_none
+Separate Graph,ba,45,graph,bce_dice,none,nrp,40,10,BA,0.6130060563913994,ba/45_graph_bce_dice_none
+Separate Graph,front,42,graph,bce_dice,none,nrp,40,12,Growth,0.1589848438991973,front/42_graph_bce_dice_none
+Separate Graph,front,43,graph,bce_dice,none,nrp,40,31,Growth,0.1490529480835546,front/43_graph_bce_dice_none
+Separate Graph,front,45,graph,bce_dice,none,nrp,40,25,Growth,0.15808478711089916,front/45_graph_bce_dice_none

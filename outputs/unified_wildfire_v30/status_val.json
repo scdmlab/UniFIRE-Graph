@@ -1,0 +1,46 @@
+[
+  {
+    "pod": "tang-wfv30-ec2304c020-val-0-mgblr",
+    "phase": "Succeeded",
+    "node": "gpn-fiona-mizzou-5.rnet.missouri.edu",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED 0",
+    "seconds_per_epoch": 4.09,
+    "tests": 0
+  },
+  {
+    "pod": "tang-wfv30-ec2304c020-val-1-z4rcl",
+    "phase": "Succeeded",
+    "node": "gpengine-uams.areon.net",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED 1",
+    "seconds_per_epoch": 3.98,
+    "tests": 0
+  },
+  {
+    "pod": "tang-wfv30-ec2304c020-val-2-hbkgc",
+    "phase": "Succeeded",
+    "node": "node-1-1.sdsc.optiputer.net",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED 2",
+    "seconds_per_epoch": 4.09,
+    "tests": 0
+  },
+  {
+    "pod": "tang-wfv30-ec2304c020-val-3-mpxhr",
+    "phase": "Succeeded",
+    "node": "gpn-fiona-mizzou-5.rnet.missouri.edu",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED 3",
+    "tests": 0
+  },
+  {
+    "pod": "tang-wfv30-ec2304c020-val-4-6x8hw",
+    "phase": "Succeeded",
+    "node": "gpengine-uams.areon.net",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED 4",
+    "seconds_per_epoch": 3.99,
+    "tests": 0
+  }
+]

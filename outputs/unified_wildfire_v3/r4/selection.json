@@ -1,0 +1,13 @@
+{
+  "id": "0fe5b1ef26138675",
+  "ids": [
+    "42_memory_after_bce_dice_arrival_d4",
+    "42_memory_self_bce_dice_arrival_d4",
+    "43_memory_after_bce_dice_arrival_d4",
+    "43_memory_self_bce_dice_arrival_d4",
+    "45_memory_after_bce_dice_arrival_d4",
+    "45_memory_self_bce_dice_arrival_d4"
+  ],
+  "model": "memory_after",
+  "met": false
+}

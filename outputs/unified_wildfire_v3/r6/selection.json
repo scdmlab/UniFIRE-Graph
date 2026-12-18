@@ -1,0 +1,13 @@
+{
+  "id": "705e6994a333142a",
+  "ids": [
+    "42_persist_local_bce_dice_arrival_d4",
+    "42_persist_self_bce_dice_arrival_d4",
+    "43_persist_local_bce_dice_arrival_d4",
+    "43_persist_self_bce_dice_arrival_d4",
+    "45_persist_local_bce_dice_arrival_d4",
+    "45_persist_self_bce_dice_arrival_d4"
+  ],
+  "model": "persist_local",
+  "met": false
+}

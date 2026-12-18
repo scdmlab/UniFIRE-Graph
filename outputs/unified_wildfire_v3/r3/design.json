@@ -1,0 +1,7 @@
+{
+  "source": "directed_v3.py",
+  "models": ["directed_self", "directed_time", "directed_space"],
+  "base": "bce_dice",
+  "physics": "arrival",
+  "aug": "d4"
+}

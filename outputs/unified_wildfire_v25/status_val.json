@@ -1,0 +1,45 @@
+[
+  {
+    "pod": "tang-wfv25-9806ccb86b-val-0-vl7mc",
+    "phase": "Succeeded",
+    "node": "node-2-2.sdsc.optiputer.net",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED 0",
+    "seconds_per_epoch": 2.57,
+    "tests": 0
+  },
+  {
+    "pod": "tang-wfv25-9806ccb86b-val-1-r5v8c",
+    "phase": "Pending",
+    "node": null,
+    "latest": "queued"
+  },
+  {
+    "pod": "tang-wfv25-9806ccb86b-val-2-twx6r",
+    "phase": "Pending",
+    "node": null,
+    "latest": "queued"
+  },
+  {
+    "pod": "tang-wfv25-9806ccb86b-val-3-mrskk",
+    "phase": "Pending",
+    "node": null,
+    "latest": "queued"
+  },
+  {
+    "pod": "tang-wfv25-9806ccb86b-val-4-tgkp7",
+    "phase": "Succeeded",
+    "node": "nautilus-it-gpu07.fullerton.edu",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "latest": "FINISHED 4",
+    "seconds_per_epoch": 2.47,
+    "tests": 0
+  },
+  {
+    "pod": "tang-wfv25-9806ccb86b-val-5-dmp5b",
+    "phase": "Succeeded",
+    "node": "k8s-a100-01.suncorridor.org",
+    "latest": "to retrieve container logs for containerd://9936847ab4367b98576fbfa10d880d44159082326ac90fb56dd614bbda53796c",
+    "tests": 0
+  }
+]

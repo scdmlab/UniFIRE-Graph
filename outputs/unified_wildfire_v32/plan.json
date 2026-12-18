@@ -1,0 +1,129 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "epochs": 40,
+  "lr": 0.0006,
+  "validate_every": 2,
+  "version": 32,
+  "reference": "364a5abc868afca6",
+  "arms": [
+    "stop_af",
+    "stop_ba",
+    "stop_both"
+  ],
+  "lanes": 3,
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "stop_af",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_stop_af"
+    },
+    {
+      "seed": 42,
+      "kind": "stop_ba",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_stop_ba"
+    },
+    {
+      "seed": 42,
+      "kind": "stop_both",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_stop_both"
+    },
+    {
+      "seed": 43,
+      "kind": "stop_af",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_stop_af"
+    },
+    {
+      "seed": 43,
+      "kind": "stop_ba",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_stop_ba"
+    },
+    {
+      "seed": 43,
+      "kind": "stop_both",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_stop_both"
+    },
+    {
+      "seed": 45,
+      "kind": "stop_af",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_stop_af"
+    },
+    {
+      "seed": 45,
+      "kind": "stop_ba",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_stop_ba"
+    },
+    {
+      "seed": 45,
+      "kind": "stop_both",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_stop_both"
+    }
+  ],
+  "train": "Train V8 Message from scratch, changing only the backward routes from state into the current AF and BA logits. Keep center and 9x9 probabilities in every forward. Reuse the archived linked condition.",
+  "hypothesis": "Can reading current fire probabilities without backpropagating through the AF state input protect AF while maintaining growth skill?",
+  "target": "Primary: stop_af minus V8 Message AF on the original development split. Report BA, FFPM, positive growth, empty alarms, composite, AF and BA stop effects, interaction, V11, seed, history, per-event and pooled checks. Never tune on held folds.",
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "universal_v8.py": "1b7b07df755378ef3933ee63989438d357692a42e6cb88d6b339feb1151defad",
+    "worker_v32.py": "044233fbadbbe396fd470030bd82cfc555df04a954534fa4b657f961b82ddda5",
+    "universal_v32.py": "3f2a833bb310e69031382b1050f4e760012606186cbd4038bb66f90f0c3b6308"
+  },
+  "id": "7d909efa8ec687ed",
+  "plan_id": "7d909efa8ec687ed"
+}

@@ -1,0 +1,24 @@
+{
+  "batch": 4,
+  "setup_seconds": 1.585465316000409,
+  "epoch_seconds": {
+    "disk": [
+      10.831515861000298,
+      10.79503342299904
+    ],
+    "gpu": [
+      3.70768702299938,
+      3.6648909529994853
+    ]
+  },
+  "speedup": 2.9333768126161175,
+  "train_windows": 419,
+  "validation_windows": 73,
+  "verified_all_batches": true,
+  "mean_gpu_utilization": {
+    "disk": 34.56818181818182,
+    "gpu": 71.625
+  },
+  "peak_allocated_GiB": 3.752981662750244,
+  "protocol": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a"
+}

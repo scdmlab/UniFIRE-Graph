@@ -1,0 +1,92 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "tang-wf-task-sharing-v1",
+    "namespace": "scdmlab",
+    "labels": {
+      "scdmlab/member": "tang",
+      "app.kubernetes.io/part-of": "tang-wf-task-sharing"
+    }
+  },
+  "spec": {
+    "backoffLimit": 2,
+    "template": {
+      "metadata": {
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wf-task-sharing"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "training",
+            "image": "pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime",
+            "command": [
+              "python",
+              "-u",
+              "/study/task_sharing.py"
+            ],
+            "env": [
+              {
+                "name": "NODE_NAME",
+                "valueFrom": {
+                  "fieldRef": {
+                    "fieldPath": "spec.nodeName"
+                  }
+                }
+              },
+              {
+                "name": "OMP_NUM_THREADS",
+                "value": "2"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "2",
+                "memory": "12Gi",
+                "ephemeral-storage": "8Gi",
+                "nvidia.com/a100": "1"
+              },
+              "limits": {
+                "cpu": "2",
+                "memory": "12Gi",
+                "ephemeral-storage": "8Gi",
+                "nvidia.com/a100": "1"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "project",
+                "mountPath": "/workspace"
+              },
+              {
+                "name": "code",
+                "mountPath": "/study",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "project",
+            "persistentVolumeClaim": {
+              "claimName": "tang-unified-wildfire-v1"
+            }
+          },
+          {
+            "name": "code",
+            "configMap": {
+              "name": "tang-wf-task-sharing-code-v1"
+            }
+          }
+        ]
+      }
+    },
+    "suspend": true
+  }
+}

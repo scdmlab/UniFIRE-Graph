@@ -1,0 +1,4 @@
+run_id,epoch,sha256,file,status
+A_-2_42_v35.center,30,ae207e80e1c0014a44b1ae5adea8827fb280d5908884ea9cd232a1e2e2e3638d,checkpoints/A_-2_42_v35.center.pt,verified
+B_-2_1001_v6.space,36,b8b428047ec23b3822dc54a045b8b84bd99eeffb5f32efb7f3611bcbb574b984,checkpoints/B_-2_1001_v6.space.pt,verified
+B_-2_1001_v35.center,36,31b2739b9ec4eaa42a2149e37aecb274d1e65189f54d5694e2c2b178fe973c74,checkpoints/B_-2_1001_v35.center.pt,verified

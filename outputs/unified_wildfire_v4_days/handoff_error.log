@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<project>\data_tools\nrp\handoff_days_v4.py", line 142, in <module>
+    drive(parser.parse_args().release_and_watch)
+  File "<project>\data_tools\nrp\handoff_days_v4.py", line 104, in drive
+    states=resume_lanes(old["id"],new["id"],release)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\data_tools\nrp\handoff_days_v4.py", line 59, in resume_lanes
+    assert safe
+           ^^^^
+AssertionError

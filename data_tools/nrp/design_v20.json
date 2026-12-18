@@ -1,0 +1,10 @@
+{
+  "arms": ["node","uniform","scar","fire","joint","detach","fixed"],
+  "frozen_channels": [2],
+  "epochs": 12,
+  "lr": 0.0015,
+  "extra_files": ["universal_v12.py","universal_v14.py","universal_v15.py","universal_v17.py","universal_v19.py"],
+  "train": "One frozen V8 forward pass plus jointly trained residuals. All arms use V19 node for AF. Factorial BA V14 node vs transport and D2-D5 V17 node vs burn, using corrected AF and BA logits in the late readout with gradients. Arms node, scar, fire, joint form the 2x2. Uniform uses both uniform operators. Detach uses the joint architecture but stops gradients on the new state-to-late edge. Fixed provides original V8 states on that edge. Original V8 front latent and D1 are preserved. Arrival, global clipping and a common checkpoint remain shared in every arm. Same optimizer, initialization, schedule and data. All arms have explicit early supervision.",
+  "hypothesis": "V19 AF gains persisted with only a local residual. V14 and V17 improved BA and late FFPM separately. Can a single checkpoint retain all three gains? Does sending corrected current state to the late graph improve the joint model? Does feedback along this edge help or harm AF and BA?",
+  "target": "Primary model joint, one set of weights per seed for all tasks and histories. Assess mean and 10-day composite versus V8 and V11, plus direct graph contrasts versus node and uniform. Inspect fire and seed robustness, 1-day BA, D1, positive D2-D5 and empty-target FP. Seek higher average and 10-day results, most lengths and consistent seed and leave-one-fire-out differences, with no concealed task loss. Separate the factorial effects of BA and spread propagation from the effects of state exchange (detach minus fixed) and gradient feedback (joint minus detach). Report all controls even if they beat joint. Do not use held-out data."
+}

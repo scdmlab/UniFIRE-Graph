@@ -1,0 +1,13 @@
+{
+  "id": "a4334cbbfd84a0dc",
+  "ids": [
+    "42_scale_hub_bce_dice_arrival_d4",
+    "42_scale_self_bce_dice_arrival_d4",
+    "43_scale_hub_bce_dice_arrival_d4",
+    "43_scale_self_bce_dice_arrival_d4",
+    "45_scale_hub_bce_dice_arrival_d4",
+    "45_scale_self_bce_dice_arrival_d4"
+  ],
+  "model": "scale_hub",
+  "met": false
+}

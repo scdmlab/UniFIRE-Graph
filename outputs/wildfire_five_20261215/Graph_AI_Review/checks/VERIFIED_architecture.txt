@@ -1,0 +1,8 @@
+Inputs: 112 configurations x six lengths = 672 output shape and finiteness checks. V2 initialization checked separately.
+13 calibrations reproduce the direct transform of V9 Focus. AF, BA, D1 unchanged.
+V8 Point and Message agree with zero projection and diverge for a common nonzero projection.
+V27 Both and V33 Message reproduce V8 Message for shared weights. Center keeps AF/BA outputs at fixed weights.
+Center growth-only gradient reaches both current heads. Repeated state inputs yield paired equal kernel gradients.
+V32 affects the intended AF/BA head paths with a growth-only probe. This does not test full arrival gradients.
+All published parameter counts agree.
+PASS on CPU with torch 2.9.0+cu128

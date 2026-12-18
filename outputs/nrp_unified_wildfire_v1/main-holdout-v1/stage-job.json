@@ -1,0 +1,78 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "tang-wf-main-holdout-stage-v1",
+    "namespace": "scdmlab",
+    "labels": {
+      "app.kubernetes.io/part-of": "tang-wf-main-holdout",
+      "scdmlab/member": "tang"
+    }
+  },
+  "spec": {
+    "backoffLimit": 1,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app.kubernetes.io/part-of": "tang-wf-main-holdout",
+          "scdmlab/member": "tang"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "stage",
+            "image": "python:3.11-slim",
+            "command": [
+              "python",
+              "-u",
+              "-c",
+              "import csv,hashlib,json,os,shutil,time\nfrom pathlib import Path\nw=Path('/workspace')\nout=w/'main-holdout-v1'\nout.mkdir(exist_ok=True)\n(out/'weights').mkdir(exist_ok=True)\nprint('Available working bytes',shutil.disk_usage(w).free,flush=True)\nready=out/'READY'\nfor i in range(1800):\n    upload=out/'transport.json'\n    if upload.is_file():\n        meta=json.loads(upload.read_text())\n        plan_path=out/'plan.json'\n        if not plan_path.exists():\n            raise ValueError('missing plan')\n        assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==meta['plan_sha256']\n        plan=json.loads(plan_path.read_text())\n        assert plan['protocol']==json.loads((w/'inbox/gpu_cache_benchmark.json').read_text())['protocol']\n        with (w/'inbox/inventory.csv').open() as f: inv={r['run_id']:r['status'] for r in csv.DictReader(f)}\n        ids=[r['run_id'] for r in plan['runs']]\n        assert len(set(ids))==len(ids)>0\n        from_colab={r for r in ids if inv[r]=='completed'}\n        assert set(meta['weights'])==from_colab\n        for rid in ids:\n            if rid in from_colab:\n                p=out/'weights'/rid/'best.pt'\n                with p.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()\n                assert digest==meta['weights'][rid],rid\n            else:\n                p=w/'runs'/rid/'best.pt'\n                assert p.stat().st_size>0 and json.loads(p.with_name('complete.json').read_text())['protocol']==plan['protocol'],rid\n        stamp=json.dumps({'plan_id':plan['plan_id'],'drive':len(from_colab),'resident':len(ids)-len(from_colab)})\n        ready.with_suffix('.tmp').write_text(stamp)\n        ready.with_suffix('.tmp').replace(ready)\n        print('READY',stamp,flush=True)\n        break\n    time.sleep(2)\nelse: raise TimeoutError('Training weights were not finalized within 60 minutes')"
+            ],
+            "env": [
+              {
+                "name": "NODE_NAME",
+                "valueFrom": {
+                  "fieldRef": {
+                    "fieldPath": "spec.nodeName"
+                  }
+                }
+              },
+              {
+                "name": "OMP_NUM_THREADS",
+                "value": "2"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "memory": "512Mi",
+                "cpu": "1"
+              },
+              "requests": {
+                "memory": "512Mi",
+                "cpu": "1"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "project",
+                "mountPath": "/workspace"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "project",
+            "persistentVolumeClaim": {
+              "claimName": "tang-unified-wildfire-v1"
+            }
+          }
+        ]
+      }
+    },
+    "suspend": false
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "0ade7c2fa11dbee2",
+  "ids": [
+    "42_flux_self_bce_dice_arrival_d4",
+    "42_flux_short_bce_dice_arrival_d4",
+    "43_flux_self_bce_dice_arrival_d4",
+    "43_flux_short_bce_dice_arrival_d4",
+    "45_flux_self_bce_dice_arrival_d4",
+    "45_flux_short_bce_dice_arrival_d4"
+  ],
+  "model": "flux_short",
+  "met": false
+}

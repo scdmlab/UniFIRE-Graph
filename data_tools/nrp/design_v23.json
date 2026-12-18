@@ -1,0 +1,10 @@
+{
+  "arms": ["node","uniform","fire","joint"],
+  "frozen_channels": [2],
+  "epochs": 12,
+  "lr": 0.0015,
+  "extra_files": ["universal_v12.py","universal_v14.py","universal_v15.py","universal_v17.py","universal_v19.py","universal_v20.py"],
+  "train": "Reproduce the V20 initialization, architecture and training for the four prespecified arms. Train all 13681 residual parameters in epochs 1 and 2, then keep the 1848 active head parameters and optimizer state fixed through epoch 12. The BA and late fire branches continue learning. Use one selection criterion and one checkpoint per seed across tasks and lengths. Verify the active weight digest at every epoch from 2 onward, including resume.",
+  "hypothesis": "V19 active-only residuals selected epochs 4,2,1. V20 jointly selected checkpoints can be much later, even with a detached link. A common two-epoch active update schedule, fixed from the V19 median, might preserve AF while BA and D2-D5 keep learning.",
+  "target": "Primary AF contrast V23 joint minus V20 joint on the original validation panel. Also report all task, duration, seed, event, nonempty-growth and empty FP outcomes. Compare joint with same-round node, uniform and fire, then V8 Message and V11 Local. Attribute schedule effects separately from graph effects. No outer-fold tuning, individual seed schedules, per-task checkpoint selection or threshold changes."
+}

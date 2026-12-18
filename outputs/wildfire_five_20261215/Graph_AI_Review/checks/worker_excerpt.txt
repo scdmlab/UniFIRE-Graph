@@ -1,0 +1,119 @@
+five_worker.py / train and evaluate / original one-based line numbers
+
+054  def train(c,p,row,data,root,src):
+055      v,k=row["version"],row["kind"]
+056      spec=recipe(v,k)
+057      run,seed,epochs=row["run_id"],row["seed"],row["epochs"]
+058      assert epochs==spec["epochs"] and epochs>0
+059      path=root/"weights"/(run+".pt")
+060      start=time.monotonic()
+061      initial=None
+062      if src:
+063          parent=root/"weights"/(row["parent"]+".pt")
+064          assert sha(parent)==src["sha256"]
+065          initial=get_weight(parent,p["id"],row["parent"],src["row"]["epochs"])["model"]
+066      torch.manual_seed(seed)
+067      model=build(v,k,c,initial).cuda()
+068      del initial
+069      opt=optimizer(v,k,model)
+070      schedule=torch.optim.lr_scheduler.CosineAnnealingLR(opt,T_max=epochs)
+071      sizes={d:4 for d in DAYS}
+072      history=[]
+073      prev=0.
+074      link=src["sha256"] if src else None
+075      if path.exists():
+076          state=get_weight(path,p["id"],run)
+077          assert state["initial"]==link
+078          model.load_state_dict(state["model"],strict=True)
+079          history,prev,sizes=state["history"],state["elapsed"],state["sizes"]
+080          if state["epoch"]<epochs:
+081              opt.load_state_dict(state["optimizer"])
+082              schedule.load_state_dict(state["scheduler"])
+083          del state
+084          print("RESUME",run,len(history),flush=True)
+085      buffers=ts.tracked_buffers(model) if v=="ts3d" else []
+086      for ep in range(len(history)+1,epochs+1):
+087          rngkey=seed*1000+ep
+088          torch.manual_seed(rngkey)
+089          loader=c["batch_loader"](data,torch.Generator().manual_seed(rngkey))
+090          lengths=p["schedule"]*(len(loader)//7)
+091          assert len(lengths)==len(loader) and len(loader)==(105 if row["fold"]==-1 else 63)
+092          random.Random(rngkey).shuffle(lengths)
+093          rng=random.Random(rngkey)
+094          begin_epoch(v,k,model,ep)
+095          total=0.
+096          for length,batch in zip(lengths,loader):
+097              inputs=batch[:-1]
+098              if spec["aug"]=="d4":
+099                  inputs=_d4(inputs,rng.randrange(8))
+100              x,terrain,y,valid,future,fv=inputs
+101              if v!=2:
+102                  x=x[:,-length:].contiguous()
+103              if v=="ts3d":
+104                  total+=ts.step(model,opt,(x,terrain,y,valid,future,fv),dict(spec,run_id=run),ep,sizes,buffers)
+105                  continue
+106              opt.zero_grad(set_to_none=True)
+107              with torch.autocast("cuda",dtype=torch.bfloat16):
+108                  logits=model(x,terrain)
+109                  short=short_reference(v,k,model,x,terrain)
+110              loss=train_loss(v,k,logits,y,valid,future,fv,ep,short)
+111              loss.backward()
+112              torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)
+113              opt.step()
+114              total+=loss.detach()
+115          schedule.step()
+116          value=float(total)/len(loader)
+117          if not math.isfinite(value):
+118              raise FloatingPointError(run)
+119          history.append(value)
+120          elapsed=prev+time.monotonic()-start
+121          if ep%8==0 or ep==epochs:
+122              item=dict(protocol=p["id"],run_id=run,epoch=ep,model=model.state_dict(),sizes=sizes,
+123                        initial=link,elapsed=elapsed,history=history)
+124              if ep!=epochs:
+125                  item.update(optimizer=opt.state_dict(),scheduler=schedule.state_dict())
+126              c["save_pt"](path,item)
+127              del item
+128          if ep==1 or ep%8==0 or ep==epochs:
+129              print("EPOCH",run,f"{ep}/{epochs}",round(value,6),round(elapsed,1),flush=True)
+130      assert len(history)==epochs
+131      return model.eval(),sha(path),history,sizes,prev+time.monotonic()-start,link
+132  
+133  
+134  @torch.inference_mode()
+135  def evaluate(c,p,row,data,model,sizes):
+136      output={}
+137      targets_for_run=targets(p,row)
+138      if not targets_for_run:
+139          return output
+140      expected={e for e,t in data.rows}
+141      assert len(expected)==(7 if row["fold"]==-1 else 8)
+142      for d in DAYS:
+143          groups={a:{} for a in targets_for_run}
+144          loader=c["batch_loader"](recent(data,d))
+145          if row["version"]=="ts3d":
+146              loader=ts.eval_batches(loader,sizes[d])
+147          for x,s,y,valid,_,__,names in loader:
+148              with torch.autocast("cuda",dtype=torch.bfloat16):
+149                  z=model(x,s)
+150              assert z.shape==y.shape
+151              for a,g in groups.items():
+152                  if a==row["model"]:
+153                      pred=z
+154                  else:
+155                      v,k=a.split(".")
+156                      pred=calibrate(int(v[1:]),k,z.clone())
+157                  if not torch.isfinite(pred).all():
+158                      raise FloatingPointError(f"Non-finite output {a}")
+159                  counts=c["counts"](pred,y,valid).cpu().numpy()
+160                  for e,q in zip(names,counts):
+161                      g[e]=g.get(e,0)+q
+162          for a,g in groups.items():
+163              assert set(g)==expected
+164              for e,q in g.items():
+165                  assert (q[:,0]+q[:,2]).tolist()==p["truth"][e][0]
+166                  assert (q.sum(-1)<=np.array(p["truth"][e][1])).all()
+167              output.setdefault(a,{})[str(d)]={e:q.tolist() for e,q in g.items()}
+168      return output
+169  
+170  

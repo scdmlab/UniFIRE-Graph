@@ -1,0 +1,607 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "epochs": 40,
+  "lr": 0.0006,
+  "validate_every": 2,
+  "edges": [
+    [
+      "20777134",
+      "20899673"
+    ],
+    [
+      "20777134",
+      "24461328"
+    ],
+    [
+      "20899673",
+      "24332608"
+    ],
+    [
+      "20899673",
+      "24461328"
+    ],
+    [
+      "20899813",
+      "24332763"
+    ],
+    [
+      "21889779",
+      "21997828"
+    ],
+    [
+      "21889943",
+      "21890524"
+    ],
+    [
+      "21890502",
+      "21890524"
+    ],
+    [
+      "21997828",
+      "24332704"
+    ],
+    [
+      "21998313",
+      "22141596"
+    ],
+    [
+      "21998313",
+      "24333000"
+    ],
+    [
+      "22938749",
+      "24103571"
+    ],
+    [
+      "23300669",
+      "24332622"
+    ],
+    [
+      "23300669",
+      "24332647"
+    ],
+    [
+      "24332592",
+      "24332622"
+    ],
+    [
+      "24332608",
+      "24461328"
+    ],
+    [
+      "24332622",
+      "24332647"
+    ],
+    [
+      "24332732",
+      "24332746"
+    ],
+    [
+      "24332939",
+      "24462263"
+    ],
+    [
+      "24332939",
+      "24462488"
+    ],
+    [
+      "24333012",
+      "24462819"
+    ],
+    [
+      "24333012",
+      "24462847"
+    ],
+    [
+      "24461320",
+      "24461328"
+    ],
+    [
+      "24461320",
+      "24462610"
+    ],
+    [
+      "24462488",
+      "24462610"
+    ],
+    [
+      "24462819",
+      "24462847"
+    ]
+  ],
+  "components": [
+    [
+      "20777134",
+      "24332608",
+      "24461320",
+      "24462263",
+      "24462488",
+      "24462610"
+    ],
+    [
+      "20778186"
+    ],
+    [
+      "20899813",
+      "24332763"
+    ],
+    [
+      "21748801"
+    ],
+    [
+      "21751303"
+    ],
+    [
+      "21889763"
+    ],
+    [
+      "21889779",
+      "21997828"
+    ],
+    [
+      "21889943",
+      "21890524"
+    ],
+    [
+      "21890003"
+    ],
+    [
+      "21890160"
+    ],
+    [
+      "21998313",
+      "24333000"
+    ],
+    [
+      "22938749",
+      "24103571"
+    ],
+    [
+      "23300669",
+      "24332592",
+      "24332622",
+      "24332647"
+    ],
+    [
+      "24103557"
+    ],
+    [
+      "24103611"
+    ],
+    [
+      "24332732",
+      "24332746"
+    ],
+    [
+      "24332956"
+    ],
+    [
+      "24333012",
+      "24462819",
+      "24462847"
+    ],
+    [
+      "24333033"
+    ],
+    [
+      "24333039"
+    ],
+    [
+      "24461771"
+    ],
+    [
+      "24462335"
+    ],
+    [
+      "24462753"
+    ],
+    [
+      "24462788"
+    ]
+  ],
+  "folds": [
+    [
+      "20777134",
+      "21890003",
+      "24103557",
+      "24332608",
+      "24461320",
+      "24462263",
+      "24462488",
+      "24462610"
+    ],
+    [
+      "23300669",
+      "24332592",
+      "24332622",
+      "24332647",
+      "24332732",
+      "24332746",
+      "24333033",
+      "24333039"
+    ],
+    [
+      "21890160",
+      "21998313",
+      "24103611",
+      "24332956",
+      "24333000",
+      "24333012",
+      "24462819",
+      "24462847"
+    ],
+    [
+      "20778186",
+      "20899813",
+      "21751303",
+      "21889763",
+      "22938749",
+      "24103571",
+      "24332763",
+      "24462753"
+    ],
+    [
+      "21748801",
+      "21889779",
+      "21889943",
+      "21890524",
+      "21997828",
+      "24461771",
+      "24462335",
+      "24462788"
+    ]
+  ],
+  "ordered_groups": [
+    {
+      "fit": "d23d523d88e564246c690a1e795dd2c6d1c35e897f1e9f7867fe3607fca31a8f",
+      "val": "9b4a13139128f61e53fbb777c11f30b3e18de0fc6147186786bae07fc15d4e60",
+      "oof": "2dc0e245ffd394fef603318e2bfd6f4399f53afe688663f4da9fd7a2ca64109f"
+    },
+    {
+      "fit": "694d4d5879071beb00d411d4822f43c226dc62bf54385a96a7178171f531deb9",
+      "val": "1ea25e812993cb254c71e09ab27d2664086922e46532ddb4f7f8196438fa0ee9",
+      "oof": "9b4a13139128f61e53fbb777c11f30b3e18de0fc6147186786bae07fc15d4e60"
+    },
+    {
+      "fit": "979eefe96ba586ac3a4d3d22ca95d4d09dd5485de4c20a5221c7c3ad89bcd22f",
+      "val": "0ec4afc53f387f1bc79e9b7b060663a6a035a2df4136a6ad83386ca0b6cf3401",
+      "oof": "1ea25e812993cb254c71e09ab27d2664086922e46532ddb4f7f8196438fa0ee9"
+    },
+    {
+      "fit": "dc69291d51513865f4ad5cf68160034bbe5217f661453c966f0994b078b7d7d8",
+      "val": "30edfb787c0a8c2da87420117c624d2a61564fc4a00127abd4fdf29f87cad6a4",
+      "oof": "0ec4afc53f387f1bc79e9b7b060663a6a035a2df4136a6ad83386ca0b6cf3401"
+    },
+    {
+      "fit": "8dc968132723cc7f1b9602bb0acdf0d2048711b6fee7b8e8fdaa684b080479a3",
+      "val": "2dc0e245ffd394fef603318e2bfd6f4399f53afe688663f4da9fd7a2ca64109f",
+      "oof": "30edfb787c0a8c2da87420117c624d2a61564fc4a00127abd4fdf29f87cad6a4"
+    }
+  ],
+  "version": 34,
+  "template": "9806ccb86b2ca047",
+  "implementation": "ec2304c0205b83c5",
+  "arms": [
+    "uniform",
+    "source"
+  ],
+  "lanes": 6,
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f0_42_uniform",
+      "fold": 0
+    },
+    {
+      "seed": 42,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f0_42_source",
+      "fold": 0
+    },
+    {
+      "seed": 43,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f0_43_uniform",
+      "fold": 0
+    },
+    {
+      "seed": 43,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f0_43_source",
+      "fold": 0
+    },
+    {
+      "seed": 45,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f0_45_uniform",
+      "fold": 0
+    },
+    {
+      "seed": 45,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f0_45_source",
+      "fold": 0
+    },
+    {
+      "seed": 42,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f1_42_uniform",
+      "fold": 1
+    },
+    {
+      "seed": 42,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f1_42_source",
+      "fold": 1
+    },
+    {
+      "seed": 43,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f1_43_uniform",
+      "fold": 1
+    },
+    {
+      "seed": 43,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f1_43_source",
+      "fold": 1
+    },
+    {
+      "seed": 45,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f1_45_uniform",
+      "fold": 1
+    },
+    {
+      "seed": 45,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f1_45_source",
+      "fold": 1
+    },
+    {
+      "seed": 42,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f2_42_uniform",
+      "fold": 2
+    },
+    {
+      "seed": 42,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f2_42_source",
+      "fold": 2
+    },
+    {
+      "seed": 43,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f2_43_uniform",
+      "fold": 2
+    },
+    {
+      "seed": 43,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f2_43_source",
+      "fold": 2
+    },
+    {
+      "seed": 45,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f2_45_uniform",
+      "fold": 2
+    },
+    {
+      "seed": 45,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f2_45_source",
+      "fold": 2
+    },
+    {
+      "seed": 42,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f3_42_uniform",
+      "fold": 3
+    },
+    {
+      "seed": 42,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f3_42_source",
+      "fold": 3
+    },
+    {
+      "seed": 43,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f3_43_uniform",
+      "fold": 3
+    },
+    {
+      "seed": 43,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f3_43_source",
+      "fold": 3
+    },
+    {
+      "seed": 45,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f3_45_uniform",
+      "fold": 3
+    },
+    {
+      "seed": 45,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f3_45_source",
+      "fold": 3
+    },
+    {
+      "seed": 42,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f4_42_uniform",
+      "fold": 4
+    },
+    {
+      "seed": 42,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f4_42_source",
+      "fold": 4
+    },
+    {
+      "seed": 43,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f4_43_uniform",
+      "fold": 4
+    },
+    {
+      "seed": 43,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f4_43_source",
+      "fold": 4
+    },
+    {
+      "seed": 45,
+      "kind": "uniform",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f4_45_uniform",
+      "fold": 4
+    },
+    {
+      "seed": 45,
+      "kind": "source",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "f4_45_source",
+      "fold": 4
+    }
+  ],
+  "params": 330491,
+  "trainable": 330491,
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "universal_v8.py": "1b7b07df755378ef3933ee63989438d357692a42e6cb88d6b339feb1151defad",
+    "fold_train.py": "2e1d52f1668c3d00d526714a902c76580dcb4b48122e63e745071bd2108cf4d9",
+    "folds_overnight.py": "7f8b70c9449e51c48b95ec858231551288a0afc5547d30d90ff159ae73b157c1",
+    "group_folds_overnight.py": "551283bc7480fe632f93e1b812dd24f0b559c0bde14101318e3e472f37ccc993",
+    "worker_v34.py": "ba3ef13008e62e11705a05b07871a08bfe230ae9ecc340f0e1b2da045e6e6100",
+    "universal_v30.py": "a17d1d37a76370cb2068b1b39470f92b8c5840defcb8be3e70d87868a59e8006"
+  },
+  "train": "Fit the original V30 uniform and source variants from scratch on V25 spatial groups. Full 40 epochs, 24 fit, 8 selection, 8 assessment. No old weights.",
+  "hypothesis": "Does the secondary V30 positive-growth contrast for explicit predicted AF source weighting transfer to held components?",
+  "target": "Primary: source minus uniform on positive-event FFPM averaged over five leads. Show original scores, empty errors, AF, BA, component, fold, seed, history, pixel pooling and event influence. No model or threshold selection on held folds.",
+  "id": "1a2e9abdb160f646",
+  "plan_id": "1a2e9abdb160f646"
+}

@@ -1,0 +1,89 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "tang-wfv5-input-check-1214",
+    "labels": {
+      "scdmlab/member": "tang",
+      "app.kubernetes.io/part-of": "tang-wildfire-v5",
+      "phase": "check"
+    },
+    "namespace": "scdmlab"
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "template": {
+      "metadata": {
+        "labels": {
+          "scdmlab/member": "tang",
+          "app.kubernetes.io/part-of": "tang-wildfire-v5",
+          "phase": "check"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "training",
+            "image": "python:3.11-slim",
+            "command": [
+              "python",
+              "-B",
+              "-u",
+              "-c",
+              "import hashlib,shutil,pathlib\nroot=pathlib.Path('/workspace')\nprint('FREE_GiB',shutil.disk_usage(root).free/2**30)\nfor s in (42,43,45):\n path=root/f'study-v2/2f79f115b2d4edba/runs/{s}_v2_plain_bce_dice_arrival_raw/best.pt'\n print(s,hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else 'MISSING')\nprint('CACHE',len(list((root/'study-v2/events').iterdir())))"
+            ],
+            "env": [
+              {
+                "name": "NODE_NAME",
+                "valueFrom": {
+                  "fieldRef": {
+                    "fieldPath": "spec.nodeName"
+                  }
+                }
+              },
+              {
+                "name": "OMP_NUM_THREADS",
+                "value": "2"
+              },
+              {
+                "name": "LANE",
+                "value": "0"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "250m",
+                "memory": "256Mi",
+                "ephemeral-storage": "256Mi"
+              },
+              "limits": {
+                "cpu": "250m",
+                "memory": "256Mi",
+                "ephemeral-storage": "256Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "project",
+                "mountPath": "/workspace",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "project",
+            "persistentVolumeClaim": {
+              "claimName": "tang-unified-wildfire-v1"
+            }
+          }
+        ]
+      }
+    },
+    "ttlSecondsAfterFinished": 1800,
+    "activeDeadlineSeconds": 180
+  }
+}

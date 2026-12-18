@@ -1,0 +1,80 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "tang-wfv2-preflight-1214",
+    "namespace": "scdmlab",
+    "labels": {
+      "app.kubernetes.io/part-of": "tang-wildfire-v2",
+      "scdmlab/member": "tang"
+    }
+  },
+  "spec": {
+    "backoffLimit": 1,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app.kubernetes.io/part-of": "tang-wildfire-v2",
+          "scdmlab/member": "tang"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "export",
+            "image": "python:3.11-slim",
+            "command": [
+              "python",
+              "-u",
+              "-c",
+              "import pathlib, hashlib,json,shutil\np=pathlib.Path(\"/workspace\")\nprint(\"Disk\",shutil.disk_usage(p), \"ready\", (p/\"READY\").is_file())\nm=json.loads((p/\"inbox/manifest.json\").read_text())\nprotocol=dict(version=1,manifest=m,batch=4,epochs=40,window=10,horizon=5)\nassert hashlib.sha256(json.dumps(protocol,sort_keys=True).encode()).hexdigest()==\"aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a\"\nprint({k:sum(map(len,v.values())) for k,v in m.items()})\nh=hashlib.sha256()\nfor event in sorted(e for s in m.values() for e in s):\n    for n in [\"anchors.npy\",\"dates.npy\",\"image.npy\",\"label.npy\",\"static.npy\"]:\n        with (p/\"events\"/event/n).open(\"rb\") as f:\n            sub=hashlib.file_digest(f,\"sha256\").hexdigest()\n        h.update(f\"{event}/{n} {sub}\\n\".encode())\nprint(h.hexdigest())\nassert h.hexdigest()==\"5a82f9b8593eefaeb460b2b8123221fd0a51b27b730e8cbe8f273fb3a0bad6f2\"\nprint(\"Verified all 59 fires and 295 arrays\")"
+            ],
+            "env": [
+              {
+                "name": "NODE_NAME",
+                "valueFrom": {
+                  "fieldRef": {
+                    "fieldPath": "spec.nodeName"
+                  }
+                }
+              },
+              {
+                "name": "OMP_NUM_THREADS",
+                "value": "2"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "memory": "512Mi",
+                "cpu": "1"
+              },
+              "requests": {
+                "memory": "512Mi",
+                "cpu": "1"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "project",
+                "mountPath": "/workspace",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "project",
+            "persistentVolumeClaim": {
+              "claimName": "tang-unified-wildfire-v1"
+            }
+          }
+        ]
+      }
+    },
+    "suspend": false,
+    "ttlSecondsAfterFinished": 3600
+  }
+}

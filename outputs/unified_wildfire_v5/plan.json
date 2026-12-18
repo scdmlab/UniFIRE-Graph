@@ -1,0 +1,192 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "relay_v5.py": "4cc75d196b7a9940ef0346d410378eaa4f045bb33796e191465748fec08a8fbc",
+    "universal_v5.py": "1be41da586159ba015e1c7693f71931e152198c8b3c05185a2e440e56e61657f",
+    "worker_v5.py": "6f985f83a9730dd7bec08947c635af23e5a9fdbe2373a7c2367e14e73d0c0758"
+  },
+  "initial": {
+    "42": {
+      "plan_id": "2f79f115b2d4edba",
+      "run_id": "42_v2_plain_bce_dice_arrival_raw",
+      "epoch": 22,
+      "score": 0.4472417878488188,
+      "sha256": "c9e7ce618111abdeb8de732792f3ff3e4751e3ef65609d8814bf89c3caaf4cb9"
+    },
+    "43": {
+      "plan_id": "2f79f115b2d4edba",
+      "run_id": "43_v2_plain_bce_dice_arrival_raw",
+      "epoch": 23,
+      "score": 0.443389073964977,
+      "sha256": "786cd7eb7b56753229b092162205f6f35be16241a4a6af674916de032be02fd3"
+    },
+    "45": {
+      "plan_id": "2f79f115b2d4edba",
+      "run_id": "45_v2_plain_bce_dice_arrival_raw",
+      "epoch": 22,
+      "score": 0.44699774899954914,
+      "sha256": "49b8b84ae6c7ba4417be7198047283513cd1d15212fff060eb1c9b61b916d165"
+    }
+  },
+  "rows": [
+    {
+      "kind": "relay",
+      "seed": 42,
+      "run_id": "42_relay",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "kind": "self",
+      "seed": 42,
+      "run_id": "42_self",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "kind": "plain",
+      "seed": 42,
+      "run_id": "42_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "kind": "detail",
+      "seed": 42,
+      "run_id": "42_detail",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "kind": "flow",
+      "seed": 42,
+      "run_id": "42_flow",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "kind": "relay",
+      "seed": 43,
+      "run_id": "43_relay",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "kind": "self",
+      "seed": 43,
+      "run_id": "43_self",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "kind": "plain",
+      "seed": 43,
+      "run_id": "43_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "kind": "detail",
+      "seed": 43,
+      "run_id": "43_detail",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "kind": "flow",
+      "seed": 43,
+      "run_id": "43_flow",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "kind": "relay",
+      "seed": 45,
+      "run_id": "45_relay",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "kind": "self",
+      "seed": 45,
+      "run_id": "45_self",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "kind": "plain",
+      "seed": 45,
+      "run_id": "45_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "kind": "detail",
+      "seed": 45,
+      "run_id": "45_detail",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    },
+    {
+      "kind": "flow",
+      "seed": 45,
+      "run_id": "45_flow",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw"
+    }
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "epochs": 40,
+  "validate_every": 2,
+  "lr_heads": 0.0001,
+  "lr_new": 0.0008,
+  "train": "Use the same seed's V2 ten-day Plain weights. Frozen encoder, decoder, AF. Learn a shared correction when history is missing. Train BA and front heads. 15 shuffled copies of the schedule per epoch. One suffix per batch. No weather.",
+  "selection": "For each run select one checkpoint maximizing 0.75 * six-length mean + 0.25 * ten-day score on validation, earliest tie. For detail/flow/relay across seeds prefer beating old Plain, universal plain and self jointly at ten days, then the number of lengths beating all three, then the same weighted validation score.",
+  "target": "One graph beats Plain and matched self at 10 days, and at >=4/6 input lengths. Also report historical best per length separately. No test-based selection.",
+  "controls": "plain without graph adapter; self with identical parameter count and local features. flow has no cross-patch message at L=1. detail and relay retain spatial edges.",
+  "plan_id": "473ff467b7464308",
+  "id": "473ff467b7464308"
+}

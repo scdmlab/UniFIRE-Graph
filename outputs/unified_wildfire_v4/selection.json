@@ -1,0 +1,6 @@
+{
+  "id": "31f0398d9adb1b4d",
+  "selection": "match_lag",
+  "passed": false,
+  "rule": "Lock all tests. Use validation only for ranking. First prefer passing candidates, then highest absolute 3-task validation IoU, positive-only gain and name."
+}

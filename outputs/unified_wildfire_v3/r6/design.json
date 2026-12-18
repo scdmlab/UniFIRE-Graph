@@ -1,0 +1,7 @@
+{
+  "source": "persistence_v3.py",
+  "models": ["persist_self", "persist_local", "persist_cluster"],
+  "base": "bce_dice",
+  "physics": "arrival",
+  "aug": "d4"
+}

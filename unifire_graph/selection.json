@@ -1,0 +1,38 @@
+{
+  "study": "V6",
+  "kind": "space",
+  "id": "e808e98cf344cbd2",
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "files": {
+    "42": {
+      "run_id": "42_space",
+      "epoch": 40,
+      "sha256": "dd0b9020838d4cf7f795dd4b1d4bdedadf44cdc1902f4665429776dd6f033187",
+      "path": "/workspace/study-v6/e808e98cf344cbd2/runs/42_space/best.pt"
+    },
+    "43": {
+      "run_id": "43_space",
+      "epoch": 36,
+      "sha256": "401020c82da9f4061930cdc24f880509b8e5960e799591bd061d3ef00873c595",
+      "path": "/workspace/study-v6/e808e98cf344cbd2/runs/43_space/best.pt"
+    },
+    "45": {
+      "run_id": "45_space",
+      "epoch": 34,
+      "sha256": "5a4d49fb139a23c0289a4707be6bbe91668dfa687a1b0598a0db88c6fc0f4f23",
+      "path": "/workspace/study-v6/e808e98cf344cbd2/runs/45_space/best.pt"
+    }
+  }
+}

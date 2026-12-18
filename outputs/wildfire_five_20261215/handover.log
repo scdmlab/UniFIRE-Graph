@@ -1,0 +1,92 @@
+2026-12-15T15:54:03.713439+00:00 member GPU commitments 8 unassigned A100 lanes [7, 5, 4, 3, 2, 1]
+2026-12-15T15:54:08.194111+00:00 tang-wf-five-20261215-7b3bc38c6c-7 /spec/suspend True
+2026-12-15T15:54:11.283148+00:00 created tang-wf-five-20261215-7b3bc38c6c-7-flex in place of tang-wf-five-20261215-7b3bc38c6c-7
+2026-12-15T15:54:15.944716+00:00 tang-wf-five-20261215-7b3bc38c6c-5 /spec/suspend True
+2026-12-15T15:54:19.131412+00:00 created tang-wf-five-20261215-7b3bc38c6c-5-flex in place of tang-wf-five-20261215-7b3bc38c6c-5
+2026-12-15T15:54:25.507597+00:00 tang-wf-five-20261215-7b3bc38c6c-4 /spec/suspend True
+2026-12-15T15:54:28.796457+00:00 created tang-wf-five-20261215-7b3bc38c6c-4-flex in place of tang-wf-five-20261215-7b3bc38c6c-4
+2026-12-15T15:54:33.423290+00:00 tang-wf-five-20261215-7b3bc38c6c-3 /spec/suspend True
+2026-12-15T15:54:36.611394+00:00 created tang-wf-five-20261215-7b3bc38c6c-3-flex in place of tang-wf-five-20261215-7b3bc38c6c-3
+2026-12-15T15:55:43.518203+00:00 commitments 8 running A100 2 A100 unassigned 2 flex lanes [3, 4, 5, 7] draining []
+2026-12-15T15:58:01.016388+00:00 commitments 8 running A100 2 A100 unassigned 2 flex lanes [3, 4, 5, 7] draining []
+2026-12-15T16:00:13.402994+00:00 commitments 8 running A100 2 A100 unassigned 2 flex lanes [3, 4, 5, 7] draining []
+2026-12-15T16:05:13.481730+00:00 commitments 8 running A100 2 A100 unassigned 2 flex lanes [3, 4, 5, 7] draining []
+2026-12-15T16:09:53.336138+00:00 commitments 8 running A100 3 A100 unassigned 1 flex lanes [3, 4, 5, 7] draining []
+2026-12-15T16:09:54.688309+00:00 tang-wf-five-20261215-7b3bc38c6c-handover /data/lane7 return
+2026-12-15T16:12:55.403036+00:00 Swin pair started on released A100 slot 7 tang-wf-swinpair-20261215-d353c3d883-7
+2026-12-15T16:12:56.913688+00:00 commitments 8 running A100 3 A100 unassigned 2 flex lanes [3, 4, 5] draining []
+2026-12-15T16:15:15.351659+00:00 commitments 8 running A100 3 A100 unassigned 2 flex lanes [3, 4, 5] draining []
+2026-12-15T16:20:15.711499+00:00 commitments 8 running A100 3 A100 unassigned 2 flex lanes [3, 4, 5] draining []
+2026-12-15T16:25:09.813286+00:00 commitments 8 running A100 3 A100 unassigned 2 flex lanes [3, 4, 5] draining []
+2026-12-15T16:30:15.803700+00:00 commitments 8 running A100 4 A100 unassigned 1 flex lanes [3, 4, 5] draining []
+2026-12-15T16:30:17.078917+00:00 tang-wf-five-20261215-7b3bc38c6c-handover /data/lane5 return
+2026-12-15T16:35:14.521300+00:00 Swin pair started on released A100 slot 5 tang-wf-swinpair-20261215-d353c3d883-5
+2026-12-15T16:35:15.927604+00:00 commitments 8 running A100 4 A100 unassigned 2 flex lanes [3, 4] draining []
+2026-12-15T16:40:11.099301+00:00 commitments 8 running A100 4 A100 unassigned 2 flex lanes [3, 4] draining []
+2026-12-15T16:45:11.356605+00:00 commitments 8 running A100 4 A100 unassigned 2 flex lanes [3, 4] draining []
+2026-12-15T16:50:12.736144+00:00 commitments 8 running A100 4 A100 unassigned 2 flex lanes [3, 4] draining []
+2026-12-15T16:55:11.344722+00:00 commitments 8 running A100 5 A100 unassigned 1 flex lanes [3, 4] draining []
+2026-12-15T16:55:12.655005+00:00 tang-wf-five-20261215-7b3bc38c6c-handover /data/lane4 return
+2026-12-15T17:00:17.395663+00:00 tang-wf-five-20261215-7b3bc38c6c-4 /spec/suspend False
+2026-12-15T17:00:18.648199+00:00 commitments 8 running A100 5 A100 unassigned 2 flex lanes [3] draining []
+2026-12-15T17:05:12.312838+00:00 commitments 8 running A100 6 A100 unassigned 1 flex lanes [3] draining []
+2026-12-15T17:05:13.629334+00:00 tang-wf-five-20261215-7b3bc38c6c-handover /data/lane3 return
+2026-12-15T17:10:12.353179+00:00 tang-wf-five-20261215-7b3bc38c6c-3 /spec/suspend False
+2026-12-15T17:10:13.642132+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T17:15:14.199003+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T17:20:11.261372+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T17:25:15.250028+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T17:30:12.535929+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T17:35:13.597064+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T17:40:11.597207+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T17:45:12.271288+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T17:50:12.641593+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T17:55:12.521108+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T18:00:12.270784+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T18:05:18.039073+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T18:10:10.995272+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T18:15:13.573409+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T18:20:11.348168+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T18:25:24.267643+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T18:30:12.064349+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T18:35:12.254043+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T18:40:11.733217+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T18:45:13.917978+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T19:01:18.614854+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T19:17:27.309661+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T19:31:46.338282+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T19:46:34.417686+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T20:01:35.377959+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T20:16:30.969763+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T20:31:32.554177+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-15T20:46:36.067005+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-15T21:01:33.606177+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-15T21:16:39.355509+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-15T21:31:32.393226+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-15T21:46:34.197272+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-15T22:01:33.557938+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-15T22:16:31.590129+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-15T22:31:33.665904+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-15T22:46:32.141204+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-15T23:01:36.267362+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-15T23:16:32.534820+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-15T23:31:41.482796+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-15T23:46:36.927119+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T00:01:35.846160+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T00:16:40.599801+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T00:31:37.848629+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T00:46:36.485781+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T01:01:37.070363+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T01:16:38.299713+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T01:31:39.403410+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T01:46:39.289639+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T02:01:38.757370+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T02:16:41.218243+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T02:31:42.882655+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T02:46:40.139920+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T03:01:39.299889+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T03:16:44.966614+00:00 commitments 8 running A100 8 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T03:31:43.585560+00:00 tang-wf-five-20261215-7b3bc38c6c-5 /spec/suspend False
+2026-12-16T03:31:44.841880+00:00 commitments 8 running A100 7 A100 unassigned 1 flex lanes [] draining []
+2026-12-16T03:47:00.012856+00:00 commitments 3 running A100 3 A100 unassigned 0 flex lanes [] draining []
+2026-12-16T04:01:58.072207+00:00 commitments 0 running A100 0 A100 unassigned 0 flex lanes [] draining []

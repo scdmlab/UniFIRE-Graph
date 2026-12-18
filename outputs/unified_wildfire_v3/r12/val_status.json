@@ -1,0 +1,51 @@
+[
+  {
+    "name": "tang-wfv3-7ca415e1b5-val-a100-0-gkkcp",
+    "phase": "Succeeded",
+    "node": "node-2-3.sdsc.optiputer.net",
+    "util": "87, 3799",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED val 2",
+    "seconds_per_epoch": 3.24,
+    "finished": 2
+  },
+  {
+    "name": "tang-wfv3-7ca415e1b5-val-a100-1-5v4qn",
+    "phase": "Succeeded",
+    "node": "gpn-fiona-mizzou-5.rnet.missouri.edu",
+    "util": "55, 3805",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED val 3",
+    "seconds_per_epoch": 4.14,
+    "finished": 3
+  },
+  {
+    "name": "tang-wfv3-7ca415e1b5-val-a100-2-7xzzf",
+    "phase": "Succeeded",
+    "node": "node-1-1.sdsc.optiputer.net",
+    "util": "93, 3799",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED val 2",
+    "seconds_per_epoch": 3.17,
+    "finished": 2
+  },
+  {
+    "name": "tang-wfv3-7ca415e1b5-val-a100-3-2c49x",
+    "phase": "Succeeded",
+    "node": "node-2-3.sdsc.optiputer.net",
+    "util": "88, 3803",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED val 2",
+    "seconds_per_epoch": 3.23,
+    "finished": 2
+  },
+  {
+    "name": "tang-wfv3-7ca415e1b5-val-general-0-2w7s2",
+    "phase": "Succeeded",
+    "node": "gpu-04.nrp.mghpcc.org",
+    "util": "0, 3",
+    "gpu": "NVIDIA A10",
+    "latest": "GPU NVIDIA A10 PLAN 7ca415e1b5127cec LANE 0 val",
+    "finished": 0
+  }
+]

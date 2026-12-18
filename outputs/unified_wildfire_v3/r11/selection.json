@@ -1,0 +1,13 @@
+{
+  "id": "726dce97b820e900",
+  "ids": [
+    "42_guard_full_bce_dice_arrival_d4",
+    "42_guard_self_bce_dice_arrival_d4",
+    "43_guard_full_bce_dice_arrival_d4",
+    "43_guard_self_bce_dice_arrival_d4",
+    "45_guard_full_bce_dice_arrival_d4",
+    "45_guard_self_bce_dice_arrival_d4"
+  ],
+  "model": "guard_full",
+  "met": false
+}

@@ -1,0 +1,7 @@
+{
+  "source": "memory_v3.py",
+  "models": ["memory_self", "memory_recent", "memory_after"],
+  "base": "bce_dice",
+  "physics": "arrival",
+  "aug": "d4"
+}

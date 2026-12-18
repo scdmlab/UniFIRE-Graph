@@ -1,0 +1,14 @@
+{
+  "id": "1fd49dfb2881f017",
+  "run_id": "42_lag_three_bce_dice_arrival_d4",
+  "lane": 1,
+  "segments": [
+    {"gpu": "NVIDIA A10", "first_epoch": 1, "last_epoch": 8, "worker": "tang-wfv3-1fd49dfb28-val-general-1-qgrt6"},
+    {"gpu": "NVIDIA A100-SXM4-80GB", "first_epoch": 9, "last_epoch": 40, "worker": "tang-wfv3-1fd49dfb28-val-a100-1-rdc7h"}
+  ],
+  "checkpoint_epoch_8_score": 0.43403412869383334,
+  "best_epoch": 28,
+  "best_score": 0.4530196097026882,
+  "verified_history_epochs_1_to_40_exactly_once": true,
+  "verified_result_matches_history": true
+}

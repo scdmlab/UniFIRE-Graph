@@ -1,0 +1,129 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "epochs": 40,
+  "lr": 0.0006,
+  "validate_every": 2,
+  "version": 27,
+  "reference": "364a5abc868afca6",
+  "arms": [
+    "center",
+    "active",
+    "burned"
+  ],
+  "lanes": 3,
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "center",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_center"
+    },
+    {
+      "seed": 42,
+      "kind": "active",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_active"
+    },
+    {
+      "seed": 42,
+      "kind": "burned",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_burned"
+    },
+    {
+      "seed": 43,
+      "kind": "center",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_center"
+    },
+    {
+      "seed": 43,
+      "kind": "active",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_active"
+    },
+    {
+      "seed": 43,
+      "kind": "burned",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_burned"
+    },
+    {
+      "seed": 45,
+      "kind": "center",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_center"
+    },
+    {
+      "seed": 45,
+      "kind": "active",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_active"
+    },
+    {
+      "seed": 45,
+      "kind": "burned",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_burned"
+    }
+  ],
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "universal_v8.py": "1b7b07df755378ef3933ee63989438d357692a42e6cb88d6b339feb1151defad",
+    "worker_v27.py": "56f292919214bd58365f58735e49d21864758e7c265dc41b60d3a151ecbde94c",
+    "universal_v27.py": "5cfd558c02bd9553c109b6c447e629e8d539759518ac32c4bcc7b5a461ae018e"
+  },
+  "train": "Nine from-scratch V8 Message fits with the original 40 epochs, shared six-history selection score, three seeds, arrival and original development split. Reuse the original both condition and do not train it again.",
+  "hypothesis": "Do neighboring AF and BA states improve prediction of new growth, beyond providing center predictions to the same 3x3 state convolution?",
+  "target": "Primary: V8 Message (both) minus center on validation FFPM. Secondary: positive-only growth IoU, zero-target errors, AF and BA marginals, interaction, composite, per-fire, per-seed, per-duration and pooled sensitivity. Includes checkpoint selection effects, not a test of all graph edges.",
+  "id": "a117ef4e6f03f05f",
+  "plan_id": "a117ef4e6f03f05f"
+}

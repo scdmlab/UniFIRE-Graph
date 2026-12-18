@@ -1,0 +1,1660 @@
+{
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "worker_v4.py": "4bff9cd87fbf706e18a2b27e782f528a00c3d2b6d3c453554a2aa8be547a8eb1",
+    "edge_v4.py": "854c58ad5a1d997b62ed80d1be1ed5becf3fd17831fd623eb17bfe6a01ee1066",
+    "telegraph_v4.py": "9380b3e79a18678cca01c80f78346bbe17a9d33a204e47258f345678a3ea30fa",
+    "tasknet_v4.py": "b6877938465d934a3e5195767590e1ce72500385232cf7422297646d6a17541b",
+    "matchgraph_v4.py": "d1e3ec832c2a4264ed4f8eecd646691537cb7d81a02de822b8dacf18c72f396e",
+    "worker_days_v4.py": "0a5e58899dadcb4fdf78dfed083051f50648301eeb4947c7ed1e86c10a7403ae",
+    "heads_days_v4.py": "3ac709723a021afebad111cf59127ff47cb60f29f225765b190d790087b1dd7a",
+    "match_days_v4.py": "0ee4d7c29f4b5e856405a63e9801128f33c68e51ac9fa7f300791c9df6408f0c"
+  },
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "reference": "c8b9402d539b462f",
+  "eight_id": "31f0398d9adb1b4d",
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "win10_edge_smooth",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win10_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win10_edge_detail",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win10_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win10_edge_smooth",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win10_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win10_edge_detail",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win10_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win10_edge_smooth",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win10_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win10_edge_detail",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win10_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win10_tele_self",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win10_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win10_tele_near",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win10_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win10_tele_far",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win10_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win10_tele_self",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win10_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win10_tele_near",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win10_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win10_tele_far",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win10_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win10_tele_self",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win10_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win10_tele_near",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win10_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win10_tele_far",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win10_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win10_task_self",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win10_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win10_task_pair",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win10_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win10_task_chain",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win10_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win10_task_self",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win10_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win10_task_pair",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win10_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win10_task_chain",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win10_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win10_task_self",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win10_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win10_task_pair",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win10_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win10_task_chain",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win10_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win10_match_self",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win10_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win10_match_lag",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win10_match_lag_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win10_match_flow",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win10_match_flow_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win10_match_self",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win10_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win10_match_lag",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win10_match_lag_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win10_match_flow",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win10_match_flow_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win10_match_self",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win10_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win10_match_lag",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win10_match_lag_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win10_match_flow",
+      "days": 10,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win10_match_flow_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win05_edge_smooth",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win05_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win05_edge_detail",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win05_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win05_edge_smooth",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win05_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win05_edge_detail",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win05_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win05_edge_smooth",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win05_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win05_edge_detail",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win05_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win05_tele_self",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win05_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win05_tele_near",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win05_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win05_tele_far",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win05_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win05_tele_self",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win05_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win05_tele_near",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win05_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win05_tele_far",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win05_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win05_tele_self",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win05_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win05_tele_near",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win05_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win05_tele_far",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win05_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win05_task_self",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win05_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win05_task_pair",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win05_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win05_task_chain",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win05_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win05_task_self",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win05_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win05_task_pair",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win05_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win05_task_chain",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win05_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win05_task_self",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win05_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win05_task_pair",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win05_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win05_task_chain",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win05_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win05_match_self",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win05_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win05_match_lag",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win05_match_lag_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win05_match_flow",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win05_match_flow_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win05_match_self",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win05_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win05_match_lag",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win05_match_lag_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win05_match_flow",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win05_match_flow_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win05_match_self",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win05_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win05_match_lag",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win05_match_lag_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win05_match_flow",
+      "days": 5,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win05_match_flow_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win03_edge_smooth",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win03_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win03_edge_detail",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win03_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win03_edge_smooth",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win03_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win03_edge_detail",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win03_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win03_edge_smooth",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win03_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win03_edge_detail",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win03_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win03_tele_self",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win03_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win03_tele_near",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win03_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win03_tele_far",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win03_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win03_tele_self",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win03_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win03_tele_near",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win03_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win03_tele_far",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win03_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win03_tele_self",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win03_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win03_tele_near",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win03_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win03_tele_far",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win03_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win03_task_self",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win03_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win03_task_pair",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win03_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win03_task_chain",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win03_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win03_task_self",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win03_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win03_task_pair",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win03_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win03_task_chain",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win03_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win03_task_self",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win03_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win03_task_pair",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win03_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win03_task_chain",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win03_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win03_match_self",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win03_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win03_match_lag",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win03_match_lag_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win03_match_flow",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win03_match_flow_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win03_match_self",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win03_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win03_match_lag",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win03_match_lag_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win03_match_flow",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win03_match_flow_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win03_match_self",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win03_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win03_match_lag",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win03_match_lag_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win03_match_flow",
+      "days": 3,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win03_match_flow_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win02_edge_smooth",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win02_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win02_edge_detail",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win02_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win02_edge_smooth",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win02_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win02_edge_detail",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win02_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win02_edge_smooth",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win02_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win02_edge_detail",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win02_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win02_tele_self",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win02_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win02_tele_near",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win02_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win02_tele_far",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win02_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win02_tele_self",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win02_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win02_tele_near",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win02_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win02_tele_far",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win02_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win02_tele_self",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win02_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win02_tele_near",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win02_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win02_tele_far",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win02_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win02_task_self",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win02_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win02_task_pair",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win02_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win02_task_chain",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win02_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win02_task_self",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win02_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win02_task_pair",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win02_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win02_task_chain",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win02_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win02_task_self",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win02_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win02_task_pair",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win02_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win02_task_chain",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win02_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win02_match_self",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win02_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win02_match_lag",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win02_match_lag_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win02_match_flow",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win02_match_flow_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win02_match_self",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win02_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win02_match_lag",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win02_match_lag_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win02_match_flow",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win02_match_flow_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win02_match_self",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win02_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win02_match_lag",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win02_match_lag_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win02_match_flow",
+      "days": 2,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win02_match_flow_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win01_edge_smooth",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win01_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win01_edge_detail",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win01_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win01_edge_smooth",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win01_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win01_edge_detail",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win01_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win01_edge_smooth",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win01_edge_smooth_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win01_edge_detail",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win01_edge_detail_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win01_tele_self",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win01_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win01_tele_near",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win01_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win01_tele_far",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win01_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win01_tele_self",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win01_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win01_tele_near",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win01_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win01_tele_far",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win01_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win01_tele_self",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win01_tele_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win01_tele_near",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win01_tele_near_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win01_tele_far",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win01_tele_far_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win01_task_self",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win01_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win01_task_pair",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win01_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win01_task_chain",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win01_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win01_task_self",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win01_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win01_task_pair",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win01_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win01_task_chain",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win01_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win01_task_self",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win01_task_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win01_task_pair",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win01_task_pair_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win01_task_chain",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win01_task_chain_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 42,
+      "kind": "win01_match_self",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win01_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 43,
+      "kind": "win01_match_self",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win01_match_self_bce_dice_arrival_raw"
+    },
+    {
+      "seed": 45,
+      "kind": "win01_match_self",
+      "days": 1,
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win01_match_self_bce_dice_arrival_raw"
+    }
+  ],
+  "groups": {
+    "edge": [
+      "smooth",
+      "detail"
+    ],
+    "tele": [
+      "self",
+      "near",
+      "far"
+    ],
+    "task": [
+      "self",
+      "pair",
+      "chain"
+    ],
+    "match": [
+      "self",
+      "lag",
+      "flow"
+    ]
+  },
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "test_ids": [
+    "42_win10_edge_smooth_bce_dice_arrival_raw",
+    "42_win10_edge_detail_bce_dice_arrival_raw",
+    "43_win10_edge_smooth_bce_dice_arrival_raw",
+    "43_win10_edge_detail_bce_dice_arrival_raw",
+    "45_win10_edge_smooth_bce_dice_arrival_raw",
+    "45_win10_edge_detail_bce_dice_arrival_raw",
+    "42_win10_tele_self_bce_dice_arrival_raw",
+    "42_win10_tele_near_bce_dice_arrival_raw",
+    "42_win10_tele_far_bce_dice_arrival_raw",
+    "43_win10_tele_self_bce_dice_arrival_raw",
+    "43_win10_tele_near_bce_dice_arrival_raw",
+    "43_win10_tele_far_bce_dice_arrival_raw",
+    "45_win10_tele_self_bce_dice_arrival_raw",
+    "45_win10_tele_near_bce_dice_arrival_raw",
+    "45_win10_tele_far_bce_dice_arrival_raw",
+    "42_win10_task_self_bce_dice_arrival_raw",
+    "42_win10_task_pair_bce_dice_arrival_raw",
+    "42_win10_task_chain_bce_dice_arrival_raw",
+    "43_win10_task_self_bce_dice_arrival_raw",
+    "43_win10_task_pair_bce_dice_arrival_raw",
+    "43_win10_task_chain_bce_dice_arrival_raw",
+    "45_win10_task_self_bce_dice_arrival_raw",
+    "45_win10_task_pair_bce_dice_arrival_raw",
+    "45_win10_task_chain_bce_dice_arrival_raw",
+    "42_win10_match_self_bce_dice_arrival_raw",
+    "42_win10_match_lag_bce_dice_arrival_raw",
+    "42_win10_match_flow_bce_dice_arrival_raw",
+    "43_win10_match_self_bce_dice_arrival_raw",
+    "43_win10_match_lag_bce_dice_arrival_raw",
+    "43_win10_match_flow_bce_dice_arrival_raw",
+    "45_win10_match_self_bce_dice_arrival_raw",
+    "45_win10_match_lag_bce_dice_arrival_raw",
+    "45_win10_match_flow_bce_dice_arrival_raw",
+    "42_win05_edge_smooth_bce_dice_arrival_raw",
+    "42_win05_edge_detail_bce_dice_arrival_raw",
+    "43_win05_edge_smooth_bce_dice_arrival_raw",
+    "43_win05_edge_detail_bce_dice_arrival_raw",
+    "45_win05_edge_smooth_bce_dice_arrival_raw",
+    "45_win05_edge_detail_bce_dice_arrival_raw",
+    "42_win05_tele_self_bce_dice_arrival_raw",
+    "42_win05_tele_near_bce_dice_arrival_raw",
+    "42_win05_tele_far_bce_dice_arrival_raw",
+    "43_win05_tele_self_bce_dice_arrival_raw",
+    "43_win05_tele_near_bce_dice_arrival_raw",
+    "43_win05_tele_far_bce_dice_arrival_raw",
+    "45_win05_tele_self_bce_dice_arrival_raw",
+    "45_win05_tele_near_bce_dice_arrival_raw",
+    "45_win05_tele_far_bce_dice_arrival_raw",
+    "42_win05_task_self_bce_dice_arrival_raw",
+    "42_win05_task_pair_bce_dice_arrival_raw",
+    "42_win05_task_chain_bce_dice_arrival_raw",
+    "43_win05_task_self_bce_dice_arrival_raw",
+    "43_win05_task_pair_bce_dice_arrival_raw",
+    "43_win05_task_chain_bce_dice_arrival_raw",
+    "45_win05_task_self_bce_dice_arrival_raw",
+    "45_win05_task_pair_bce_dice_arrival_raw",
+    "45_win05_task_chain_bce_dice_arrival_raw",
+    "42_win05_match_self_bce_dice_arrival_raw",
+    "42_win05_match_lag_bce_dice_arrival_raw",
+    "42_win05_match_flow_bce_dice_arrival_raw",
+    "43_win05_match_self_bce_dice_arrival_raw",
+    "43_win05_match_lag_bce_dice_arrival_raw",
+    "43_win05_match_flow_bce_dice_arrival_raw",
+    "45_win05_match_self_bce_dice_arrival_raw",
+    "45_win05_match_lag_bce_dice_arrival_raw",
+    "45_win05_match_flow_bce_dice_arrival_raw",
+    "42_win03_edge_smooth_bce_dice_arrival_raw",
+    "42_win03_edge_detail_bce_dice_arrival_raw",
+    "43_win03_edge_smooth_bce_dice_arrival_raw",
+    "43_win03_edge_detail_bce_dice_arrival_raw",
+    "45_win03_edge_smooth_bce_dice_arrival_raw",
+    "45_win03_edge_detail_bce_dice_arrival_raw",
+    "42_win03_tele_self_bce_dice_arrival_raw",
+    "42_win03_tele_near_bce_dice_arrival_raw",
+    "42_win03_tele_far_bce_dice_arrival_raw",
+    "43_win03_tele_self_bce_dice_arrival_raw",
+    "43_win03_tele_near_bce_dice_arrival_raw",
+    "43_win03_tele_far_bce_dice_arrival_raw",
+    "45_win03_tele_self_bce_dice_arrival_raw",
+    "45_win03_tele_near_bce_dice_arrival_raw",
+    "45_win03_tele_far_bce_dice_arrival_raw",
+    "42_win03_task_self_bce_dice_arrival_raw",
+    "42_win03_task_pair_bce_dice_arrival_raw",
+    "42_win03_task_chain_bce_dice_arrival_raw",
+    "43_win03_task_self_bce_dice_arrival_raw",
+    "43_win03_task_pair_bce_dice_arrival_raw",
+    "43_win03_task_chain_bce_dice_arrival_raw",
+    "45_win03_task_self_bce_dice_arrival_raw",
+    "45_win03_task_pair_bce_dice_arrival_raw",
+    "45_win03_task_chain_bce_dice_arrival_raw",
+    "42_win03_match_self_bce_dice_arrival_raw",
+    "42_win03_match_lag_bce_dice_arrival_raw",
+    "42_win03_match_flow_bce_dice_arrival_raw",
+    "43_win03_match_self_bce_dice_arrival_raw",
+    "43_win03_match_lag_bce_dice_arrival_raw",
+    "43_win03_match_flow_bce_dice_arrival_raw",
+    "45_win03_match_self_bce_dice_arrival_raw",
+    "45_win03_match_lag_bce_dice_arrival_raw",
+    "45_win03_match_flow_bce_dice_arrival_raw",
+    "42_win02_edge_smooth_bce_dice_arrival_raw",
+    "42_win02_edge_detail_bce_dice_arrival_raw",
+    "43_win02_edge_smooth_bce_dice_arrival_raw",
+    "43_win02_edge_detail_bce_dice_arrival_raw",
+    "45_win02_edge_smooth_bce_dice_arrival_raw",
+    "45_win02_edge_detail_bce_dice_arrival_raw",
+    "42_win02_tele_self_bce_dice_arrival_raw",
+    "42_win02_tele_near_bce_dice_arrival_raw",
+    "42_win02_tele_far_bce_dice_arrival_raw",
+    "43_win02_tele_self_bce_dice_arrival_raw",
+    "43_win02_tele_near_bce_dice_arrival_raw",
+    "43_win02_tele_far_bce_dice_arrival_raw",
+    "45_win02_tele_self_bce_dice_arrival_raw",
+    "45_win02_tele_near_bce_dice_arrival_raw",
+    "45_win02_tele_far_bce_dice_arrival_raw",
+    "42_win02_task_self_bce_dice_arrival_raw",
+    "42_win02_task_pair_bce_dice_arrival_raw",
+    "42_win02_task_chain_bce_dice_arrival_raw",
+    "43_win02_task_self_bce_dice_arrival_raw",
+    "43_win02_task_pair_bce_dice_arrival_raw",
+    "43_win02_task_chain_bce_dice_arrival_raw",
+    "45_win02_task_self_bce_dice_arrival_raw",
+    "45_win02_task_pair_bce_dice_arrival_raw",
+    "45_win02_task_chain_bce_dice_arrival_raw",
+    "42_win02_match_self_bce_dice_arrival_raw",
+    "42_win02_match_lag_bce_dice_arrival_raw",
+    "42_win02_match_flow_bce_dice_arrival_raw",
+    "43_win02_match_self_bce_dice_arrival_raw",
+    "43_win02_match_lag_bce_dice_arrival_raw",
+    "43_win02_match_flow_bce_dice_arrival_raw",
+    "45_win02_match_self_bce_dice_arrival_raw",
+    "45_win02_match_lag_bce_dice_arrival_raw",
+    "45_win02_match_flow_bce_dice_arrival_raw",
+    "42_win01_edge_smooth_bce_dice_arrival_raw",
+    "42_win01_edge_detail_bce_dice_arrival_raw",
+    "43_win01_edge_smooth_bce_dice_arrival_raw",
+    "43_win01_edge_detail_bce_dice_arrival_raw",
+    "45_win01_edge_smooth_bce_dice_arrival_raw",
+    "45_win01_edge_detail_bce_dice_arrival_raw",
+    "42_win01_tele_self_bce_dice_arrival_raw",
+    "42_win01_tele_near_bce_dice_arrival_raw",
+    "42_win01_tele_far_bce_dice_arrival_raw",
+    "43_win01_tele_self_bce_dice_arrival_raw",
+    "43_win01_tele_near_bce_dice_arrival_raw",
+    "43_win01_tele_far_bce_dice_arrival_raw",
+    "45_win01_tele_self_bce_dice_arrival_raw",
+    "45_win01_tele_near_bce_dice_arrival_raw",
+    "45_win01_tele_far_bce_dice_arrival_raw",
+    "42_win01_task_self_bce_dice_arrival_raw",
+    "42_win01_task_pair_bce_dice_arrival_raw",
+    "42_win01_task_chain_bce_dice_arrival_raw",
+    "43_win01_task_self_bce_dice_arrival_raw",
+    "43_win01_task_pair_bce_dice_arrival_raw",
+    "43_win01_task_chain_bce_dice_arrival_raw",
+    "45_win01_task_self_bce_dice_arrival_raw",
+    "45_win01_task_pair_bce_dice_arrival_raw",
+    "45_win01_task_chain_bce_dice_arrival_raw",
+    "42_win01_match_self_bce_dice_arrival_raw",
+    "43_win01_match_self_bce_dice_arrival_raw",
+    "45_win01_match_self_bce_dice_arrival_raw"
+  ],
+  "lengths": [
+    10,
+    5,
+    3,
+    2,
+    1
+  ],
+  "target": {
+    "three_task_gain": 0.01,
+    "positive_seeds": 2,
+    "positive_truth_gain": 0.005,
+    "min_empty_zero_gain": 0,
+    "min_gain_over_plain": 0
+  },
+  "selection": "Lock all tests. Use validation only for ranking. First prefer passing candidates, then highest absolute 3-task validation IoU, positive-only gain and name.",
+  "control": "Compare to matched self and same-window Plain. Reuse 8-day runs. At L=1 temporal match arms have no edges and equal self, so omit redundant runs.",
+  "id": "8473f2608914ba43",
+  "plan_id": "8473f2608914ba43"
+}

@@ -1,0 +1,217 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "schedule": [
+    10,
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "rows": [
+    {
+      "seed": 42,
+      "kind": "extend",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_extend"
+    },
+    {
+      "seed": 42,
+      "kind": "align",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_align"
+    },
+    {
+      "seed": 42,
+      "kind": "local",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_local"
+    },
+    {
+      "seed": 42,
+      "kind": "scar",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_scar"
+    },
+    {
+      "seed": 42,
+      "kind": "range",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_range"
+    },
+    {
+      "seed": 42,
+      "kind": "fused",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "42_fused"
+    },
+    {
+      "seed": 43,
+      "kind": "extend",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_extend"
+    },
+    {
+      "seed": 43,
+      "kind": "align",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_align"
+    },
+    {
+      "seed": 43,
+      "kind": "local",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_local"
+    },
+    {
+      "seed": 43,
+      "kind": "scar",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_scar"
+    },
+    {
+      "seed": 43,
+      "kind": "range",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_range"
+    },
+    {
+      "seed": 43,
+      "kind": "fused",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "43_fused"
+    },
+    {
+      "seed": 45,
+      "kind": "extend",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_extend"
+    },
+    {
+      "seed": 45,
+      "kind": "align",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_align"
+    },
+    {
+      "seed": 45,
+      "kind": "local",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_local"
+    },
+    {
+      "seed": 45,
+      "kind": "scar",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_scar"
+    },
+    {
+      "seed": 45,
+      "kind": "range",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_range"
+    },
+    {
+      "seed": 45,
+      "kind": "fused",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "d4",
+      "run_id": "45_fused"
+    }
+  ],
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "worker_v7.py": "c4a183b0ba5698e872d01a0dc4b3ae3b26d7296f143a8eb335c225a9851ce79f",
+    "universal_v7.py": "dc29e289d213ad742fb9961708edfdddfbda5ab2f1ee43821c8f56e50334f5a8",
+    "refine_v7.py": "acd07a764ae47c47a5bd0cc510e362bb7571a9c631cd5edbc8befbeb4f5cb61e"
+  },
+  "initial": {
+    "42": {
+      "run_id": "42_space",
+      "epoch": 40,
+      "sha256": "dd0b9020838d4cf7f795dd4b1d4bdedadf44cdc1902f4665429776dd6f033187",
+      "path": "/workspace/study-v6/e808e98cf344cbd2/runs/42_space/best.pt"
+    },
+    "43": {
+      "run_id": "43_space",
+      "epoch": 36,
+      "sha256": "401020c82da9f4061930cdc24f880509b8e5960e799591bd061d3ef00873c595",
+      "path": "/workspace/study-v6/e808e98cf344cbd2/runs/43_space/best.pt"
+    },
+    "45": {
+      "run_id": "45_space",
+      "epoch": 34,
+      "sha256": "5a4d49fb139a23c0289a4707be6bbe91668dfa687a1b0598a0db88c6fc0f4f23",
+      "path": "/workspace/study-v6/e808e98cf344cbd2/runs/45_space/best.pt"
+    }
+  },
+  "reference": "e808e98cf344cbd2",
+  "epochs": 16,
+  "validate_every": 2,
+  "lr": 4e-05,
+  "lr_new": 0.001,
+  "consistency": 0.045,
+  "train": "All arms fine-tune the same seed's V6 Space with AdamW, cosine decay, full arrival penalty, D4, matched date, suffix and transformation order. No weather. One checkpoint per seed across six durations, epoch 1 and positive even epochs. Rank checkpoints by 0.75*mean + 0.25*ten-day validation IoU.",
+  "controls": "extend=continue V6; align=extend plus 10 vs 8 BA consistency on training background; local=align plus local-only residual; scar,range,fused use matched added graph modules. All still have the original V6 spatial graph.",
+  "selection": "Only validation. Prioritize beating V6 Space and local at ten days AND at >=4 lengths, then beating V6 Space at ten days, then 0.75*mean + 0.25*ten-day across seeds. Tie order scar, range, fused. Evaluate only one candidate, extend, align and local on test.",
+  "target": "Prefer V7 if better than Space at 10 days, at >=4/6 lengths and across lengths. Report improvements over matched local and extend separately, including sensitivity.",
+  "id": "d59248279e525f23",
+  "plan_id": "d59248279e525f23"
+}

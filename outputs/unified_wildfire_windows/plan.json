@@ -1,0 +1,338 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852"
+  },
+  "rows": [
+    {
+      "days": 1,
+      "seed": 42,
+      "kind": "win01_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win01_plain_bce_dice_arrival_raw"
+    },
+    {
+      "days": 1,
+      "seed": 42,
+      "kind": "win01_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win01_graph_bce_dice_arrival_raw"
+    },
+    {
+      "days": 1,
+      "seed": 43,
+      "kind": "win01_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win01_plain_bce_dice_arrival_raw"
+    },
+    {
+      "days": 1,
+      "seed": 43,
+      "kind": "win01_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win01_graph_bce_dice_arrival_raw"
+    },
+    {
+      "days": 1,
+      "seed": 45,
+      "kind": "win01_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win01_plain_bce_dice_arrival_raw"
+    },
+    {
+      "days": 1,
+      "seed": 45,
+      "kind": "win01_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win01_graph_bce_dice_arrival_raw"
+    },
+    {
+      "days": 2,
+      "seed": 42,
+      "kind": "win02_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win02_plain_bce_dice_arrival_raw"
+    },
+    {
+      "days": 2,
+      "seed": 42,
+      "kind": "win02_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win02_graph_bce_dice_arrival_raw"
+    },
+    {
+      "days": 2,
+      "seed": 43,
+      "kind": "win02_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win02_plain_bce_dice_arrival_raw"
+    },
+    {
+      "days": 2,
+      "seed": 43,
+      "kind": "win02_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win02_graph_bce_dice_arrival_raw"
+    },
+    {
+      "days": 2,
+      "seed": 45,
+      "kind": "win02_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win02_plain_bce_dice_arrival_raw"
+    },
+    {
+      "days": 2,
+      "seed": 45,
+      "kind": "win02_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win02_graph_bce_dice_arrival_raw"
+    },
+    {
+      "days": 3,
+      "seed": 42,
+      "kind": "win03_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win03_plain_bce_dice_arrival_raw"
+    },
+    {
+      "days": 3,
+      "seed": 42,
+      "kind": "win03_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win03_graph_bce_dice_arrival_raw"
+    },
+    {
+      "days": 3,
+      "seed": 43,
+      "kind": "win03_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win03_plain_bce_dice_arrival_raw"
+    },
+    {
+      "days": 3,
+      "seed": 43,
+      "kind": "win03_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win03_graph_bce_dice_arrival_raw"
+    },
+    {
+      "days": 3,
+      "seed": 45,
+      "kind": "win03_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win03_plain_bce_dice_arrival_raw"
+    },
+    {
+      "days": 3,
+      "seed": 45,
+      "kind": "win03_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win03_graph_bce_dice_arrival_raw"
+    },
+    {
+      "days": 5,
+      "seed": 42,
+      "kind": "win05_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win05_plain_bce_dice_arrival_raw"
+    },
+    {
+      "days": 5,
+      "seed": 42,
+      "kind": "win05_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win05_graph_bce_dice_arrival_raw"
+    },
+    {
+      "days": 5,
+      "seed": 43,
+      "kind": "win05_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win05_plain_bce_dice_arrival_raw"
+    },
+    {
+      "days": 5,
+      "seed": 43,
+      "kind": "win05_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win05_graph_bce_dice_arrival_raw"
+    },
+    {
+      "days": 5,
+      "seed": 45,
+      "kind": "win05_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win05_plain_bce_dice_arrival_raw"
+    },
+    {
+      "days": 5,
+      "seed": 45,
+      "kind": "win05_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win05_graph_bce_dice_arrival_raw"
+    },
+    {
+      "days": 8,
+      "seed": 42,
+      "kind": "win08_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win08_plain_bce_dice_arrival_raw"
+    },
+    {
+      "days": 8,
+      "seed": 42,
+      "kind": "win08_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "42_win08_graph_bce_dice_arrival_raw"
+    },
+    {
+      "days": 8,
+      "seed": 43,
+      "kind": "win08_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win08_plain_bce_dice_arrival_raw"
+    },
+    {
+      "days": 8,
+      "seed": 43,
+      "kind": "win08_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "43_win08_graph_bce_dice_arrival_raw"
+    },
+    {
+      "days": 8,
+      "seed": 45,
+      "kind": "win08_plain",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win08_plain_bce_dice_arrival_raw"
+    },
+    {
+      "days": 8,
+      "seed": 45,
+      "kind": "win08_graph",
+      "base": "bce_dice",
+      "physics": "arrival",
+      "aug": "raw",
+      "run_id": "45_win08_graph_bce_dice_arrival_raw"
+    }
+  ],
+  "test_ids": [
+    "42_win01_plain_bce_dice_arrival_raw",
+    "42_win01_graph_bce_dice_arrival_raw",
+    "43_win01_plain_bce_dice_arrival_raw",
+    "43_win01_graph_bce_dice_arrival_raw",
+    "45_win01_plain_bce_dice_arrival_raw",
+    "45_win01_graph_bce_dice_arrival_raw",
+    "42_win02_plain_bce_dice_arrival_raw",
+    "42_win02_graph_bce_dice_arrival_raw",
+    "43_win02_plain_bce_dice_arrival_raw",
+    "43_win02_graph_bce_dice_arrival_raw",
+    "45_win02_plain_bce_dice_arrival_raw",
+    "45_win02_graph_bce_dice_arrival_raw",
+    "42_win03_plain_bce_dice_arrival_raw",
+    "42_win03_graph_bce_dice_arrival_raw",
+    "43_win03_plain_bce_dice_arrival_raw",
+    "43_win03_graph_bce_dice_arrival_raw",
+    "45_win03_plain_bce_dice_arrival_raw",
+    "45_win03_graph_bce_dice_arrival_raw",
+    "42_win05_plain_bce_dice_arrival_raw",
+    "42_win05_graph_bce_dice_arrival_raw",
+    "43_win05_plain_bce_dice_arrival_raw",
+    "43_win05_graph_bce_dice_arrival_raw",
+    "45_win05_plain_bce_dice_arrival_raw",
+    "45_win05_graph_bce_dice_arrival_raw",
+    "42_win08_plain_bce_dice_arrival_raw",
+    "42_win08_graph_bce_dice_arrival_raw",
+    "43_win08_plain_bce_dice_arrival_raw",
+    "43_win08_graph_bce_dice_arrival_raw",
+    "45_win08_plain_bce_dice_arrival_raw",
+    "45_win08_graph_bce_dice_arrival_raw"
+  ],
+  "reference": "2f79f115b2d4edba",
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "lengths": [
+    1,
+    2,
+    3,
+    5,
+    8
+  ],
+  "protocol": "Use original anchors, latest L days, padding only for flattened stem channels. Lock every run for test. Select checkpoints by validation only.",
+  "target": {
+    "three_task_gain": 0.01,
+    "positive_seeds": 2,
+    "positive_truth_gain": 0.005,
+    "min_empty_zero_gain": 0.0
+  },
+  "id": "c8b9402d539b462f",
+  "plan_id": "c8b9402d539b462f"
+}

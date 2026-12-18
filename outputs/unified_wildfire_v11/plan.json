@@ -1,0 +1,59 @@
+{
+  "original": "aa23713278a3800c2fba57c54f5b88e241f8bdc0294772e25da811a3d3b5539a",
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "reference": "6dcc8fc803f87543",
+  "initial": {
+    "42": {
+      "run_id": "42_focus",
+      "sha256": "844e44f7eba701eefc9a4141da180b4d077785ff1d4edb6e3ce2c9c7c5a6b3bb"
+    },
+    "43": {
+      "run_id": "43_focus",
+      "sha256": "63b0c4df13c948e3e8dc4a6b2311160a2edda309aea689fc1ea1710756b59991"
+    },
+    "45": {
+      "run_id": "45_focus",
+      "sha256": "5cb8cf851733d3b565e7d7bcda6ccaae9598300d93129ad49156fcb2be2d85c9"
+    }
+  },
+  "files": {
+    "graph_v2.py": "489eb584f0a0359848087ff0b1f97cd0e7e23cb3ecdef00383d58b70ce3f0aa6",
+    "loss_v2.py": "cdcfe5314ecdad50ad4ad2e64fc1be92539ef24f1d53fa4d816f54a50eb3ee58",
+    "train_v2.py": "fe447ff3079c81326ff3c30bf7794285c9da8c8568ea4c48885993e863d1d8df",
+    "queue_v2.py": "4f4d5050494107743f2081186edd93e3a329ce9dcf09707fc5076c47ea8689ed",
+    "unified_worker.py": "f1d36c684741f27cda2f0c5d1e005784f96b3367fa734ce761c9fe27c8fc6254",
+    "window_worker.py": "85bd1556352a1d9190d1331cd94c56eecfd697a72729097383e57d8e9f9abaad",
+    "unified_wildfire_a100.ipynb": "2cee3a86912b589db1d66c91723e042209d21572c6e55dcbb833078e2d941852",
+    "universal_v6.py": "31dc90b7b7d27f23bdd7d3978ca54477bc6df48b8d9b1f6011d6008936e84779",
+    "evidence_v6.py": "0c9f2749d2847223078e9d33aec80507a101d9893c8f6be0ccf93834945e9e90",
+    "universal_v8.py": "1b7b07df755378ef3933ee63989438d357692a42e6cb88d6b339feb1151defad",
+    "universal_v9.py": "1fdcc675feae2a34a976cd4c62d34eab4d55014a3ec962b53f1b5e03187d9a06",
+    "score_v9.py": "9df64444b408da13e4c7aed02e7bfdff79505bc45442f66b0ad2e15871bf2699",
+    "worker_v11.py": "de1162a5e875390504d67332e784aebb20f9e8781fe679c64e42fd77b8f4ebaf",
+    "support_v11.py": "ad246ab3464c41de3dab231c05182457641a28d26fc82a550c5f6b786630f0b6"
+  },
+  "modes": [
+    "raw",
+    "moderate",
+    "steady",
+    "strong",
+    "steep",
+    "wide",
+    "local"
+  ],
+  "target": "Source-density offset grid motivated by V10 validation. One correction shared across all lengths and seeds. Validation gate versus V8 Message: increase AF, FFPM, nonempty FFPM and ten-day composite, unchanged BA. Reduce aggregate false positives on zero-growth event/lead pairs at least 10% relative to V9 Focus. Maximize nonempty FFPM, tie by mode order. No retraining. Re-evaluate raw Focus only as an exact reproduction check.",
+  "id": "11fe8fea1271cb4b",
+  "plan_id": "11fe8fea1271cb4b"
+}

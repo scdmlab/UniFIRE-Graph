@@ -1,0 +1,26 @@
+[
+  {
+    "pod": "tang-wfv8-364a5abc86-test-0-qb5kx",
+    "phase": "Succeeded",
+    "node": "node-2-3.sdsc.optiputer.net",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED 0",
+    "tests": 12
+  },
+  {
+    "pod": "tang-wfv8-364a5abc86-test-1-8z8vf",
+    "phase": "Succeeded",
+    "node": "node-1-1.sdsc.optiputer.net",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "latest": "FINISHED 1",
+    "tests": 12
+  },
+  {
+    "pod": "tang-wfv8-364a5abc86-test-2-s8lrd",
+    "phase": "Succeeded",
+    "node": "k8s-a100-01.suncorridor.org",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "latest": "FINISHED 2",
+    "tests": 12
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "base": "262c5bd6608c409b4f96c77d503159acea9fd6a4aa35e7d42cc6265c19049c70",
+  "training_id": "54a173fa5fa91499",
+  "arms": [
+    "swinunetr",
+    "noarrival",
+    "convlstm",
+    "conv",
+    "pool",
+    "front",
+    "unet",
+    "af",
+    "ba"
+  ],
+  "conditions": "All 9 controls, 3 fixed seeds, best validation checkpoints. No fitting, promotion or test selection. Only the supervised channels of the three specialists form Separate. Compare Space to Pool, Conv, each classic baseline and Space without arrival. Compare unified without arrival to the independent system. Same 34/32/30 cohorts as the preceding short evaluation. Its results were known before this extension. Exploratory.",
+  "monai": "1.5.2",
+  "einops": "0.8.2",
+  "torch": "2.9.0+cu128"
+}

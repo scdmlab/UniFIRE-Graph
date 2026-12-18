@@ -1,0 +1,38 @@
+{
+  "study": "V7",
+  "kind": "range",
+  "id": "d59248279e525f23",
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "days": [
+    10,
+    8,
+    5,
+    3,
+    2,
+    1
+  ],
+  "files": {
+    "42": {
+      "run_id": "42_range",
+      "epoch": 6,
+      "sha256": "9c1d6af8c5660cb5eb01e8e9fee82995febc8239a7afd550af1addda11ce3d64",
+      "path": "/workspace/study-v7/d59248279e525f23/runs/42_range/best.pt"
+    },
+    "43": {
+      "run_id": "43_range",
+      "epoch": 10,
+      "sha256": "982a7898122a4260bffd5008e72209850243674d433d68682e703b3e46e562a4",
+      "path": "/workspace/study-v7/d59248279e525f23/runs/43_range/best.pt"
+    },
+    "45": {
+      "run_id": "45_range",
+      "epoch": 1,
+      "sha256": "614f2a05b465269865b64d1c0faeec4049e0ed5caaa8212d70ba6c350918adac",
+      "path": "/workspace/study-v7/d59248279e525f23/runs/45_range/best.pt"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "source": "routes_v3.py",
+  "models": ["routes_self", "routes_time", "routes_full"],
+  "base": "bce_dice",
+  "physics": "arrival",
+  "aug": "d4"
+}

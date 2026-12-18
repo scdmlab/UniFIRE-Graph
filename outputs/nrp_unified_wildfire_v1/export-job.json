@@ -1,0 +1,78 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "tang-wf-final-export-v1",
+    "namespace": "scdmlab",
+    "labels": {
+      "app.kubernetes.io/part-of": "tang-wf-export",
+      "scdmlab/member": "tang"
+    }
+  },
+  "spec": {
+    "backoffLimit": 1,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app.kubernetes.io/part-of": "tang-wf-export",
+          "scdmlab/member": "tang"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "export",
+            "image": "python:3.11-slim",
+            "command": [
+              "python",
+              "-u",
+              "-c",
+              "import csv, hashlib, json, os, tarfile, time\nfrom pathlib import Path\nw=Path('/workspace')\no=w/'export-final-v1'\no.mkdir(exist_ok=True)\nm=json.loads((w/'inbox/manifest.json').read_text())\nr=w/'runs'\nt=w/'task-sharing-v1'\nrows=list(csv.DictReader((w/'inbox/inventory.csv').open()))\nids=sorted(x['run_id'] for x in rows if x['status']!='completed')\nassert len(ids)==212 and set(ids)=={p.parent.name for p in r.glob('*/complete.json')}\ntasks=['joint','af','ba','front']\nctrl=sorted((task,f'{s}_graph_bce_dice_none') for task in tasks for s in range(42,47))\nassert len(ctrl)==20 and set(ctrl)=={(p.parent.parent.name,p.parent.name) for p in t.glob('*/*/complete.json')}\nfor d in [r/i for i in ids]+[t/a/i for a,i in ctrl]:\n    assert json.loads((d/'complete.json').read_text())['epochs']==40\n    assert [v['epoch'] for v in json.loads((d/'history.json').read_text())]==list(range(1,41))\n    assert (d/'best.pt').stat().st_size>0\ncounts=json.loads((t/'paired_test_counts.json').read_text())\nassert len(counts)==10 and {(v['seed'],v['system']) for v in counts}=={(s,n) for s in range(42,47) for n in ['joint','separate']}\nassert all(set(v['counts'])==set(m['test']) for v in counts)\nsummary=json.loads((t/'paired_test_summary.json').read_text())\nprint('RESULTS',json.dumps(summary),flush=True)\nprint('VERIFIED 212 main runs, 20 control runs, 12 paired events, 5 seeds',flush=True)\nfiles=[('paired_test_summary.json',t/'paired_test_summary.json'),('paired_test_counts.json',t/'paired_test_counts.json')]\ndef pack(name,paths):\n    tmp=o/(name+'.tmp')\n    with tarfile.open(tmp,'w') as tar:\n        for p in paths: tar.add(p,arcname=str(p.relative_to(w)))\n    tmp.replace(o/name)\n    files.append((name,o/name))\nfor n in range(0,len(ids),8): pack('main-%03d.tar'%n,[r/i for i in ids[n:n+8]])\npack('sharing.tar',[t])\nmeta={}\nfor name,path in files:\n    with path.open('rb') as f:\n        meta[name]=dict(size=path.stat().st_size,sha256=hashlib.file_digest(f,'sha256').hexdigest(),source=str(path))\n(o/'archive_manifest.json').write_text(json.dumps(meta,indent=2))\nprint('TRANSFER_READY',sum(v['size'] for v in meta.values()),flush=True)\nfor _ in range(540):\n    if (o/'transfer-verified').exists():break\n    time.sleep(5)"
+            ],
+            "env": [
+              {
+                "name": "NODE_NAME",
+                "valueFrom": {
+                  "fieldRef": {
+                    "fieldPath": "spec.nodeName"
+                  }
+                }
+              },
+              {
+                "name": "OMP_NUM_THREADS",
+                "value": "2"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "memory": "512Mi",
+                "cpu": "1"
+              },
+              "requests": {
+                "memory": "512Mi",
+                "cpu": "1"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "project",
+                "mountPath": "/workspace"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "project",
+            "persistentVolumeClaim": {
+              "claimName": "tang-unified-wildfire-v1"
+            }
+          }
+        ]
+      }
+    },
+    "suspend": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "source": "propagate_v3.py",
+  "models": ["prop_self", "prop_temporal", "prop_spread"],
+  "base": "bce_dice",
+  "physics": "arrival",
+  "aug": "d4"
+}

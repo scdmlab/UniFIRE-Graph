@@ -1,0 +1,191 @@
+{
+  "42_swinunetr.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/42_swinunetr/best.pt",
+    "run_id": "42_swinunetr",
+    "id": "54a173fa5fa91499",
+    "sha256": "178a7ec1f9f5eb43bdb789a4fc135d4c94724e66c3319c8fa049bd3cd401100e",
+    "epoch": 16
+  },
+  "43_swinunetr.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/43_swinunetr/best.pt",
+    "run_id": "43_swinunetr",
+    "id": "54a173fa5fa91499",
+    "sha256": "62a0e3e0ed3cf7a55b73f4adbced1ad96f2b229f65b1411368769a66ed0e4327",
+    "epoch": 8
+  },
+  "45_swinunetr.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/45_swinunetr/best.pt",
+    "run_id": "45_swinunetr",
+    "id": "54a173fa5fa91499",
+    "sha256": "339060a0050d184defa6d1b940acf9b020335fd6b4f9caa88fd14152fa88bac3",
+    "epoch": 22
+  },
+  "42_noarrival.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/42_noarrival/best.pt",
+    "run_id": "42_noarrival",
+    "id": "54a173fa5fa91499",
+    "sha256": "adfa270e85b901be8d7b00c5681b1986d4d927ccb29f8ffd7dc41fb0e51059c9",
+    "epoch": 36
+  },
+  "43_noarrival.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/43_noarrival/best.pt",
+    "run_id": "43_noarrival",
+    "id": "54a173fa5fa91499",
+    "sha256": "267cc91abab2d4f51279705af67c6a298b49658d9bdccc70281fa6e528c04609",
+    "epoch": 36
+  },
+  "45_noarrival.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/45_noarrival/best.pt",
+    "run_id": "45_noarrival",
+    "id": "54a173fa5fa91499",
+    "sha256": "4a9ab2aeacb957c61297faefb8a61e50b288e33bb133696414060f70c3f136e2",
+    "epoch": 40
+  },
+  "42_convlstm.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/42_convlstm/best.pt",
+    "run_id": "42_convlstm",
+    "id": "54a173fa5fa91499",
+    "sha256": "25c3709e307b6e0902f685a592577d55d9fb7c2c7511440ff43ded4345fc3ca1",
+    "epoch": 40
+  },
+  "43_convlstm.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/43_convlstm/best.pt",
+    "run_id": "43_convlstm",
+    "id": "54a173fa5fa91499",
+    "sha256": "ee4a5a71e0c790e0d5feb52f3622a78fdb2034053f32b861f12b721726d2de92",
+    "epoch": 32
+  },
+  "45_convlstm.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/45_convlstm/best.pt",
+    "run_id": "45_convlstm",
+    "id": "54a173fa5fa91499",
+    "sha256": "ccef3b414c09b3ab6fa206d0e036e3ec465733af6df7b8c11af85d4fc46f1aa1",
+    "epoch": 30
+  },
+  "42_conv.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/42_conv/best.pt",
+    "run_id": "42_conv",
+    "id": "54a173fa5fa91499",
+    "sha256": "0550de0b5b34593872c05b24676cac9a1747c91bb7051e63f44ec4f4aab2120a",
+    "epoch": 32
+  },
+  "43_conv.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/43_conv/best.pt",
+    "run_id": "43_conv",
+    "id": "54a173fa5fa91499",
+    "sha256": "96136e4b3640184a23451b9138b88dfb8c4b877e94497c1f788f8354649802e2",
+    "epoch": 34
+  },
+  "45_conv.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/45_conv/best.pt",
+    "run_id": "45_conv",
+    "id": "54a173fa5fa91499",
+    "sha256": "fbb1fdfed37f6df375ffee2cffc1ed3348fe3195e86d9c3a4b729c87d7be65d6",
+    "epoch": 30
+  },
+  "42_pool.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/42_pool/best.pt",
+    "run_id": "42_pool",
+    "id": "54a173fa5fa91499",
+    "sha256": "00cfc08cbe382eb5a1973dc43c64a4a765241d32e3c14c50b571a99f1afcc8b3",
+    "epoch": 32
+  },
+  "43_pool.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/43_pool/best.pt",
+    "run_id": "43_pool",
+    "id": "54a173fa5fa91499",
+    "sha256": "adaafde211fa546edaacfdd05acade2de9131ff5faff88d57e0110a6d8a2767e",
+    "epoch": 36
+  },
+  "45_pool.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/45_pool/best.pt",
+    "run_id": "45_pool",
+    "id": "54a173fa5fa91499",
+    "sha256": "1552c5f97975dbcf58c57be9bd3b441a2211df7722d94d413cda391f5a6c8c98",
+    "epoch": 34
+  },
+  "42_front.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/42_front/best.pt",
+    "run_id": "42_front",
+    "id": "54a173fa5fa91499",
+    "sha256": "9ecb0f49c5149bb0a44d99167542e94a98bac3326f5c2ae2cf8b8b6369391654",
+    "epoch": 1
+  },
+  "43_front.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/43_front/best.pt",
+    "run_id": "43_front",
+    "id": "54a173fa5fa91499",
+    "sha256": "d34f4d7d030f04ea2c95e82500868c66e78aac5b448d7376b4a6d7272ab2b279",
+    "epoch": 1
+  },
+  "45_front.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/45_front/best.pt",
+    "run_id": "45_front",
+    "id": "54a173fa5fa91499",
+    "sha256": "3261eb0cb4e98e011464eeac6f55e8ac0573fc6f374e734775b5e7e7c306e19c",
+    "epoch": 1
+  },
+  "42_unet.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/42_unet/best.pt",
+    "run_id": "42_unet",
+    "id": "54a173fa5fa91499",
+    "sha256": "f9ee209f65b614e4abcee7a4af6a84e2fcca40cb017893d2e938df70d02311e0",
+    "epoch": 38
+  },
+  "43_unet.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/43_unet/best.pt",
+    "run_id": "43_unet",
+    "id": "54a173fa5fa91499",
+    "sha256": "368ba6abb580c6d7f0f50bbfbe002e6c614831846a0e66a1b0d2909cb44aa8f3",
+    "epoch": 36
+  },
+  "45_unet.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/45_unet/best.pt",
+    "run_id": "45_unet",
+    "id": "54a173fa5fa91499",
+    "sha256": "47261b652398fcef30252b514890ebaca8be103cf13cc0b0106971091dba5a10",
+    "epoch": 40
+  },
+  "42_af.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/42_af/best.pt",
+    "run_id": "42_af",
+    "id": "54a173fa5fa91499",
+    "sha256": "998ddc5b4ea83b672ef34be72bfc8efccd0cc02c72670ca70f274d8920aeb324",
+    "epoch": 18
+  },
+  "43_af.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/43_af/best.pt",
+    "run_id": "43_af",
+    "id": "54a173fa5fa91499",
+    "sha256": "d1da14f099150cdef561688f8118a359fb3b188611cd31fc443c52c0b3c5a6bb",
+    "epoch": 14
+  },
+  "45_af.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/45_af/best.pt",
+    "run_id": "45_af",
+    "id": "54a173fa5fa91499",
+    "sha256": "92e845d04b299a5d6c55bffa33af12e59b09070344e29d83c1535bf9d69f6b28",
+    "epoch": 22
+  },
+  "42_ba.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/42_ba/best.pt",
+    "run_id": "42_ba",
+    "id": "54a173fa5fa91499",
+    "sha256": "c3db8c6268dcd328b2909ce4387aa9b88be3b3bbd4524240a2c45c807c04cbba",
+    "epoch": 40
+  },
+  "43_ba.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/43_ba/best.pt",
+    "run_id": "43_ba",
+    "id": "54a173fa5fa91499",
+    "sha256": "2724e3834aeca52965ed20d3073867e6250f1718ff74715cc3ff5d20b5f9414b",
+    "epoch": 32
+  },
+  "45_ba.pt": {
+    "path": "/workspace/study-v6-review/54a173fa5fa91499/runs/45_ba/best.pt",
+    "run_id": "45_ba",
+    "id": "54a173fa5fa91499",
+    "sha256": "42a4ef286729d386a379cab37a2190ab60da556d2aac2337b14b918c00c2a8ac",
+    "epoch": 36
+  }
+}

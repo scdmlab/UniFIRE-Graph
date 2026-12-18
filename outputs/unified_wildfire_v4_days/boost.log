@@ -1,0 +1,115 @@
+2026-12-14T21:52:53-06:00 suspend tang-wf4d-8473f26089-relay-1 job.batch/tang-wf4d-8473f26089-relay-1 patched
+2026-12-14T21:52:54-06:00 suspend tang-wf4d-8473f26089-relay-2 job.batch/tang-wf4d-8473f26089-relay-2 patched
+2026-12-14T21:52:55-06:00 {'tang-wf4d-8473f26089-relay-1': 'draining', 'tang-wf4d-8473f26089-relay-2': 'draining'} active 5
+2026-12-14T21:53:00-06:00 start tang-wf4d-8473f26089-brief-1 job.batch/tang-wf4d-8473f26089-brief-1 patched
+2026-12-14T21:53:01-06:00 start tang-wf4d-8473f26089-brief-2 job.batch/tang-wf4d-8473f26089-brief-2 patched
+2026-12-14T21:53:02-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'working'} active 5
+2026-12-14T21:53:04-06:00 validation/test [26, 26] of 159
+val 59/192 runs, 14/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 26}
+2026-12-14T21:53:36-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'working'} active 5
+2026-12-14T21:53:37-06:00 validation/test [27, 27] of 159
+2026-12-14T21:54:09-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'working'} active 5
+2026-12-14T21:54:11-06:00 validation/test [27, 27] of 159
+2026-12-14T21:54:42-06:00 suspend tang-wf4d-8473f26089-brief-2 job.batch/tang-wf4d-8473f26089-brief-2 patched
+2026-12-14T21:54:43-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'return'} active 6
+2026-12-14T21:54:48-06:00 start tang-wf4d-8473f26089-relay-2 job.batch/tang-wf4d-8473f26089-relay-2 patched
+2026-12-14T21:54:49-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 6
+2026-12-14T21:54:51-06:00 validation/test [31, 31] of 159
+val 64/192 runs, 14/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 31}
+2026-12-14T21:55:23-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 6
+2026-12-14T21:55:25-06:00 validation/test [31, 31] of 159
+2026-12-14T21:55:56-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 6
+2026-12-14T21:55:58-06:00 validation/test [31, 31] of 159
+2026-12-14T21:56:30-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 6
+2026-12-14T21:56:32-06:00 validation/test [34, 34] of 159
+2026-12-14T21:57:03-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 6
+2026-12-14T21:57:05-06:00 validation/test [35, 35] of 159
+2026-12-14T21:57:37-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 6
+2026-12-14T21:57:39-06:00 validation/test [37, 36] of 159
+2026-12-14T21:58:10-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 6
+2026-12-14T21:58:12-06:00 validation/test [37, 37] of 159
+2026-12-14T21:58:43-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 6
+2026-12-14T21:58:45-06:00 validation/test [39, 39] of 159
+2026-12-14T21:59:17-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 6
+2026-12-14T21:59:20-06:00 validation/test [40, 40] of 159
+val 73/192 runs, 18/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 40}
+2026-12-14T21:59:52-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T21:59:54-06:00 validation/test [41, 41] of 159
+2026-12-14T22:00:25-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:00:27-06:00 validation/test [44, 44] of 159
+2026-12-14T22:00:59-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:01:01-06:00 validation/test [45, 45] of 159
+2026-12-14T22:01:33-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:01:35-06:00 validation/test [45, 45] of 159
+2026-12-14T22:02:06-06:00 {'tang-wf4d-8473f26089-relay-1': 'working', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:02:08-06:00 validation/test [45, 45] of 159
+2026-12-14T22:02:40-06:00 start tang-wf4d-8473f26089-relay-1 job.batch/tang-wf4d-8473f26089-relay-1 patched
+2026-12-14T22:02:40-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 7
+2026-12-14T22:02:42-06:00 validation/test [49, 49] of 159
+2026-12-14T22:03:59-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:04:01-06:00 validation/test [53, 51] of 159
+val 86/192 runs, 20/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 53}
+2026-12-14T22:05:18-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:05:21-06:00 validation/test [58, 58] of 159
+2026-12-14T22:06:37-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:06:40-06:00 validation/test [61, 61] of 159
+val 94/192 runs, 22/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 61}
+2026-12-14T22:07:57-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:08:00-06:00 validation/test [65, 65] of 159
+2026-12-14T22:09:16-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:09:19-06:00 validation/test [71, 71] of 159
+val 104/192 runs, 22/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 71}
+2026-12-14T22:10:36-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:10:38-06:00 validation/test [73, 73] of 159
+2026-12-14T22:11:55-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:11:57-06:00 validation/test [79, 79] of 159
+2026-12-14T22:13:14-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:13:17-06:00 validation/test [84, 84] of 159
+val 117/192 runs, 27/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 84}
+2026-12-14T22:14:34-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:14:36-06:00 validation/test [86, 86] of 159
+2026-12-14T22:15:53-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:15:56-06:00 validation/test [93, 93] of 159
+val 126/192 runs, 30/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 93}
+2026-12-14T22:17:18-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:17:20-06:00 validation/test [95, 95] of 159
+2026-12-14T22:18:37-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:18:40-06:00 validation/test [101, 101] of 159
+val 134/192 runs, 31/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 101}
+2026-12-14T22:19:57-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:19:59-06:00 validation/test [106, 106] of 159
+2026-12-14T22:21:16-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:21:19-06:00 validation/test [111, 111] of 159
+val 144/192 runs, 34/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 111}
+2026-12-14T22:22:36-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:22:39-06:00 validation/test [114, 114] of 159
+2026-12-14T22:23:56-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:23:59-06:00 validation/test [120, 120] of 159
+val 153/192 runs, 35/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 120}
+2026-12-14T22:25:16-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:25:19-06:00 validation/test [123, 123] of 159
+2026-12-14T22:26:35-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:26:38-06:00 validation/test [128, 128] of 159
+2026-12-14T22:27:54-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:27:57-06:00 validation/test [134, 134] of 159
+val 167/192 runs, 39/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 134}
+2026-12-14T22:29:15-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:29:17-06:00 validation/test [137, 137] of 159
+2026-12-14T22:30:34-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:30:37-06:00 validation/test [142, 142] of 159
+val 175/192 runs, 41/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 142}
+2026-12-14T22:31:54-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:31:57-06:00 validation/test [148, 148] of 159
+2026-12-14T22:33:13-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 8
+2026-12-14T22:33:16-06:00 validation/test [151, 151] of 159
+val 184/192 runs, 44/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 151}
+2026-12-14T22:34:33-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 2
+2026-12-14T22:34:36-06:00 validation/test [157, 157] of 159
+2026-12-14T22:35:53-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 1
+2026-12-14T22:35:56-06:00 validation/test [159, 159] of 159
+2026-12-14T22:37:12-06:00 {'tang-wf4d-8473f26089-relay-1': 'returned', 'tang-wf4d-8473f26089-relay-2': 'returned'} active 0
+2026-12-14T22:37:15-06:00 validation/test [159, 159] of 159
+val 192/192 runs, 46/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 159}
+Validation choice {'days': 10, 'rank': 1, 'arm': 'task_pair', 'passed': False, 'iou': 0.4522889663929981, 'delta': 0.007181957624356937, 'delta_positive': -0.0026201305598645857, 'delta_plain': 0.006412762788549782, 'overall_rank': 1}
+test 192/192 runs, 46/46 pairs {'unified_wildfire_v4': 33, 'unified_wildfire_v4_days': 159}
+2026-12-14T22:37:17-06:00 FINISHED
